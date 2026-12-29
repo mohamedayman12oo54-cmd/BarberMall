@@ -1,0 +1,21 @@
+id,original_status,owner_role,original_gate,closure_evidence,backend_route,BE01_disposition
+H01,OPEN_PILOT,Founder + pilot operator,Before affected pilot,Observe comparable auto assignments and roster edits; approve any change; no revenue equality promise,BE04/06 + pilot,UNCHANGED; inherited
+H02,OPEN_POLICY_PROOF,Founder + operator + Backend,Before affected implementation/release,Specify supported configurations and exact instants; reject ambiguity; no unsupported cross-branch assignment,BE03/04/06,UNCHANGED; inherited
+H03,OPEN_POLICY,Founder + operator,Before affected workflows,"Explicit policy with updated AC; versioned snapshot remains recommendation, not approved product rule",BE04/06,UNCHANGED; inherited
+H04,OPEN_SECURITY,Security + Backend + Ops,Before live online flow / staff pilot,"Approve and test exact values, proof consumption and binding, valid sender, delivery and recovery; no insecure fallback",BE05/07,UNCHANGED; inherited
+H05,BLOCK_LIVE_DATA,Accountable privacy/legal reviewer (not designated),Before live personal data; production policy,"Approve jurisdiction-specific policy, designated authority and verified execution/restoration; synthetic data only meanwhile",BE03/05/07,UNCHANGED; inherited
+H06,OPEN_OPERATIONAL,Platform commercial owner + founder,Before pilot,"Approve proof, attribution and operator grant; test renewal race and narrow access",BE05/06/07,UNCHANGED; inherited
+H07,OPEN_PILOT,Founder + operator,Before pilot,"Written consent, catalog, hours, grace, correction and exception process; no field adoption claim",Ops/pilot,UNCHANGED; inherited
+H08,OPEN_EVIDENCE,Engineering + founder + Ops,Before sizing and release,"Measure actual workload and test recovery, set numerical targets and budget; no HA claim",BE01/07/08,UNCHANGED; early evidence plan only
+H09,OPEN_PILOT,Founder + operator + Frontend,Before affected pilot,"Measure tasks and feedback; latest-known display, no exact ETA",BE06 + Frontend/pilot,UNCHANGED; inherited
+H10,OPEN_VERIFICATION,Backend + QA,Before affected release,Execute V01–V10 with evidence and approved criteria; no false pass,BE08 + QA,UNCHANGED; inherited
+H11,OPEN_BUSINESS,Founder,Business/pilot validation,Actual interviews/consented pilot evidence; no revenue claim,Founder/pilot,UNCHANGED; inherited
+H12,NOT_APPROVED,Founder change control,Before adding any capability,"Not approved, do not implement by inference",Founder change control only,UNCHANGED; inherited
+H13,CONDITIONAL,Founder + legal,Before adding any capability,"Conditional, no MVP endpoint or UI until separate approval",Founder/legal only,UNCHANGED; inherited
+H14,OPEN_CRITICAL_PROOF,Founder + Backend + QA,Before affected live flow; proof/interpretation in Backend,Prove approved final-decision semantics or obtain explicit founder interpretation; test guard wait/commit delay; row lock alone insufficient,BE01/04 + QA,UNCHANGED; early evidence plan only
+H15,OPEN_POLICY,Founder + operator + privacy,Before affected pilot,"Approve case-specific authority, terminal disposition and operational fact correction; no broad reopen/automatic override",BE06 + Founder/operator,UNCHANGED; inherited
+H16,OPEN_DETAIL,Backend + QA,Before schema and migration approval,"Detail principal/grants, proof/session, jobs, operation outcome; preserve existing data without inferred identity or forced invalidation",BE03,UNCHANGED; inherited
+H17,OPEN_CRITICAL_PROOF,Backend + QA,Before private operations release,Define consistent ordering across principal and tenant guard; prove current authority across real processes,BE01/02/04/05 + QA,UNCHANGED; early evidence plan only
+H18,OPEN_PROCEDURE,Founder + Ops + Security,Before pilot activation,Define controlled initial authority and state; no inference from manual renewal alone,BE05/07,UNCHANGED; inherited
+H19,OPEN_POLICY,Founder + Backend,Before affected flow,Explicitly present changed terms; preserve original if refusal; no service substitution; clarify inactive-offer and grace cases,BE04/06,UNCHANGED; inherited
+H20,OPEN_DETAIL,Backend + Security + privacy,Before live mutations,Define bounded retention and safe reconciliation; no exactly-once delivery or indefinite replay promise,BE04/05/07,UNCHANGED; inherited

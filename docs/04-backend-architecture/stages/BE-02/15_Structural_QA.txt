@@ -1,0 +1,12 @@
+BarberMall_BE01_Intake_and_Technology_Evaluation_v0.1.zip: 22/22 hashes matched
+BarberMall_System_Design_v1.0_APPROVED.zip: 62/62 hashes matched
+BarberMall_System_Design_v1.0_Final_Review.zip: 58/58 hashes matched
+Requirement_Semantic_Review.csv: 74 rows with original fields preserved and valid module routes
+Acceptance_Semantic_Review.csv: 140 rows with original fields preserved and valid module routes
+Quality_Scenario_Review.csv: 22 rows with original fields preserved and valid module routes
+Driver_Review.csv: 13 rows with original fields preserved and valid module routes
+R01–R10 all mapped, 11 unique module IDs; D01–D22 all mapped exactly once to module consistent with original logical owner
+C01–C10 and RT01–RT10 all routed; 20 holds preserved byte-for-byte
+Declared abstract allowed-import graph: 13 pattern nodes, 24 allowed edges, no cycles (NOT code import test)
+Approved review bytes and extracted files match; original BE01 archive copied unchanged
+No product code, runtime tests, real database, infrastructure or technical spike executed.
