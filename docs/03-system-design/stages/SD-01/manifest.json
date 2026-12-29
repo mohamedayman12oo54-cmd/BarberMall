@@ -1,0 +1,32 @@
+{
+  "stage": "SD-01",
+  "version": "0.1",
+  "status": "AWAITING_APPROVAL",
+  "prior_stage": "SD-00 APPROVED_AND_CLOSED",
+  "signoff": "SD-SIGNOFF-001",
+  "requirements": 64,
+  "invariants": 10,
+  "decisions": 33,
+  "acceptance_unique": 140,
+  "acceptance_executed": 0,
+  "logical_responsibilities": 10,
+  "drivers": 13,
+  "qas": 22,
+  "qas_executed": 0,
+  "candidate_adrs": 6,
+  "files": {
+    "00_README.md": "4bc3475b0cb62833a02821048fd64720ead5b6559a3e57c421fd2623b8667500",
+    "01_SD00_Approval_Overlay.md": "8df4a298d30d447b3de40a8a0e51ea5e6205b19ea367ef4a7311a8f825fbd377",
+    "02_System_Context_and_Trust_Boundaries.md": "5aa1c0ddc4b7c7f62eb488abcf3761e2a255d8ae35bc04b8c3660eb70a035689",
+    "03_Logical_Responsibilities.csv": "f0e838040d85bf3b48abf32dbbe96d9f9e7f4a0e3ff29dd8d41114b73a2cfb39",
+    "04_Architecture_Drivers.csv": "35a2d21f4c79ad1d8edf339ce2daa1d94d29f0b0f31e36750292a94f5a279898",
+    "05_Quality_Attribute_Scenarios.csv": "fb4cc86658cb0ccae4c012d4ce287211f5355cd8f49c6b2c55a431ba7e5f94c9",
+    "06_Workload_Tradeoffs_and_Decisions.md": "11b8e204219b2c9ea561f0d084b92feb1bb7564366ec4ed21eb1ff91bfd918be",
+    "07_Requirement_Design_Trace.csv": "9edfde438a31edca5107021958f22fa3ab17fe69390fe0aad25a9bbc030f3ef1",
+    "08_Acceptance_Routing.csv": "196dcf79656635a85c0a31a3efd20bd1126f5dcc650ea9bce7e8f12cc9140560",
+    "09_Source_Hashes.csv": "d9d7f0fdd66ac7d61a580de09874a202ed27fa8bf709921975eaa76e7bb1a0ef",
+    "10_Review_and_Handoff.md": "d890bb5c943d5073cd45cc713e01d2ffdfa7b2bf3af2ea74c8aa4cd7d3df898d",
+    "inherited_04_Decision_Index.csv": "269d6703cb11201ac8e86d217d50401f102ec61613c9fab26fb6294cbf97820b",
+    "inherited_08_Risks_Constraints_and_Gates.md": "7e874f5a374eec4aacaac3db4562063a1af7013ce18c658d8641ac8b74396c7e"
+  }
+}
