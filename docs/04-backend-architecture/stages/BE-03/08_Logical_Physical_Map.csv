@@ -1,0 +1,23 @@
+﻿entity_id,logical_entity,source_owner,module,physical_tables,note
+D01,Tenant,R02,M03,tenant,Technical subrecords do not change logical authority
+D02,Branch,R02,M03,branch,Technical subrecords do not change logical authority
+D03,StaffGrant,R02,M02,principal staff_grant commercial_grant staff_session_binding,Technical subrecords do not change logical authority
+D04,BarberProfile,R02,M03,barber barber_branch,Technical subrecords do not change logical authority
+D05,ServiceOffer,R03,M04,service_offer,Technical subrecords do not change logical authority
+D06,OfferRevision,R03,M04,offer_revision,Technical subrecords do not change logical authority
+D07,ServiceEligibility,R03,M04,service_eligibility,Technical subrecords do not change logical authority
+D08,SchedulePolicy,R04,M05,schedule_policy schedule_revision schedule_window,Technical subrecords do not change logical authority
+D09,AbsenceWindow,R04,M05,absence_window,Technical subrecords do not change logical authority
+D10,Appointment,R05,M06,appointment,Technical subrecords do not change logical authority
+D11,CommitmentRevision,R05,M06,commitment_revision,Technical subrecords do not change logical authority
+D12,BookingAgreement,R05,M06,booking_agreement,Technical subrecords do not change logical authority
+D13,BookingContact,R05,M06,booking_contact,Technical subrecords do not change logical authority
+D14,ActualServiceFact,R06,M07,service_fact,Technical subrecords do not change logical authority
+D15,RotationState,R05,M06,rotation_state,Technical subrecords do not change logical authority
+D16,CommercialState,R08,M09,commercial_state,Technical subrecords do not change logical authority
+D17,RenewalEvidence,R08,M09,renewal_evidence,Technical subrecords do not change logical authority
+D18,VerificationEvidence,R07,M08,verification_challenge guest_grant email_delivery_envelope,Technical subrecords do not change logical authority
+D19,OperationOutcome,R05,M06,operation_outcome,Technical subrecords do not change logical authority
+D20,AuditEvidence,R10,M11,audit_evidence,Technical subrecords do not change logical authority
+D21,DispositionCase,R09,M10,disposition_case,Technical subrecords do not change logical authority
+D22,GracePolicyRevision,R02,M03,grace_revision,Technical subrecords do not change logical authority

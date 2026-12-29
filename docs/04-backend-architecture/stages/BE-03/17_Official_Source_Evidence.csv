@@ -1,0 +1,9 @@
+﻿id,url,claim,access_date,evidence_limit
+PG18-01,https://www.postgresql.org/docs/18/ddl-constraints.html,"Composite FK targets unique, CHECK cannot safely depend on cross-row data",2026-12-13,Documentation only; exact deployment and runtime proof pending
+PG18-02,https://www.postgresql.org/docs/18/rangetypes.html,"tstzrange, overlap and GiST exclusion",2026-12-13,Documentation only; exact deployment and runtime proof pending
+PG18-03,https://www.postgresql.org/docs/18/sql-createtable.html,Partial exclusion and deferred FK capability,2026-12-13,Documentation only; exact deployment and runtime proof pending
+PG18-04,https://www.postgresql.org/docs/18/ddl-rowsecurity.html,Row policies and role bypass caveats; referential checks,2026-12-13,Documentation only; exact deployment and runtime proof pending
+PG18-05,https://www.postgresql.org/docs/18/sql-set-constraints.html,Deferrable constraints checked at transaction end,2026-12-13,Documentation only; exact deployment and runtime proof pending
+DJ52-01,https://docs.djangoproject.com/en/5.2/topics/composite-primary-key/,"Composite PK limitations, choose surrogate PK",2026-12-13,Documentation only; exact deployment and runtime proof pending
+DJ52-02,https://docs.djangoproject.com/en/5.2/ref/contrib/postgres/constraints/,ExclusionConstraint and btree_gist support,2026-12-13,Documentation only; exact deployment and runtime proof pending
+DJ52-03,https://docs.djangoproject.com/en/5.2/ref/migration-operations/,Migration operation and model-state reconciliation,2026-12-13,Documentation only; exact deployment and runtime proof pending
