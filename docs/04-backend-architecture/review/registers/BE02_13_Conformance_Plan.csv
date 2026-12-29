@@ -1,0 +1,13 @@
+﻿id,focus,method,expected,validation_package,stage,status
+K01,Import boundaries,Static graph + future import lint,No forbidden edges; no cycles; exceptions documented,V10,BE08,PLANNED; NOT_EXECUTED
+K02,Persistence owner,Review model/SQL/admin/signal write inventory,Every mutation enters owner capability; no cross-owner direct writes,V01 V02 V10,BE03/04,PLANNED; NOT_EXECUTED
+K03,Transport and worker parity,Web/worker/CLI entry integration,Same named command and guards; no independent state authority,V02 V07 V10,BE06/07,PLANNED; NOT_EXECUTED
+K04,Booking/availability conflict,Walk both orders; future real PG race,Either protected edit refused or later booking revalidated,V01 V02,BE04,PLANNED; NOT_EXECUTED
+K05,Facts/state atomicity,Inject failure between writes in real DB,No accepted fact/state divergence; original preserved on failure,V02 V07,BE04,PLANNED; NOT_EXECUTED
+K06,Global revocation,Independent session/process tests across tenants,No stale private authority; explicit H17 proof,V04,BE04/05,PLANNED; NOT_EXECUTED
+K07,Time boundary,"Guard wait, clock crossing, commit delay tests",Approved H14 semantics proven; no deadline bypass,V03,BE04,PLANNED; NOT_EXECUTED
+K08,Public and private projections,Negative scope and response-field tests,No other tenant/booking data; no authority via projection,V04 V06,BE05/06,PLANNED; NOT_EXECUTED
+K09,Lost response/retry,Commit and disconnect; duplicate intent tests,"Authorized original outcome, no repeated effect",V05,BE04/06,PLANNED; NOT_EXECUTED
+K10,Email/job outage,Fake provider and restart then real integration,"No false proof, durable intent recovered, no duplicate commitment",V06 V08,BE07,PLANNED; NOT_EXECUTED
+K11,Privacy/retention/restore,Policy hold and isolated restore review,"No automatic purge/lapse or unapproved export, controlled reconciliation",V08,BE05/07,PLANNED; NOT_EXECUTED
+K12,Dependency changes and schema,Migration/app initialization review,No startup side-effect writes; schema references not runtime access; compatible release,V08 V10,BE03/07/08,PLANNED; NOT_EXECUTED

@@ -1,0 +1,9 @@
+BarberMall_SD00_Intake_v0.1.zip: CRC OK, 11 manifest entries verified
+BarberMall_SD01_Context_and_Drivers_v0.1.zip: CRC OK, 13 manifest entries verified
+BarberMall_SD02_Domain_and_Booking_Integrity_v0.1.zip: CRC OK, 19 manifest entries verified
+SD02 working files identical to reviewed archive for all 19 manifest entries
+74 requirement/invariant rows, 140 acceptance rows and 22 QAS rows: all inherited columns identical; all original IDs unique within register.
+{'requirements_invariants_routed': 74, 'acceptance_routed': 140, 'qas_routed': 22}
+19 authorization actions, 14 transition rows, 13 threat/control rows, 7 ADRs.
+No live security, concurrency, email, performance, legal, recovery or acceptance verification.
+36/36 passed (abstract policy predicates only)

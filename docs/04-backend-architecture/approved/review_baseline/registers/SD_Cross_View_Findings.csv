@@ -1,0 +1,17 @@
+﻿id,source,finding,disposition,status,holds
+F01,SD00 Finding 01/02,BA Handoff §6 points v2.15 and older pending labels,BA v2.16 §42 + BA-SIGNOFF-001 + SD00 approval control; original preserved,RESOLVED_DOCUMENTARY,
+F02,SD00 Finding 03,Four historical revised acceptance rows 44/50/51/52,Use latest 140; archive all 144 rows; exact source verification performed,RESOLVED_DOCUMENTARY,
+F03,SD00 Finding 04/05,INV02 strict wording vs aligned opening; AC82 link missing,Approved SD00 clarification BA-D-032/AC126 and FR-CUS-01/03/INV05 linkage; no rewrite,RESOLVED_DOCUMENTARY,
+F04,SD00 Finding 06,Historical kickoff/review drafts unavailable as separate exact bytes,Final source approvals govern; cannot independently reproduce historical review hashes,RETAINED_PROVENANCE_LIMIT,
+F05,AC18/20/69/89 vs final BA,"Historical language pending after-start, grid example, lapse replacement or activation",BA-D-023/025/031/032/033 governs; initial activation procedure still open; annotations in AC register,RESOLVED_INTERPRETATION_WITH_HOLD,H18
+F06,FR-SLOT-02 / INV04 / INV05 / INV08 / AC50/64/92/138,Last clock check can precede durable commit after deadline,SD04 direction is not proof. Backend must prove semantics and obtain founder interpretation if needed; test forced wait and commit delay,OPEN_CRITICAL,H14
+F07,LC02 vs ADR012,Grace changes and early attendance are not approved product rules,Do not implement recommended snapshot as final behavior; resolve affected cases before pilot,OPEN_POLICY,H03
+F08,LC03/LC04 vs FR-SUB-08,Late correction after all obligations settled; checked-in departure and interruption,Keep routine access narrow; no invented terminal state; escalate to founder/operator/privacy,OPEN_POLICY,H15
+F09,SEC + ADR024 global identity,Cross-tenant grant revocation cannot depend only on one tenant guard,Specify authoritative principal/grant ordering and current read/response decision; verify cross-process,OPEN_CRITICAL,H17
+F10,SD02/SD03 reference predicates,"Model scope uses abstract boolean own_proof, renewal role only; serialized operations do not model DB locking","66 rerun checks pass within simplified assumptions; cannot count them as BA, auth, renewal or concurrency tests",EVIDENCE_LIMIT,H10
+F11,D03/D18/D19 + worker jobs,Logical entity count does not cover all physical security/job subrecords,Backend derives technical schema; no added business entity or scope; prove proof consumption/outcome/worker atomicity,OPEN_DETAIL,H04 H16 H20
+F12,FR-RET-03 / AC114,Conditional recovery/export versus general data-rights duty,No product export endpoint; separately approved lawful rights process required,CONDITIONAL,H05 H13
+F13,V01–V10 / QAS20/21,"Numerical capacity/availability, cost, RPO/RTO not approved",Parameterized sizing only; choose and test infrastructure after budget and evidence,OPEN_EVIDENCE,H08
+F14,SD04 restore and R05 authority,Backup may omit later commitments or reintroduce revoked grants/deleted data,"Isolated restore; reconcile authoritative later effects, rights and dispositions; hold traffic if truth unknown",OPEN_PROOF,H05 H08 H10
+F15,SD02 C02 / FR-AGR-01,Immutable agreement vs successful reschedule under changed current terms,Original never edited; accepted new revision only if permitted; inactive offer and grace edge held,OPEN_POLICY,H19
+F16,SD04 RLS and asset projection,Shared schema and public media do not guarantee scope,Current app scope + restricted DB controls + media/job/log/backup isolation tests; no unrestricted commercial or runtime bypass,OPEN_PROOF,H10 H17

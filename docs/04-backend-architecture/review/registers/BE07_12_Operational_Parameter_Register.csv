@@ -1,0 +1,25 @@
+﻿id,parameter,holds,responsible_role,required_evidence,value,status
+OP01,Poll interval / scan cadence,H08,Ops + Backend,"Oldest due age, scan coverage",TBD,OPEN; affected flow gated
+OP02,Claim batch / worker slots,H08,Ops + Backend,Load and connection headroom,TBD,OPEN; affected flow gated
+OP03,Lease duration and max extension,H08 H20,Backend + QA,Pause/reclaim/fencing proof,TBD,OPEN; affected flow gated
+OP04,Job attempt and elapsed budgets,H04 H08 H20,Backend + Ops,Failure classification and expiry,TBD,OPEN; affected flow gated
+OP05,Retry delay/cap/jitter,H08,Ops + Backend,Outage and recovery load,TBD,OPEN; affected flow gated
+OP06,DB lock/statement/transaction timeouts,H08 H14,Backend + QA,Wait/commit tests; not deadline proof,TBD,OPEN; affected flow gated
+OP07,HTTP ingress/request deadline,H08 H20,Backend + Ops,Unknown outcomes and capacity,TBD,OPEN; affected flow gated
+OP08,Provider connect/read/total timeout,H04 H08,Ops + Security,Delivery tests and quotas,TBD,OPEN; affected flow gated
+OP09,Email concurrency and quota,H04 H08,Ops,"Provider limits, backlog age",TBD,OPEN; affected flow gated
+OP10,Aggregate abuse dimensions/window/budget,H04 H05 H08,Security + Ops,"Concurrent enforcement, privacy and boundary bursts",TBD,OPEN; affected flow gated
+OP11,Request body and page/window limits,H08,Backend + Frontend,Payload/queries and user workflow,TBD,OPEN; affected flow gated
+OP12,Public aggregate/roster/date horizon,H02 H08,Founder + Backend,Supported scope and complete projections,TBD,OPEN; affected flow gated
+OP13,Asset type/dimensions/size/staging expiry,H05 H08,Security + Ops,Safe decode and storage capacity,TBD,OPEN; affected flow gated
+OP14,DB pool/connection reserve,H08,Ops,Actual limits and saturation,TBD,OPEN; affected flow gated
+OP15,Web process/thread and worker count,H08,Ops,Measured CPU/memory/latency,TBD,OPEN; affected flow gated
+OP16,Backlog age / intake threshold,H08,Ops + Founder,Load and protected work,TBD,OPEN; affected flow gated
+OP17,Health/heartbeat/probe intervals,H08,Ops,Failure detection vs false restart,TBD,OPEN; affected flow gated
+OP18,Alert thresholds / recipients,H08 H10,Ops + QA,SLO and drill evidence,TBD,OPEN; affected flow gated
+OP19,Log/metric sampling and retention,H05 H08,Privacy + Ops,Purpose and cost,TBD,OPEN; affected flow gated
+OP20,Backup frequency / retention / WAL coverage,H05 H08,Privacy + Ops,Approved RPO and restore drill,TBD,OPEN; affected flow gated
+OP21,RPO/RTO / reopen criteria,H05 H08 H10,Founder + Ops + QA,Measured recovery gap and safe service,TBD,OPEN; affected flow gated
+OP22,Key rotation/custody/recovery,H04 H05 H20,Security + Ops,"Proof, replay and restore tests",TBD,OPEN; affected flow gated
+OP23,Admission/outcome/job retention coverage,H05 H20,Security + Privacy + Backend,No safe absence after expiry/gap,TBD,OPEN; affected flow gated
+OP24,"Provider, region, budget and compatibility",H05 H08,Founder + Ops,"Actual provider terms, capability and cost",TBD,OPEN; affected flow gated

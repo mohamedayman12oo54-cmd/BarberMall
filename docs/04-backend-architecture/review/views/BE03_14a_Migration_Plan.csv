@@ -1,0 +1,11 @@
+﻿group,scope,prerequisites,acceptance,stop_rule
+G00,Readiness and engine features,—,P01/P02; H05 synthetic-only,Stop on unsupported environment; no provisioning
+G01,Principal + tenant root,G00,Custom identity before auth-dependent migrations; guard anchor roots,No implicit activation
+G02,Tenancy and staff identity tables,G01,"Create branch, barber, grace, sessions/grants/assets; then tenant grace pointer",Scope keys and role shape before access
+G03,Catalog,G02,Offer + revision; current pointer added after target; eligibility/promotion,Preserve current terms/history
+G04,Scheduling,G02,"Policy, revision, windows/absence; pointer after target",Check future compatibility against commitments
+G05,Commitment and contact core,G03 G04,All booking tables before deferred current/contact FKs; exclusion immediate,No writer until constraint set verified
+G06,"Lifecycle, guest, commercial, audit, privacy/outcomes",G05 G02,"Scoped facts, claims, commercial and evidence",No default proof/activation/deletion
+G07,Durable job + email envelope,G06,Typed job targets and restricted metadata,No provider send
+G08,Policy and index reconciliation,G07,"Row policies before exposure; validate catalog, schema state and roles",Missing policy blocks access
+G09,Synthetic migration/recovery rehearsals,G08,"Fresh/populated schema, AC100, forward/reverse safety",Not authorized/executed; collect evidence later

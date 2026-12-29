@@ -1,0 +1,11 @@
+ACTUAL EXECUTED DOCUMENTATION CHECKS
+PASS six upstream archive CRC and manifest verification: 266/266 hashes.
+PASS BE04 exact archived source retained, roadmap copied, inherited register bytes unchanged.
+PASS 19 authorization action rows preserved (8 actor columns); 10 technical authority routes.
+PASS 34 BE03 table names + SA01 = 35 distinct table access entries; owner/scope copied.
+PASS 13 inherited threat rows preserved; each has at least one planned verification link.
+PASS 40 verification IDs, all NOT_EXECUTED; 18 parameter records TBD.
+PASS 10 commands and 10 runtime contracts preserved field-for-field.
+PASS 74 requirements/invariants, 140 acceptance, 22 QAS, 13 drivers preserved field-for-field.
+PASS 20 holds preserved field-for-field; no closure.
+Limit: structural routing and desk review only. No implementation, database execution, security testing, real data or benchmarks. No semantic completeness or runtime proof asserted.

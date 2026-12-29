@@ -1,0 +1,22 @@
+﻿code,http_status,outcome,meaning,client_action
+INVALID_REQUEST,400,NO_EFFECT,Schema/type/unknown fields or invalid local time; safe field codes,"Fix input, new intent if semantics change"
+AUTH_REQUIRED,403,NO_EFFECT,Current session or scoped proof missing/expired (DRF cookie auth convention),Reauthenticate / fresh OTP
+ACCESS_DENIED,403,NO_EFFECT,Known allowed context but action not granted,Do not retry
+RESOURCE_UNAVAILABLE,404,NO_EFFECT,Unknown or concealed scoped target,Neutral message; no existence inference
+VERIFICATION_NOT_ACCEPTED,400,NO_EFFECT,Wrong/expired/superseded proof; failed attempt accounting may persist,Follow bounded challenge flow
+CSRF_REJECTED,403,NO_EFFECT,Unsafe request protection failed,Re-establish authorized browser context
+VERSION_CONFLICT,409,NO_EFFECT,Expected domain version differs,"Refresh permitted projection, new intent"
+SLOT_CONFLICT,409,NO_EFFECT,Full current interval unavailable,"Refresh availability, no silent substitution"
+TERMS_CHANGED,409,NO_EFFECT,Current terms differ from acceptance,Show current authorized terms via read; explicit new acceptance
+PROTECTED_COMMITMENT_CONFLICT,409,NO_EFFECT,Proposed config would invalidate protected bookings,Retain config; separately fetch scoped affected view
+SUBSCRIPTION_LAPSED,409,NO_EFFECT,New/reschedule/replacement prohibited,Do not retry automatically
+STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current state or approved deadline disallows action,No automatic override
+ORIGINAL_NOT_FEASIBLE,409,NO_EFFECT,Correction cannot restore original without conflict,Separate authorized alternative only when active
+OPERATION_ID_CONFLICT,409,NO_EFFECT,Same identity different semantics,Do not reuse key
+ADMISSION_EXPIRED,409,NO_EFFECT,Admission cannot authorize new effect,Reconcile old outcome before new intent
+POLICY_HELD,409,NO_EFFECT,Affected unapproved policy/implementation gate,Do not invent workaround
+RATE_LIMITED,429,NO_EFFECT,Authoritative admission or proof budget exhausted,Bounded wait if safe; Retry-After only if known
+PAYLOAD_TOO_LARGE,413,NO_EFFECT,Approved payload/resource limit,Reduce payload
+DEPENDENCY_UNAVAILABLE,503,NO_EFFECT,Confirmed no business commit; dependency temporarily unavailable,Retry only as authorized by OA-01
+OUTCOME_UNKNOWN,503,UNKNOWN,"No definitive transaction result, or recovery coverage uncertain",Reconcile; never blindly retry
+INTERNAL_FAILURE,500,UNKNOWN,Unclassified failure after possible mutation,Reconcile for mutations; no details

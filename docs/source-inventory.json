@@ -1,0 +1,862 @@
+{
+  "format": 1,
+  "import_date": "2026-12-29",
+  "sources": [
+    {
+      "original_filename": "BarberMall-Business-Analysis-Documentation.zip",
+      "path": "docs/02-business-analysis/packages/BarberMall-Business-Analysis-Documentation.zip",
+      "sha256": "051b671a0f50143330623938ab144a6c863fd1bb3a493be47f8814a7dd2098db",
+      "size": 143677,
+      "source_created_at": "2026-12-13T16:00:48.505134Z",
+      "source_modified_at": "2026-12-13T16:00:48.505134Z"
+    },
+    {
+      "original_filename": "BarberMall-Discovery-Documentation.zip",
+      "path": "docs/01-product-discovery/packages/BarberMall-Discovery-Documentation.zip",
+      "sha256": "b60cb9651904cf0111ca9fa3c016477f3f59201f10d64fb875d0de54b60f265d",
+      "size": 35699,
+      "source_created_at": "2026-12-13T16:00:45.835389Z",
+      "source_modified_at": "2026-12-13T16:00:45.835389Z"
+    },
+    {
+      "original_filename": "BarberMall_BE01_Intake_and_Technology_Evaluation_v0.1.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_BE01_Intake_and_Technology_Evaluation_v0.1.zip",
+      "sha256": "a6417403a0cb0c5e36e9e08422e89bb5c7adc75b9c6b74b23b6bb38567aa174e",
+      "size": 71416,
+      "source_created_at": "2026-12-13T19:03:08.870758Z",
+      "source_modified_at": "2026-12-13T19:03:08.870758Z"
+    },
+    {
+      "original_filename": "BarberMall_BE02_Module_Layer_Dependency_Architecture_v0.1.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_BE02_Module_Layer_Dependency_Architecture_v0.1.zip",
+      "sha256": "ed912912d42412212ad1a8d721ef2538d3305c286bf0af0a422e95da1f684d64",
+      "size": 217229,
+      "source_created_at": "2026-12-13T19:13:58.280404Z",
+      "source_modified_at": "2026-12-13T19:13:58.280404Z"
+    },
+    {
+      "original_filename": "BarberMall_BE03_Physical_Data_Architecture_and_Migration_Design_v0.1.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_BE03_Physical_Data_Architecture_and_Migration_Design_v0.1.zip",
+      "sha256": "faac4a0461f8d039a94d8d365c19835fec62d17c8336e5ebef7376681edfae95",
+      "size": 326760,
+      "source_created_at": "2026-12-13T19:29:01.088608Z",
+      "source_modified_at": "2026-12-13T19:29:01.088608Z"
+    },
+    {
+      "original_filename": "BarberMall_BE04_Transactions_Consistency_and_Concurrency_Architecture_v0.1.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_BE04_Transactions_Consistency_and_Concurrency_Architecture_v0.1.zip",
+      "sha256": "358184630d1836694373598f3a11ef9f6c3ecc24112f023afb6753acef88cacc",
+      "size": 435742,
+      "source_created_at": "2026-12-13T19:41:33.053250Z",
+      "source_modified_at": "2026-12-13T19:41:33.053250Z"
+    },
+    {
+      "original_filename": "BarberMall_BE05_Identity_Authorization_and_Data_Protection_Architecture_v0.1.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_BE05_Identity_Authorization_and_Data_Protection_Architecture_v0.1.zip",
+      "sha256": "8646ceed3f009bba79d2fcef7ffd5b7cf1afbaf46058c8be55abb376b8137489",
+      "size": 578271,
+      "source_created_at": "2026-12-13T20:02:31.176353Z",
+      "source_modified_at": "2026-12-13T20:02:31.176353Z"
+    },
+    {
+      "original_filename": "BarberMall_BE06_Application_Use_Cases_API_and_Integration_Contracts_v0.1.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_BE06_Application_Use_Cases_API_and_Integration_Contracts_v0.1.zip",
+      "sha256": "f5ff60d62459cc7e3f8669f4350fce1486d6337ff52c14c7060a0e1a12b906d9",
+      "size": 719262,
+      "source_created_at": "2026-12-13T20:15:42.015727Z",
+      "source_modified_at": "2026-12-13T20:15:42.015727Z"
+    },
+    {
+      "original_filename": "BarberMall_BE07_Durable_Jobs_Reliability_and_Operational_Design_v0.1.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_BE07_Durable_Jobs_Reliability_and_Operational_Design_v0.1.zip",
+      "sha256": "9230290b23b5999b9a084e02b6638c11ecfbfb3d0fe83e9a77e6703c0151683c",
+      "size": 871060,
+      "source_created_at": "2026-12-13T20:27:41.934080Z",
+      "source_modified_at": "2026-12-13T20:27:41.934080Z"
+    },
+    {
+      "original_filename": "BarberMall_Backend_Architecture_Roadmap_v1.0_PROPOSED.md",
+      "path": "docs/04-backend-architecture/BarberMall_Backend_Architecture_Roadmap_v1.0_PROPOSED.md",
+      "sha256": "8d89bc52b00bc0b6f295a64cb2170087de1c55e5190964029340e9ecab70c2e5",
+      "size": 16929,
+      "source_created_at": "2026-12-13T18:51:09.823280Z",
+      "source_modified_at": "2026-12-13T18:51:09.823280Z"
+    },
+    {
+      "original_filename": "BarberMall_Backend_Architecture_v1.0_APPROVED.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_Backend_Architecture_v1.0_APPROVED.zip",
+      "sha256": "9ebe40bbcea28cce203eb696d427de87fdfed8e5d80ddf50080020a2845285ba",
+      "size": 11255062,
+      "source_created_at": "2026-12-13T20:46:40.563154Z",
+      "source_modified_at": "2026-12-13T20:46:40.563154Z"
+    },
+    {
+      "original_filename": "BarberMall_Backend_Architecture_v1.0_Final_Review.zip",
+      "path": "docs/04-backend-architecture/packages/BarberMall_Backend_Architecture_v1.0_Final_Review.zip",
+      "sha256": "6a8b96f4cd58c9f67bb6206123a84e0b4643516f4e3d9d59a39a05953af4a764",
+      "size": 5618808,
+      "source_created_at": "2026-12-13T20:42:01.745746Z",
+      "source_modified_at": "2026-12-13T20:42:01.745746Z"
+    },
+    {
+      "original_filename": "BarberMall_SD00_Intake_v0.1.zip",
+      "path": "docs/03-system-design/packages/BarberMall_SD00_Intake_v0.1.zip",
+      "sha256": "653af7ced3f377c53f0f7bd158869776112bee35a37b030041863abdc13f5c3b",
+      "size": 55163,
+      "source_created_at": "2026-12-13T17:39:10.198615Z",
+      "source_modified_at": "2026-12-13T17:39:10.198615Z"
+    },
+    {
+      "original_filename": "BarberMall_SD01_Context_and_Drivers_v0.1.zip",
+      "path": "docs/03-system-design/packages/BarberMall_SD01_Context_and_Drivers_v0.1.zip",
+      "sha256": "08f885b1f2be936d1acfa040395f28d092ad3c9b14ad9d382cf1d4a97fc87e0b",
+      "size": 46349,
+      "source_created_at": "2026-12-13T17:49:55.681036Z",
+      "source_modified_at": "2026-12-13T17:49:55.681036Z"
+    },
+    {
+      "original_filename": "BarberMall_SD02_Domain_and_Booking_Integrity_v0.1.zip",
+      "path": "docs/03-system-design/packages/BarberMall_SD02_Domain_and_Booking_Integrity_v0.1.zip",
+      "sha256": "8c034ca31bae6469a6c31de38b6a4a21b70880bb3e7dad3a71dee97bd34f2717",
+      "size": 55000,
+      "source_created_at": "2026-12-13T18:03:32.979537Z",
+      "source_modified_at": "2026-12-13T18:03:32.979537Z"
+    },
+    {
+      "original_filename": "BarberMall_SD03_Security_Lifecycle_Runtime_v0.1.zip",
+      "path": "docs/03-system-design/packages/BarberMall_SD03_Security_Lifecycle_Runtime_v0.1.zip",
+      "sha256": "70d50787ed5009f70346a9480498da412d1b221cbe25687e0a2f6a1afe573ee0",
+      "size": 70523,
+      "source_created_at": "2026-12-13T18:14:35.572177Z",
+      "source_modified_at": "2026-12-13T18:14:35.572177Z"
+    },
+    {
+      "original_filename": "BarberMall_SD04_Architecture_Selection_v0.1.zip",
+      "path": "docs/03-system-design/packages/BarberMall_SD04_Architecture_Selection_v0.1.zip",
+      "sha256": "278ba118b22b6377525b771dcf3126f123c9384417842a66d207b39110c57c08",
+      "size": 61824,
+      "source_created_at": "2026-12-13T18:25:54.026359Z",
+      "source_modified_at": "2026-12-13T18:25:54.026359Z"
+    },
+    {
+      "original_filename": "BarberMall_System_Design_v1.0_APPROVED.zip",
+      "path": "docs/03-system-design/packages/BarberMall_System_Design_v1.0_APPROVED.zip",
+      "sha256": "9962d9a8761724a0f84751a86aef86f4b67b4c5a93d55fa955a69dc761b90ccb",
+      "size": 1291558,
+      "source_created_at": "2026-12-13T18:51:07.056978Z",
+      "source_modified_at": "2026-12-13T18:51:07.056978Z"
+    },
+    {
+      "original_filename": "BarberMall_System_Design_v1.0_Final_Review.zip",
+      "path": "docs/03-system-design/packages/BarberMall_System_Design_v1.0_Final_Review.zip",
+      "sha256": "4a70f8015359f91aeb297a680a49a900c8f8a667bbabf27c02ada2384ee1a17f",
+      "size": 644828,
+      "source_created_at": "2026-12-13T18:37:38.270224Z",
+      "source_modified_at": "2026-12-13T18:37:38.270224Z"
+    },
+    {
+      "original_filename": "Barber_System_BA06_System_Design_Handoff_Review_Draft_v0.1.md",
+      "path": "docs/02-business-analysis/history/Barber_System_BA06_System_Design_Handoff_Review_Draft_v0.1.md",
+      "sha256": "aa2c38d8834445a02622b67a45053778ac5bfbced3376304627351a38437c053",
+      "size": 15372,
+      "source_created_at": "2026-12-13T15:34:31.733725Z",
+      "source_modified_at": "2026-12-13T15:34:31.733725Z"
+    },
+    {
+      "original_filename": "Barber_System_BA06_System_Design_Handoff_v1.0_APPROVED.md",
+      "path": "docs/02-business-analysis/approved/Barber_System_BA06_System_Design_Handoff_v1.0_APPROVED.md",
+      "sha256": "258accfc02e1d50b3cddbc692fadae4803e4d7f9e03dd5e81e4ce3b89387dcd6",
+      "size": 15929,
+      "source_created_at": "2026-12-13T15:45:20.999688Z",
+      "source_modified_at": "2026-12-13T15:45:20.999688Z"
+    },
+    {
+      "original_filename": "Barber_System_BA06_System_Design_Handoff_v1.0_Approval_Review.md",
+      "path": "docs/02-business-analysis/history/Barber_System_BA06_System_Design_Handoff_v1.0_Approval_Review.md",
+      "sha256": "65c9bbabd943afcbc4918e90f34347590b9f4b9ae7a925d161063dbb37d0288f",
+      "size": 14870,
+      "source_created_at": "2026-12-13T15:41:15.805110Z",
+      "source_modified_at": "2026-12-13T15:41:15.805110Z"
+    },
+    {
+      "original_filename": "Barber_System_BA_Signoff_and_SD_Kickoff_2026-12-13.zip",
+      "path": "docs/02-business-analysis/packages/Barber_System_BA_Signoff_and_SD_Kickoff_2026-12-13.zip",
+      "sha256": "b7f2acbb7881be0dacae26cffbd96480fe83d6d38ea48ceb602482dd5bb50516",
+      "size": 148645,
+      "source_created_at": "2026-12-13T15:45:12.426930Z",
+      "source_modified_at": "2026-12-13T15:45:12.426930Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.1.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.1.md",
+      "sha256": "ee085ac9c7403f12b23fd8269af02c97ef3ff2dfce6b538251e5be4becb83f13",
+      "size": 17864,
+      "source_created_at": "2026-11-27T04:06:54.083050Z",
+      "source_modified_at": "2026-11-27T04:06:54.083050Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.2.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.2.md",
+      "sha256": "7dde57fd7e15da441a534a8063be28674f644798d29bfb6966ede8073639bf00",
+      "size": 28525,
+      "source_created_at": "2026-11-27T04:59:46.941825Z",
+      "source_modified_at": "2026-11-27T04:59:46.941825Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.3.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.3.md",
+      "sha256": "a73934725973d0fddb38ff293dbafb83d203cbcd24b3cf5e12d58d9a1771269a",
+      "size": 38598,
+      "source_created_at": "2026-11-27T05:02:40.901609Z",
+      "source_modified_at": "2026-11-27T05:02:40.901609Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.4.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.4.md",
+      "sha256": "44628daf322faeea823bf9c8e5eeca49bef10a909a4b4ce39f05028acf3d8ab1",
+      "size": 46865,
+      "source_created_at": "2026-11-27T12:35:10.845622Z",
+      "source_modified_at": "2026-11-27T12:35:10.845622Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.5.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.5.md",
+      "sha256": "cf875c32955f9fdf7db90658eb9b94781cbb7af48de62218b1fb05a3e3e74adf",
+      "size": 54400,
+      "source_created_at": "2026-11-27T12:46:35.185225Z",
+      "source_modified_at": "2026-11-27T12:46:35.185225Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.6.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.6.md",
+      "sha256": "0f9c31dba6ae8fc020cb39604f3b72f9c4451c3752fc4cbe9ab166ddc1b56eb6",
+      "size": 60267,
+      "source_created_at": "2026-11-27T17:55:27.412836Z",
+      "source_modified_at": "2026-11-27T17:55:27.412836Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.7.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.7.md",
+      "sha256": "cf03ec039df6a1af2530cddfc755de98576dc15fe07fe0c5163c5736b9c7a7a2",
+      "size": 69335,
+      "source_created_at": "2026-11-28T07:11:42.461944Z",
+      "source_modified_at": "2026-11-28T07:11:42.461944Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.8.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.8.md",
+      "sha256": "aa9ddb072482d8ad2df4bc69883095d796c263890eb4c542e6b04366cb1d75c7",
+      "size": 80182,
+      "source_created_at": "2026-11-28T20:44:30.609391Z",
+      "source_modified_at": "2026-11-28T20:44:30.609391Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v0.9.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v0.9.md",
+      "sha256": "c815b705e7c825048f5d121f70b1bd295d94305c439ef339e58b5036bf01f0eb",
+      "size": 90554,
+      "source_created_at": "2026-11-28T23:26:51.548615Z",
+      "source_modified_at": "2026-11-28T23:26:51.548615Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.0.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.0.md",
+      "sha256": "478dd4a557bcf862abd944fe5309a70e509075793ccb882280e2ea089c9d7865",
+      "size": 101623,
+      "source_created_at": "2026-11-28T23:37:48.927037Z",
+      "source_modified_at": "2026-11-28T23:37:48.927037Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.1.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.1.md",
+      "sha256": "ce2d623a887b33cb6cca26c8a9332a390d0f3264e904b2b9385bde7025ea0cd5",
+      "size": 111059,
+      "source_created_at": "2026-11-29T03:03:49.750881Z",
+      "source_modified_at": "2026-11-29T03:03:49.750881Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.2.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.2.md",
+      "sha256": "455296f70bd33aab46cd9d91afa0cb5263ff10284f7ee46f6b3cb9eb2a926bd2",
+      "size": 128830,
+      "source_created_at": "2026-11-29T03:36:11.494764Z",
+      "source_modified_at": "2026-11-29T03:36:11.494764Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.3.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.3.md",
+      "sha256": "30df9b6df09785fec8c2182f22bb907f79073870420e227a77910354ff9a2ead",
+      "size": 139796,
+      "source_created_at": "2026-11-29T03:52:29.366677Z",
+      "source_modified_at": "2026-11-29T03:52:29.366677Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.4.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.4.md",
+      "sha256": "3b19287fc38565958278efae13ced74ab00f9aee5753824b7b9fcb41f05a20d3",
+      "size": 151524,
+      "source_created_at": "2026-11-29T04:26:23.760978Z",
+      "source_modified_at": "2026-11-29T04:26:23.760978Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.5.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.5.md",
+      "sha256": "1791949042284135727deefe1a569c992a104d8077e8b73f60894be426355549",
+      "size": 163461,
+      "source_created_at": "2026-11-29T04:29:33.029541Z",
+      "source_modified_at": "2026-11-29T04:29:33.029541Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.6.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.6.md",
+      "sha256": "84af183ce796affb0194a271388efa8856ff21eddec91dbd4a224e8ea2075ed8",
+      "size": 169614,
+      "source_created_at": "2026-11-29T18:33:49.776002Z",
+      "source_modified_at": "2026-11-29T18:33:49.776002Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.7.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.7.md",
+      "sha256": "31b5849c69729b045cfe15258ea299ec85fdc84c7769680f185c376e49f00665",
+      "size": 191231,
+      "source_created_at": "2026-11-29T18:47:08.386436Z",
+      "source_modified_at": "2026-11-29T18:47:08.386436Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.8.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.8.md",
+      "sha256": "fe711fbfac77cbde19fc097947686301bf5ef2080f4a2fcd80cd073bd5519dbc",
+      "size": 203014,
+      "source_created_at": "2026-11-29T19:14:06.735778Z",
+      "source_modified_at": "2026-11-29T19:14:06.735778Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v1.9.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v1.9.md",
+      "sha256": "58581ab1c05e93207a462cdb91944a7c2188baf19556b700359c9cbf75fda6f7",
+      "size": 214341,
+      "source_created_at": "2026-11-29T19:26:27.168325Z",
+      "source_modified_at": "2026-11-29T19:26:27.168325Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.0.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.0.md",
+      "sha256": "3867456582662f261d314dc7dfe181d2acbcf8d92bbab5ddb09498528a62a93a",
+      "size": 224706,
+      "source_created_at": "2026-12-01T06:47:56.619326Z",
+      "source_modified_at": "2026-12-01T06:47:56.619326Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.1.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.1.md",
+      "sha256": "23750b8eb67601d00b8b764663758918767c1a286c5f9ec030df093a5e7517e6",
+      "size": 235814,
+      "source_created_at": "2026-12-01T06:51:52.315191Z",
+      "source_modified_at": "2026-12-01T06:51:52.315191Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.10.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.10.md",
+      "sha256": "2515c5af0fbe5a71e0b2bdf357c420397b19580675c08b18cb769d89be7d484e",
+      "size": 324848,
+      "source_created_at": "2026-12-13T15:20:59.708940Z",
+      "source_modified_at": "2026-12-13T15:20:59.708940Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.11.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.11.md",
+      "sha256": "6b1bb2cc1b088038b73be1abf647eae905a57ce16649025504440c2d55c13797",
+      "size": 336978,
+      "source_created_at": "2026-12-13T15:25:04.696567Z",
+      "source_modified_at": "2026-12-13T15:25:04.696567Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.12.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.12.md",
+      "sha256": "9301d1f0e43f8c5624676d4838391acb9af88e9ae107eac4a19047ce433c75fb",
+      "size": 350072,
+      "source_created_at": "2026-12-13T15:28:37.140725Z",
+      "source_modified_at": "2026-12-13T15:28:37.140725Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.13.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.13.md",
+      "sha256": "ab87184ed0840696b7abacf2a72e34e79de1c7526c72b37e446cb06f72160098",
+      "size": 361490,
+      "source_created_at": "2026-12-13T15:31:13.864430Z",
+      "source_modified_at": "2026-12-13T15:31:13.864430Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.14.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.14.md",
+      "sha256": "c8af2c4ca543e395bd7ea99dda11e4e04444541df1ab0459c9811cdcd3d57a7f",
+      "size": 372040,
+      "source_created_at": "2026-12-13T15:34:26.949363Z",
+      "source_modified_at": "2026-12-13T15:34:26.949363Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.15.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.15.md",
+      "sha256": "ec0f4d2dbe1edc122131db6b9da8ea20e181c54a2a1ce95511ca36719b99ce58",
+      "size": 385819,
+      "source_created_at": "2026-12-13T15:41:09.960862Z",
+      "source_modified_at": "2026-12-13T15:41:09.960862Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.16.md",
+      "path": "docs/02-business-analysis/approved/Barber_System_Business_Analysis_v2.16.md",
+      "sha256": "5a5ed3318e74062930ac16ddbed0b9070e39579d9876aa053635cdc219bfbbfd",
+      "size": 393608,
+      "source_created_at": "2026-12-13T15:45:15.464103Z",
+      "source_modified_at": "2026-12-13T15:45:15.464103Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.2.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.2.md",
+      "sha256": "8a6eb742306cc1aca6cc8e2b4f54b1db709a04d90dc6f9268af6a04fa28ff645",
+      "size": 243210,
+      "source_created_at": "2026-12-01T06:54:19.076191Z",
+      "source_modified_at": "2026-12-01T06:54:19.076191Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.3.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.3.md",
+      "sha256": "d1721335d6fde9ae8e6c4c2ade630eacfc26338c7e8f7bd305f5e4003f7e1375",
+      "size": 252500,
+      "source_created_at": "2026-12-01T06:56:46.716356Z",
+      "source_modified_at": "2026-12-01T06:56:46.716356Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.4.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.4.md",
+      "sha256": "f818ea1390255dd9c0572040c0f30ef153577f3e63d873483590ec48f9fb0d3f",
+      "size": 260960,
+      "source_created_at": "2026-12-01T06:59:41.219415Z",
+      "source_modified_at": "2026-12-01T06:59:41.219415Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.5.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.5.md",
+      "sha256": "cf4c88eec70c3072b5cf94b5b53dcdb5b5d550acb38880820f6df0c501dd7076",
+      "size": 270012,
+      "source_created_at": "2026-12-01T07:04:59.088964Z",
+      "source_modified_at": "2026-12-01T07:04:59.088964Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.6.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.6.md",
+      "sha256": "4a3e86b56bbe026c1c7c47d48819540bb9ca8d3526e421fa1c262540489d1395",
+      "size": 281519,
+      "source_created_at": "2026-12-12T11:54:56.388321Z",
+      "source_modified_at": "2026-12-12T11:54:56.388321Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.7.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.7.md",
+      "sha256": "f0fa232ada2a8e07c284203fe37240e1b79f33d4d7052b7e69e723e41175725f",
+      "size": 292200,
+      "source_created_at": "2026-12-12T12:15:53.067742Z",
+      "source_modified_at": "2026-12-12T12:15:53.067742Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.8.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.8.md",
+      "sha256": "b086a50f48e1529e491249206c256b69908b043b0a4539cda321401e8665e9e6",
+      "size": 303902,
+      "source_created_at": "2026-12-12T12:22:36.931982Z",
+      "source_modified_at": "2026-12-12T12:22:36.931982Z"
+    },
+    {
+      "original_filename": "Barber_System_Business_Analysis_v2.9.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Business_Analysis_v2.9.md",
+      "sha256": "0507efbe8536d51eba022c6a64226d023a57e8bbbc5b5f4cdc65dce689d7d927",
+      "size": 315276,
+      "source_created_at": "2026-12-13T15:10:33.500691Z",
+      "source_modified_at": "2026-12-13T15:10:33.500691Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v0.2_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v0.2_DRAFT.md",
+      "sha256": "85b9747a5cb9b5a52b80e4caed5072096840b451982beb8e5dcfc9c828d4d287",
+      "size": 18199,
+      "source_created_at": "2026-10-28T17:35:43.121208Z",
+      "source_modified_at": "2026-10-28T17:35:43.121208Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v0.3_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v0.3_DRAFT.md",
+      "sha256": "21c6d0ecc7cc47c186a7d39b614440919f9d3f324e2c9ff8f29cb104761604b9",
+      "size": 26637,
+      "source_created_at": "2026-10-28T18:27:23.199811Z",
+      "source_modified_at": "2026-10-28T18:27:23.199811Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v0.4_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v0.4_DRAFT.md",
+      "sha256": "cc408a3c3668c301d6aec78f7fc7a4d34dfac8b2bcd27dbd243c851b3e3f1592",
+      "size": 16617,
+      "source_created_at": "2026-10-28T18:50:46.905315Z",
+      "source_modified_at": "2026-10-28T18:50:46.905315Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v0.5_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v0.5_DRAFT.md",
+      "sha256": "660085c34a601b73a584237a6c809fa59d327509c3352c744f91e1cb2501ff8f",
+      "size": 23456,
+      "source_created_at": "2026-10-28T21:27:17.372481Z",
+      "source_modified_at": "2026-10-28T21:27:17.372481Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v0.6_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v0.6_DRAFT.md",
+      "sha256": "a8d294347674eeb2240bd37d52c437c7efd556314566a19613082f2855728f79",
+      "size": 24533,
+      "source_created_at": "2026-10-28T21:36:48.782444Z",
+      "source_modified_at": "2026-10-28T21:36:48.782444Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v0.7_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v0.7_DRAFT.md",
+      "sha256": "48772217d5f641855a87fa11bfad85878dc8f23bf54e9541c4d7ab358931ac55",
+      "size": 26647,
+      "source_created_at": "2026-10-28T21:46:44.054149Z",
+      "source_modified_at": "2026-10-28T21:46:44.054149Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v0.8_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v0.8_DRAFT.md",
+      "sha256": "988a363f06e842cb519d593a6a147dfc01f1efd8d80d1e8886e3c1803a925999",
+      "size": 28595,
+      "source_created_at": "2026-10-28T21:54:33.875361Z",
+      "source_modified_at": "2026-10-28T21:54:33.875361Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v0.9_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v0.9_DRAFT.md",
+      "sha256": "aae37759f5cf287e12ea733aac9f869b6ef625e8e77d42a68e5d18b9d3fa780b",
+      "size": 36503,
+      "source_created_at": "2026-10-28T22:12:00.313544Z",
+      "source_modified_at": "2026-10-28T22:12:00.313544Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v1.0_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v1.0_DRAFT.md",
+      "sha256": "1c72f4ca57d7fc0d02a385ee97160d28569b78616d33a87bbec509a62f9c2551",
+      "size": 41360,
+      "source_created_at": "2026-10-28T22:50:37.651119Z",
+      "source_modified_at": "2026-10-28T22:50:37.651119Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v1.1_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v1.1_DRAFT.md",
+      "sha256": "ce56e806bf42b343619ac3e1db898b13355e3158b709c2579bece5596c0423f8",
+      "size": 44837,
+      "source_created_at": "2026-10-28T22:55:31.411427Z",
+      "source_modified_at": "2026-10-28T22:55:31.411427Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v1.2_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v1.2_DRAFT.md",
+      "sha256": "a9172828db32b31c0b8ffe73b0822159a178b0445ae28dd4a58ee83d2962721a",
+      "size": 47776,
+      "source_created_at": "2026-10-29T07:31:11.152494Z",
+      "source_modified_at": "2026-10-29T07:31:11.152494Z"
+    },
+    {
+      "original_filename": "Barber_System_PD-00_Opportunity_Brief_v1.3_DRAFT.md",
+      "path": "docs/01-product-discovery/history/PD-00/Barber_System_PD-00_Opportunity_Brief_v1.3_DRAFT.md",
+      "sha256": "bd10ee0a0dc7240fba012b3a162641d5dbd36a4338f4c5d28bfb072711e2ba75",
+      "size": 50897,
+      "source_created_at": "2026-10-29T07:36:55.851465Z",
+      "source_modified_at": "2026-10-29T07:36:55.851465Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_Final_Handoff_v1.0.md",
+      "path": "docs/01-product-discovery/approved/Barber_System_Product_Discovery_Final_Handoff_v1.0.md",
+      "sha256": "431eb0d10af8ac2ef0e1883acd63906ade73f9dd5bff35781b0b8ff374beb858",
+      "size": 24169,
+      "source_created_at": "2026-11-26T23:25:00.170084Z",
+      "source_modified_at": "2026-11-26T23:25:00.170084Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.1.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.1.md",
+      "sha256": "f8c64baeaf2a29faeb8c615009b2afd04bf2e2d2d6299d071ec2c5bf250062ad",
+      "size": 6555,
+      "source_created_at": "2026-11-26T08:01:20.694347Z",
+      "source_modified_at": "2026-11-26T08:01:20.694347Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.2.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.2.md",
+      "sha256": "af0842af72b3158929eea89d28d20f33048833393996f766fe1e16ad54765f94",
+      "size": 10583,
+      "source_created_at": "2026-11-26T08:21:40.876734Z",
+      "source_modified_at": "2026-11-26T08:21:40.876734Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.3.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.3.md",
+      "sha256": "5b955163ae79829467e86bf96f48665731393d9ca9680a3b292301005343ee8c",
+      "size": 13919,
+      "source_created_at": "2026-11-26T08:35:34.213531Z",
+      "source_modified_at": "2026-11-26T08:35:34.213531Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.4.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.4.md",
+      "sha256": "7b85c9d1673dac4fbe956002b2a80f8e92dabbe5044d9c31fcf07ff86dbcb15a",
+      "size": 18477,
+      "source_created_at": "2026-11-26T08:54:07.791123Z",
+      "source_modified_at": "2026-11-26T08:54:07.791123Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.5.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.5.md",
+      "sha256": "48a249bcf53be1a636625450a0eef018cebdcca21ccd384f7d41296b1b35fe3e",
+      "size": 22585,
+      "source_created_at": "2026-11-26T09:01:55.064861Z",
+      "source_modified_at": "2026-11-26T09:01:55.064861Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.6.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.6.md",
+      "sha256": "047e0b17e261e6a584f5c79ab6d29bc2545df9ae2bde4d7bb0ecb40edf2213b2",
+      "size": 26631,
+      "source_created_at": "2026-11-26T09:27:11.129266Z",
+      "source_modified_at": "2026-11-26T09:27:11.129266Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.7.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.7.md",
+      "sha256": "5b7888975626c77088b102aaf6d3725a269b80dde6d80b8370957b37f443707e",
+      "size": 31330,
+      "source_created_at": "2026-11-26T15:56:13.192308Z",
+      "source_modified_at": "2026-11-26T15:56:13.192308Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.8.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.8.md",
+      "sha256": "1d511164ec123cfe53f552bf10348e736207d21f2ac1b91505b0719b8c53c216",
+      "size": 33887,
+      "source_created_at": "2026-11-26T16:03:31.092746Z",
+      "source_modified_at": "2026-11-26T16:03:31.092746Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v0.9.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v0.9.md",
+      "sha256": "6ac038a1da8c02b842100205e968da071cbfb490bb256ba9b601bcb6eb150101",
+      "size": 40436,
+      "source_created_at": "2026-11-26T21:11:31.554811Z",
+      "source_modified_at": "2026-11-26T21:11:31.554811Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v1.0.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v1.0.md",
+      "sha256": "e4c35c1859fe629bfa4c06498029df8ddac6a803ceba5866d2650d9ad8f4945f",
+      "size": 43872,
+      "source_created_at": "2026-11-26T21:59:22.729953Z",
+      "source_modified_at": "2026-11-26T21:59:22.729953Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v1.1.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v1.1.md",
+      "sha256": "95d0686a4040ed617627c9759b8a894aefcc04765abc0b67f35f05263ff054b0",
+      "size": 47761,
+      "source_created_at": "2026-11-26T22:17:28.957781Z",
+      "source_modified_at": "2026-11-26T22:17:28.957781Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v1.2.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v1.2.md",
+      "sha256": "faf77b570c06f7e9660c1ecee8aa43729ac66975eee407cfad8fb01ca43494a9",
+      "size": 53190,
+      "source_created_at": "2026-11-26T22:27:21.075506Z",
+      "source_modified_at": "2026-11-26T22:27:21.075506Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v1.3.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v1.3.md",
+      "sha256": "95f75b29885c72cf6d33e74ef752c4e41c038fcd9cc6ace4d13d05d43959c575",
+      "size": 61716,
+      "source_created_at": "2026-11-26T22:31:22.533754Z",
+      "source_modified_at": "2026-11-26T22:31:22.533754Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v1.4.md",
+      "path": "docs/01-product-discovery/history/Barber_System_Product_Discovery_v1.4.md",
+      "sha256": "3fc30c56dc22237d95712c97984a66a68186dfd420623c026c19708070b2ba7f",
+      "size": 67798,
+      "source_created_at": "2026-11-26T22:56:52.377513Z",
+      "source_modified_at": "2026-11-26T22:56:52.377513Z"
+    },
+    {
+      "original_filename": "Barber_System_Product_Discovery_v1.5.md",
+      "path": "docs/01-product-discovery/approved/Barber_System_Product_Discovery_v1.5.md",
+      "sha256": "c69af968ad4f33952367b49397db1c726d2a08c5b77ceeedd4161f24dbdc14d2",
+      "size": 71855,
+      "source_created_at": "2026-11-26T23:25:03.016116Z",
+      "source_modified_at": "2026-11-26T23:25:03.016116Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.1.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.1.md",
+      "sha256": "aee986a2108146dba041c7f7212ca14c525654b278a64c2a898222b67e5cb3d5",
+      "size": 17783,
+      "source_created_at": "2026-12-01T06:51:55.246490Z",
+      "source_modified_at": "2026-12-01T06:51:55.246490Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.10.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.10.md",
+      "sha256": "8f3ba98873f4d2ecbb7f24920d7318957b68d2983789d3536f245659624b666e",
+      "size": 55489,
+      "source_created_at": "2026-12-13T15:21:03.426231Z",
+      "source_modified_at": "2026-12-13T15:21:03.426231Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.11.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.11.md",
+      "sha256": "dbd6c7341df260f4f35dc1356fc77d6a9f06b9902767c9ed4d76ec972b6f1a40",
+      "size": 61473,
+      "source_created_at": "2026-12-13T15:25:07.410638Z",
+      "source_modified_at": "2026-12-13T15:25:07.410638Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.12.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.12.md",
+      "sha256": "30ed39e531313cbf5fc323d675d9c8413b6d6ea60a9b11eb80cf560facdfb94c",
+      "size": 67784,
+      "source_created_at": "2026-12-13T15:28:39.797226Z",
+      "source_modified_at": "2026-12-13T15:28:39.797226Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.13.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.13.md",
+      "sha256": "c690a5c5405cdbfeaaa95db7a7e20f0275a14404a80e9610a341b01ce35051a8",
+      "size": 73388,
+      "source_created_at": "2026-12-13T15:31:16.248179Z",
+      "source_modified_at": "2026-12-13T15:31:16.248179Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.14.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.14.md",
+      "sha256": "1aef97112cc4dbc769451e2e3058591b2b3401a75fc9386b93b7daf0f203142f",
+      "size": 79472,
+      "source_created_at": "2026-12-13T15:34:29.365182Z",
+      "source_modified_at": "2026-12-13T15:34:29.365182Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.2.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.2.md",
+      "sha256": "4d00b949a2f5655e9394713c053aa742443857f91cc7590dc68d949f4d058d57",
+      "size": 18690,
+      "source_created_at": "2026-12-01T06:54:21.673546Z",
+      "source_modified_at": "2026-12-01T06:54:21.673546Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.3.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.3.md",
+      "sha256": "c5e44e0708b01dd3a9403755c4cfa6b5df02341cd5c67b55e0c4754d80293179",
+      "size": 21118,
+      "source_created_at": "2026-12-01T06:56:50.048669Z",
+      "source_modified_at": "2026-12-01T06:56:50.048669Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.4.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.4.md",
+      "sha256": "cd2c6f1f2842515648812e77bec8e0c3ad3ee993503cc54b0c97d12e434a9fac",
+      "size": 24429,
+      "source_created_at": "2026-12-01T06:59:43.961446Z",
+      "source_modified_at": "2026-12-01T06:59:43.961446Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.5.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.5.md",
+      "sha256": "b214d8314e7af5af7f4cd76fde6970855efed58ea9694a60d64020a2c93d67a6",
+      "size": 27442,
+      "source_created_at": "2026-12-01T07:05:04.301019Z",
+      "source_modified_at": "2026-12-01T07:05:04.301019Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.6.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.6.md",
+      "sha256": "aa5575f97ecacc7c4a76839ca6cd1267fb542db21f1f166875af97f79f692745",
+      "size": 31395,
+      "source_created_at": "2026-12-12T11:54:59.188998Z",
+      "source_modified_at": "2026-12-12T11:54:59.188998Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.7.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.7.md",
+      "sha256": "7030a3fc43faa1866b349eb5247ddb89eeeb6d241c4d0db757b17dc55a3a4c8f",
+      "size": 36555,
+      "source_created_at": "2026-12-12T12:15:55.613159Z",
+      "source_modified_at": "2026-12-12T12:15:55.613159Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.8.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.8.md",
+      "sha256": "d84b66646ea57c219677eee766f9099a3e8fd9cc83f73b23d13d897bc4785f72",
+      "size": 43337,
+      "source_created_at": "2026-12-12T12:22:39.354188Z",
+      "source_modified_at": "2026-12-12T12:22:39.354188Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_Candidate_v0.9.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_Candidate_v0.9.md",
+      "sha256": "13b678ce8ab40adcb8abd868e2b34e7979fbe42be2798212f8359b5f96820fce",
+      "size": 50114,
+      "source_created_at": "2026-12-13T15:10:36.978896Z",
+      "source_modified_at": "2026-12-13T15:10:36.978896Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_v1.0_APPROVED.md",
+      "path": "docs/02-business-analysis/approved/Barber_System_Requirements_Baseline_v1.0_APPROVED.md",
+      "sha256": "5888e4b44136688e1c0b97a9979b1715e8546e90fd44944017b6d0721feee92d",
+      "size": 33017,
+      "source_created_at": "2026-12-13T15:45:18.228448Z",
+      "source_modified_at": "2026-12-13T15:45:18.228448Z"
+    },
+    {
+      "original_filename": "Barber_System_Requirements_Baseline_v1.0_Approval_Review.md",
+      "path": "docs/02-business-analysis/history/Barber_System_Requirements_Baseline_v1.0_Approval_Review.md",
+      "sha256": "f28ecc2a81d4b2048034429ab0a6a9ba16e4c10f1363e6991d189bac4100e283",
+      "size": 30510,
+      "source_created_at": "2026-12-13T15:41:13.401145Z",
+      "source_modified_at": "2026-12-13T15:41:13.401145Z"
+    },
+    {
+      "original_filename": "Barber_System_SD00_Source_Intake_v0.1_DRAFT.md",
+      "path": "docs/03-system-design/history/Barber_System_SD00_Source_Intake_v0.1_DRAFT.md",
+      "sha256": "4be55d6a9f924761b76ef642010a39ca00c7714e079b23281ff490aa800e3de1",
+      "size": 9617,
+      "source_created_at": "2026-12-13T16:10:07.257306Z",
+      "source_modified_at": "2026-12-13T16:10:07.257306Z"
+    },
+    {
+      "original_filename": "Barber_System_SD00_Source_Intake_v1.0_APPROVED.md",
+      "path": "docs/03-system-design/history/Barber_System_SD00_Source_Intake_v1.0_APPROVED.md",
+      "sha256": "456a12314caf357506dbadda26156c31aa08884e571a0c125495467824735215",
+      "size": 10508,
+      "source_created_at": "2026-12-13T16:44:49.056425Z",
+      "source_modified_at": "2026-12-13T16:44:49.056425Z"
+    },
+    {
+      "original_filename": "Barber_System_SD01_Architecture_Drivers_v0.1_DRAFT.md",
+      "path": "docs/03-system-design/history/Barber_System_SD01_Architecture_Drivers_v0.1_DRAFT.md",
+      "sha256": "e187e914d7aaa140ee103aca0c1d4392616818c008610986d717f5aea2333b51",
+      "size": 7409,
+      "source_created_at": "2026-12-13T16:44:51.736518Z",
+      "source_modified_at": "2026-12-13T16:44:51.736518Z"
+    },
+    {
+      "original_filename": "Barber_System_System_Design_Kickoff_v0.1.md",
+      "path": "docs/02-business-analysis/handoff/Barber_System_System_Design_Kickoff_v0.1.md",
+      "sha256": "9515e2e4eb973dac6bb7b00a428aee563eb77b434f991affdf8226c6d2ff32e0",
+      "size": 12565,
+      "source_created_at": "2026-12-13T15:45:23.311421Z",
+      "source_modified_at": "2026-12-13T15:45:23.311421Z"
+    }
+  ]
+}

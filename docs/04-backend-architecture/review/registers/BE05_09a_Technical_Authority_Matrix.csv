@@ -1,0 +1,11 @@
+﻿id,capability,authorized_actor,guard,disposition
+TA01,Staff session issuance,Credential-verified principal,"G1, fresh epoch/credential, no new grant",H04; conditional
+TA02,Logout own session,Current binding or authorized revocation process,G1; revoke authority before clear,H04 H17
+TA03,Global disable/reset/re-enable,Separately designated identity administrator,Actor and target G1; SA01; no owner/commercial implicit rights,HELD H04 H18
+TA04,Provision tenant or first privileged grant,Separately approved operations procedure,No public self-grant; controlled attribution and state,HELD H18
+TA05,Outcome reconciliation,Current scoped actor or verified original proof,CP-01; current projection; no new effect from expired admission,H17 H20
+TA06,Due-job discovery/claim,Purpose-specific runtime identity,Minimal metadata; no broad customer access; claim txn separate,H04 H07 H20; BE07
+TA07,Audit read,Separately designated necessary purpose,Scoped records; minimum fields; no broad commercial access,HELD H05
+TA08,Migration/restore,Authorized operations identity,Quiesced controlled environment; reconcile before service,H05 H08 H10
+TA09,Secret/key administration,Designated security operations identity,Separate environment and purpose; audited rotation,H04 H05 H18
+TA10,Privileged factor enrollment/recovery,Separately approved identity process,"Current authority, independent evidence and recovery review",HELD H04 H18

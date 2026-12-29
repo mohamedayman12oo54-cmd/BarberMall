@@ -1,0 +1,39 @@
+﻿id,commands,stimulus,expected_observation,validation_package,holds,status
+R01,C01/C01,"Same barber overlap, different channels",At most one protected interval; loser no proof/cursor/effect,V01,H10 H14,NOT_EXECUTED
+R02,C01/C01,Adjacent exact half-open intervals,Both may commit if all guards pass,V01,H02 H10,NOT_EXECUTED
+R03,C01/C01,"Automatic allocations competing, eligible set changes",Only committed automatic selection advances cursor; fresh second choice,V01 V07,H01 H10,NOT_EXECUTED
+R04,C02/C01,Reschedule target occupied,Old booking intact on conflict; no partial agreement,V01 V05,H19 H10,NOT_EXECUTED
+R05,C02/C03,Same booking expected version,First valid change wins; stale action rejected,V02,H14 H10,NOT_EXECUTED
+R06,C04/C01,Hours/absence edit vs booking,Edit-first booking revalidated; booking-first conflicting edit refused,V02,H02 H10,NOT_EXECUTED
+R07,C04/C01,Eligibility or roster edit vs auto allocation,No ineligible resource; anchor preserved,V02 V07,H01 H10,NOT_EXECUTED
+R08,C05/C01,Offer terms changed while customer decides,No silent repricing; prior accepted agreement preserved,V02,H19 H10,NOT_EXECUTED
+R09,C09/C01,Expiry while waiting for guard,No new commitment at/after applicable time; H14 hold,V03,H14,NOT_EXECUTED
+R10,C09/C02,Renewal vs reschedule; unverified renewal,Only verified current renewal; no lapse replacement,V02 V03,H06 H14,NOT_EXECUTED
+R11,C06/C07,Check-in exactly grace deadline vs evaluator,Timely accepted fact protected; strict after only,V03,H03 H14,NOT_EXECUTED
+R12,C02/C07,Reschedule changes due job version,Old job no-op; evaluate current deadline only,V03 V07,H03 H14,NOT_EXECUTED
+R13,C08/C01,Restore vs conflicting new booking,No displacement; restore only when feasible,V01 V07,H15,NOT_EXECUTED
+R14,C06/C06,Actual starts same barber; missing finish,No incompatible actual facts; no fabricated finish,V07,H15,NOT_EXECUTED
+R15,C01/C01,"Same intent, different keys",Consumed confirmation proof cannot authorize second commitment,V05 V06,H04 H20,NOT_EXECUTED
+R16,C01/C01,Same scope/key/fingerprint concurrent,One effect and durable outcome; current authorized replay,V05,H20,NOT_EXECUTED
+R17,C01/C01,Same key changed terms or payload,Conflict; no second effect,V05,H20,NOT_EXECUTED
+R18,C01/RT09,Commit response lost,Current scoped reconciliation returns prior effect,V05,H20,NOT_EXECUTED
+R19,C01/RT09,Connection lost before commit; absent result,Retry only after authoritative rollback/absence and admitted intent,V05,H20,NOT_EXECUTED
+R20,RT09/cleanup,Replay after purge or backup gap,No blind retry; hold/reconcile,V05 V08,H05 H20,NOT_EXECUTED
+R21,C10/C01,Global disable vs staff booking A/B,Decision after revoke denied; prior committed effect remains,V04,H17,NOT_EXECUTED
+R22,C10/C09,Commercial grant revoked vs renewal,Fresh permission at ordered decision,V04,H06 H17,NOT_EXECUTED
+R23,C10/C06,Branch grant revoked vs actual fact,No stale scope accepts event,V04,H17,NOT_EXECUTED
+R24,C10/login,Session issue/logout vs global disable,Old epoch/session cannot issue authority,V04 V06,H04 H17,NOT_EXECUTED
+R25,RT09/C10,Replay/read after revocation,No unauthorized private response,V04 V05,H17 H20,NOT_EXECUTED
+R26,RT02/RT03,Resend vs verify old challenge,Only current valid proof; no old delivery reenable,V06,H04,NOT_EXECUTED
+R27,RT03/C01,Proof expires/consumed while waiting,Fresh proof gate; no second effect,V03 V06,H04 H14,NOT_EXECUTED
+R28,C01/RT10,Closure/disposition vs existing/new obligation,No premature erasure; no unapproved closure,V08,H05 H15,NOT_EXECUTED
+R29,C07/job claim,Worker claim superseded/restarted,Fence stale completion; recheck state; one effect,V05 V07,H10 H20,NOT_EXECUTED
+R30,C01/C02,Deferred FK/EX001/critical audit failure,All staged writes rollback; no success,V01 V05,H10,NOT_EXECUTED
+R31,C10/C10,Opposite actor/target principal orders,Canonical root ordering; bounded deadlock handling,V04,H17,NOT_EXECUTED
+R32,C01/C01,"Different tenants, independent principals",No artificial global serialization; measure shared capacity,V09,H08,NOT_EXECUTED
+R33,C01/C03,"Logical decision before deadline, durable commit after",Cannot assert literal commit compliance; hold until interpretation/proof,V03,H14,NOT_EXECUTED
+R34,C03/C07,"At scheduled start, at grace boundary, clock jump",Strict cutoff; no early no-show; fail closed unhealthy clock,V03,H14 H03,NOT_EXECUTED
+R35,C01/RT09,Outcome lookup after successful booking now cancelled/lapsed,Historical result distinct from present state; no new booking; current scope,V05,H20,NOT_EXECUTED
+R36,C01/C04,"Deadlock, lock timeout and retry after change",Whole transaction fresh state; no stale objects; bounded retries,V02 V05,H10 H14,NOT_EXECUTED
+R37,C08/C01,Same correction with different operation keys,No duplicate replacement; current original and unique correction reference,V01 V05,H15 H20,NOT_EXECUTED
+R38,RT09/restore,Prior success lost from recovered primary,Do not infer nonexecution; approved recovery evidence,V08,H05 H20,NOT_EXECUTED

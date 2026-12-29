@@ -1,0 +1,23 @@
+﻿id,failure,criticality,safe_behavior,recovery,invariant,holds
+F01,Primary unavailable,Critical,Fail closed private/decisive reads and writes,Restore trusted primary; reconcile unknown,No cached authority,H08 H10 H20
+F02,Web crash before commit,Critical,Do not report success,Confirm rollback or reconcile,No partial business effect,H10 H20
+F03,Commit response lost,Critical,Unknown; do not rebook,OA-01 authorized reconcile; safe absence conditions,No blind retry,H20
+F04,Worker stops after durable intent,Degraded,Preserve committed work,Recover due jobs and expired claims,No job loss assumed without proof,H08 H10
+F05,Worker pauses across lease,Critical,Old epoch cannot complete DB effect,Current claim and CP-01 revalidation,Remote send not fenced by DB,H17 H20
+F06,Email provider known no-send,Degraded,Verification not complete,Bounded safe retry if still valid,No network under lock,H04 H08
+F07,Email provider timeout/unknown,Degraded,Unknown delivery; no proof,Provider status if supported or REVIEW; approved fresh challenge,No blind repeated send,H04 H20
+F08,Email arrives late/superseded,Degraded,Reject invalid proof,Fresh challenge subject to limits,No extension of old code,H04 H14
+F09,No-show delayed,Critical,Preserve current obligation until valid transition,Rediscover current version; strict deadline guard,No early release or cascade,H03 H14
+F10,Commercial evaluator delayed,Critical,Effective lapse checked at each decision,Refresh projection only,No new entitlement,H14
+F11,Asset staging succeeded DB refused,Degraded,Private orphan,Reconcile outcome/reference before approved cleanup,No blind delete,H05 H20
+F12,Published asset unavailable,Degraded,Safe placeholder,Verify exact object and authorized restoration,No private fallback,H05 H08
+F13,Audit persistence fails,Critical,Rollback required mutation,"Restore evidence path, reconcile",Telemetry separate,H10 H20
+F14,Telemetry exporter fails,Degraded,Best-effort diagnostic loss; preserve audit,"Bound buffers, alert independently",No memory/disk unbounded,H05 H08
+F15,Restore from older point,Critical,Isolate; hold affected flows,"DR-01 reconcile later facts, authority, disposition",No blind reopen/replay,H05 H17 H20
+F16,Key unavailable/rotation mismatch,Critical,Gate dependent capability,Approved key recovery/rotation; revalidate,No insecure fallback,H04 H05 H20
+F17,Disposition interrupted,Critical,Stop destructive steps,Authorized case/step reconciliation,No assumed erasure,H05 H15
+F18,Migration incompatible,Critical,Quiesce affected writes/jobs,Compatible rollback or forward fix/restore,No blind rollback,H08 H10 H16
+F19,Abuse accounting unavailable,Degraded,Fail closed affected intake,Restore bounded shared accounting,No auth bypass,H04 H08
+F20,Capacity overload,Degraded,Bound intake and claim concurrency,Measure bottleneck; safe recovery of backlog,No discard committed work,H08 H10
+F21,Clock anomaly,Critical,Hold affected temporal decision,Time integrity verification; H14 interpretation/proof,No fabricated deadline,H14
+F22,Revocation during work,Critical,Current authority checked at decision,CP-01 ordering and purpose-limited jobs,No use of stale staff authority,H17

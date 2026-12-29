@@ -1,0 +1,21 @@
+﻿id,source,subject,design_status,resolution,remaining_holds,owner_and_validation
+SA01,BE04/11,Global outcome,Materialized candidate,global_operation_outcome; actor and target FK; result_class and horizon extensions,H17 H18 H20,M02; G02; V02 V04 V05
+SA02,BE04/11,Bounded admission,Conditional refinement,"Authenticated context, expiry + key version in outcomes; no persistent intent registry yet",H04 H05 H20,M06/M02; V05
+SA03,BE04/11,Current projection and EX001,Retained; proof pending,"FK065/FK067 and EX001 unchanged, same booking + exact tuple; correction ref guarded",H02 H03 H10 H14 H15,M06; V01 V03
+SA04,BE04/11,Principal anchors,Retained; proof pending,G1 before G2; current epoch and grants; no implicit FK lock bypass,H17 H18,M02; V02 V04
+SA05,BE04/11,Decision/commit evidence,Blocked interpretation/proof,decided_at is not durable commit; no deadline margin claimed to guarantee it,H14,Founder/Backend/QA; V03
+SA06,BE04/11,Job coordination,Refined,JCP-01; dispatch evidence + job age/version; no external exactly-once,H04 H08 H17 H20,Platform/M08/M06; V05 V06
+SA07,BE05/08,Digest key versions,Materialized candidate,Explicit binding/digest versions and fingerprint key version; safe rotation required,H04 H05 H20,M02/M08; V04 V06
+SA08,BE05/08,Privileged factor and step-up,Blocked selection/authority,No invented factor enrollment/storage/provider; privileged workflows withheld,H04 H06 H18,M02/M09; V02 V04 V06
+SA09,BE05/08,Aggregate abuse accounting,Materialized candidate,"abuse_budget, protected scoped unique window; no reset on rotation",H04 H05 H08 H20,Platform/M02/M08; V04 V06 V09
+SA10,BE05/08,Admission retention,Conditional refinement,No new effect after expiry; align key and outcome lifetime; no safe absence after gap,H05 H20,M06/M02; V05 V08
+SA11,BE05/08,RLS and narrow root access,Blocked proof,"Least privilege capability grants, current scope, no general bypass; precise policy DDL and implicit lock proof pending",H10 H16 H17,Security/Backend; V02 V04
+SA12,BE05/08,Proof lifetime and disposition,Conditional refinement,One grant/challenge existing UQ; retain contact independently; remove terminal envelope before job then grant/challenge only if FK and lawful policy permit,H04 H05 H20,M08/M10; V06 V08
+SA13,BE06/17,Resource versions and typed receipts,Materialized + held edges,barber/offer/asset/config versions; typed outcome and correction references; exact version routing; renewal SOP remains held,H06 H15 H16 H18 H19 H20,M02–M06/M09; V02 V05 V10
+SA14,BE06/17,Guest initiation and recovery,Blocked recovery evidence,"Existing intent_binding plus reviewed protected browser context, binding_key_version; lost proof cannot grant access; no recovery mechanism invented",H04 H05 H20,M08/M06; V05 V06
+SA15,BE06/17,Projections and publication,Refined + held upload,"Explicit brand/branch allowlist, offer kind/description/publication patch, immutable assets; cursor bounded, upload not exposed",H02 H05 H08 H09 H16 H17,M01/M03/M04; V04 V10
+SA16,BE07/14,Shared durable budget,Materialized candidate,abuse_budget unique with nulls not distinct; stable protected namespace; separate precharge transaction; fixed-window candidate only,H04 H05 H08 H20,Platform/M02/M08; V06 V09
+SA17,BE07/14,Asset integrity,Materialized metadata; staging held,"Version, label, digest, object version, verified_at; row only for verified object; staged upload/cleanup SOP not yet approved",H05 H08 H16 H17 H20,M03; V04 V08
+SA18,BE07/14,Job contract/budget/dispatch,Materialized candidate,"admitted_at, contract_version, grace identity FK, dispatch intent and classification; no automatic reclaim send if ambiguous",H03 H04 H05 H08 H14 H16 H20,Platform/M08/M06; V03 V05 V06
+SA19,BE07/14,Keys and restore fencing,Conditional refinement,Key versions/expiry retained; old runtime isolation and recovery barrier external to restored epoch; key and purge policy unresolved,H04 H05 H17 H20,Ops/Security/QA; V05 V08
+SA20,BE07/14,Release and remaining integration,Refined + blocked subflows,"Versioned schema/contract, field maps and error mapping; privileged, SOP and upload unresolved; no silent releases",H04 H05 H06 H08 H15 H16 H18 H20,Backend/Ops/QA; V04 V08 V10

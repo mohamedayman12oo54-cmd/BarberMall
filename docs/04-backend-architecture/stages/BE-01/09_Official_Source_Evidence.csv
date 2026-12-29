@@ -1,0 +1,31 @@
+id,url,observed_scope,review_date,evidence_type
+W01,https://devguide.python.org/versions/,Python release support,2026-12-13,Official documentation; not locally executed
+W02,https://www.postgresql.org/support/versioning/,PG18/17/19 lifecycle and minor releases,2026-12-13,Official documentation; not locally executed
+W03,https://www.djangoproject.com/download/,Django support series and future roadmap,2026-12-13,Official documentation; not locally executed
+W04,https://docs.djangoproject.com/en/5.2/releases/5.2/,Python 3.14 compatibility,2026-12-13,Official documentation; not locally executed
+W05,https://docs.djangoproject.com/en/5.2/ref/databases/,PG and driver minimums,2026-12-13,Official documentation; not locally executed
+W06,https://www.django-rest-framework.org/community/release-notes/,DRF 3.18 release 2026-08-07,2026-12-13,Official documentation; not locally executed
+W07,https://www.django-rest-framework.org/,Django/Python supported series,2026-12-13,Official documentation; not locally executed
+W08,https://www.psycopg.org/psycopg3/docs/basic/install.html,Driver tested OS and version range,2026-12-13,Official documentation; not locally executed
+W09,https://docs.djangoproject.com/en/5.2/topics/db/transactions/,Atomic transaction primitives,2026-12-13,Official documentation; not locally executed
+W10,https://docs.djangoproject.com/en/5.2/ref/contrib/postgres/constraints/,ExclusionConstraint,2026-12-13,Official documentation; not locally executed
+W11,https://www.postgresql.org/docs/18/rangetypes.html,Range semantics and exclusion,2026-12-13,Official documentation; not locally executed
+W12,https://www.postgresql.org/docs/18/btree-gist.html,Scalar GiST operator support,2026-12-13,Official documentation; not locally executed
+W13,https://www.postgresql.org/docs/18/ddl-rowsecurity.html,Row-policy scope and bypass roles,2026-12-13,Official documentation; not locally executed
+W14,https://www.postgresql.org/docs/18/functions-datetime.html,Transaction vs fresh wall clock,2026-12-13,Official documentation; not locally executed
+W15,https://docs.djangoproject.com/en/5.2/topics/async/,Async transaction limitation,2026-12-13,Official documentation; not locally executed
+W16,https://docs.djangoproject.com/en/5.2/topics/http/sessions/,Session persistence,2026-12-13,Official documentation; not locally executed
+W17,https://www.django-rest-framework.org/api-guide/authentication/,Session authentication and CSRF considerations,2026-12-13,Official documentation; not locally executed
+W18,https://docs.djangoproject.com/en/5.2/ref/models/querysets/,Row locks and TransactionTestCase caveat,2026-12-13,Official documentation; not locally executed
+W19,https://fastapi.tiangolo.com/features/,FastAPI features,2026-12-13,Official documentation; not locally executed
+W20,https://docs.sqlalchemy.org/en/20/dialects/postgresql.html,SQLAlchemy PG-specific features,2026-12-13,Official documentation; not locally executed
+W21,https://docs.nestjs.com/modules,Nest module structure,2026-12-13,Official documentation; not locally executed
+W22,https://typeorm.io/docs/transactions/,TypeORM transaction support,2026-12-13,Official documentation; not locally executed
+W23,https://typeorm.io/docs/migrations/api/,TypeORM PG exclusion support,2026-12-13,Official documentation; not locally executed
+W24,https://learn.microsoft.com/lifecycle/products/microsoft-net-and-net-core,.NET 10 lifecycle,2026-12-13,Official documentation; not locally executed
+W25,https://learn.microsoft.com/en-us/ef/core/saving/transactions,EF Core transactions,2026-12-13,Official documentation; not locally executed
+W26,https://www.npgsql.org/efcore/release-notes/10.0.html,Npgsql EF10 PG18 support,2026-12-13,Official documentation; not locally executed
+W27,https://nodejs.org/en/about/previous-releases,Node release support,2026-12-13,Official documentation; not locally executed
+W28,https://docs.nestjs.com/faq/versions,Nest compatibility,2026-12-13,Official documentation; not locally executed
+W29,https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/,Deployment security/operability,2026-12-13,Official documentation; not locally executed
+W30,https://www.postgresql.org/docs/18/transaction-iso.html,Isolation semantics,2026-12-13,Official documentation; not locally executed

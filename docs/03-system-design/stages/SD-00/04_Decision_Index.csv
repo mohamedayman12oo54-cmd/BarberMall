@@ -1,0 +1,34 @@
+﻿id,source,section,status,intake_summary,caveat
+BA-D-001,Barber_System_Business_Analysis_v2.16.md,6,APPROVED upstream,Owner policy control and branch-scoped booking operations,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-002,Barber_System_Business_Analysis_v2.16.md,7,APPROVED upstream,Named barber honored; automatic Any Barber online; eligible manual or automatic assignment in branch,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-003,Barber_System_Business_Analysis_v2.16.md,9,APPROVED upstream,Owner-configured standard expected duration,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-004,Barber_System_Business_Analysis_v2.16.md,10,APPROVED upstream,Manual service progression and limited customer visibility,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-005,Barber_System_Business_Analysis_v2.16.md,11,APPROVED upstream,Progress only on ordinary overrun; no automatic cascade,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-006,Barber_System_Business_Analysis_v2.16.md,12,APPROVED upstream,Owner-set grace and automatic No-Show direction,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-007,Barber_System_Business_Analysis_v2.16.md,13,APPROVED upstream,Authorized staff alone records actual arrival,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-008,Barber_System_Business_Analysis_v2.16.md,14,APPROVED upstream,Reasoned false-No-Show recovery without displacing others,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-009,Barber_System_Business_Analysis_v2.16.md,15,APPROVED upstream,"Secure voluntary self-cancel/reschedule, narrowed later by D-015",See latest BA decisions and approved baseline; summary does not replace source
+BA-D-010,Barber_System_Business_Analysis_v2.16.md,16,APPROVED upstream,"Strictly before scheduled start, subject to eligibility",See latest BA decisions and approved baseline; summary does not replace source
+BA-D-011,Barber_System_Business_Analysis_v2.16.md,17,APPROVED upstream,Fair Rotation among eligible available barbers; tie detail open,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-012,Barber_System_Business_Analysis_v2.16.md,19,APPROVED upstream,"Guest without mandatory account, narrowed by D-015",See latest BA decisions and approved baseline; summary does not replace source
+BA-D-013,Barber_System_Business_Analysis_v2.16.md,20,APPROVED upstream,Mobile contact mandatory both channels,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-014,Barber_System_Business_Analysis_v2.16.md,20,APPROVED upstream,Online email verification; assisted email optional,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-015,Barber_System_Business_Analysis_v2.16.md,21,APPROVED upstream,Defer in-branch independent self-service and QR/link,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-016,Barber_System_Business_Analysis_v2.16.md,24,APPROVED upstream,Fresh OTP to originally verified email for every new online management session,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-017,Barber_System_Business_Analysis_v2.16.md,25,APPROVED upstream,One active regular or preconfigured composite service per booking,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-018,Barber_System_Business_Analysis_v2.16.md,26,APPROVED upstream,Branch hours inherited; owner-configured bounded barber exceptions,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-019,Barber_System_Business_Analysis_v2.16.md,27,APPROVED upstream,One tenant-wide owner-controlled grace,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-020,Barber_System_Business_Analysis_v2.16.md,28,APPROVED upstream,At/before deadline check-in timely; auto No-Show strictly after,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-021,Barber_System_Business_Analysis_v2.16.md,29,APPROVED upstream,Reject schedule edit invalidating existing confirmed bookings,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-022,Barber_System_Business_Analysis_v2.16.md,30,APPROVED upstream,Preserve confirmed agreed price/currency/duration against catalog changes,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-023,Barber_System_Business_Analysis_v2.16.md,31,APPROVED upstream,Ordinary post-start changes forbidden for staff and guest,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-024,Barber_System_Business_Analysis_v2.16.md,32,APPROVED upstream,Fixed start grid; full interval fits,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-025,Barber_System_Business_Analysis_v2.16.md,33,APPROVED upstream,"15-minute increment, not duration or buffer",See latest BA decisions and approved baseline; summary does not replace source
+BA-D-026,Barber_System_Business_Analysis_v2.16.md,34,APPROVED upstream,Planned reservation; turn-aware actual execution,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-027,Barber_System_Business_Analysis_v2.16.md,35,APPROVED upstream,Ordinary lapse protects confirmed commitments and blocks new,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-028,Barber_System_Business_Analysis_v2.16.md,36,APPROVED upstream,Nonempty simple display name both channels,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-029,Barber_System_Business_Analysis_v2.16.md,37,APPROVED upstream,Booking-only data purpose; marketing deferred,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-030,Barber_System_Business_Analysis_v2.16.md,38,APPROVED upstream,"Separate formal closure, finite legally approved retention/deletion direction",See latest BA decisions and approved baseline; summary does not replace source
+BA-D-031,Barber_System_Business_Analysis_v2.16.md,39,APPROVED upstream,Lapse retains eligible original view/cancel/fulfillment; no reschedule,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-032,Barber_System_Business_Analysis_v2.16.md,40,APPROVED upstream,Clock-aligned :00/:15/:30/:45; no bypass,See latest BA decisions and approved baseline; summary does not replace source
+BA-D-033,Barber_System_Business_Analysis_v2.16.md,41,APPROVED upstream,Platform-only verified manual renewal; informational lapsed storefront; narrow post-obligation owner access,See latest BA decisions and approved baseline; summary does not replace source

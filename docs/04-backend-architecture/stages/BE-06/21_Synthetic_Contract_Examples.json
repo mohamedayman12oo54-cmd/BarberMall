@@ -1,0 +1,242 @@
+[
+  {
+    "schema": "OnlineIntent",
+    "example": {
+      "branch_id": "00000000-0000-4000-8000-000000000001",
+      "offer_id": "00000000-0000-4000-8000-000000000002",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "AUTO"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      },
+      "contact": {
+        "display_name": "Synthetic Guest",
+        "mobile": "SYNTHETIC_ONLY",
+        "email": "guest@example.invalid"
+      }
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "OnlineConfirm",
+    "example": {
+      "intent_ref": "00000000-0000-4000-8000-000000000004",
+      "intent": {
+        "branch_id": "00000000-0000-4000-8000-000000000001",
+        "offer_id": "00000000-0000-4000-8000-000000000002",
+        "slot": {
+          "start_at": "2030-01-01T10:00:00+02:00",
+          "end_at": "2030-01-01T10:40:00+02:00",
+          "local_start": "2030-01-01T10:00:00",
+          "zone_name": "Africa/Cairo",
+          "utc_offset_seconds": 7200
+        },
+        "allocation": {
+          "mode": "AUTO"
+        },
+        "terms": {
+          "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+          "price": "100.00",
+          "currency": "EGP",
+          "duration_minutes": 40,
+          "accepted": true
+        },
+        "contact": {
+          "display_name": "Synthetic Guest",
+          "mobile": "SYNTHETIC_ONLY",
+          "email": "guest@example.invalid"
+        }
+      }
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "AssistedConfirm",
+    "example": {
+      "branch_id": "00000000-0000-4000-8000-000000000001",
+      "offer_id": "00000000-0000-4000-8000-000000000002",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "AUTO"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      },
+      "contact": {
+        "display_name": "Synthetic Walk-in",
+        "mobile": "SYNTHETIC_ONLY"
+      }
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "GuestReschedule",
+    "example": {
+      "expected_version": "2",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "NAMED",
+        "barber_id": "00000000-0000-4000-8000-000000000001"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      }
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "VersionOnly",
+    "example": {
+      "expected_version": "2"
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "ChallengeReceipt",
+    "example": {
+      "request_ref": "00000000-0000-4000-8000-000000000001",
+      "message": "REQUEST_RECEIVED"
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "ProofReceipt",
+    "example": {
+      "purpose": "CONFIRM_INTENT",
+      "intent_ref": "00000000-0000-4000-8000-000000000004",
+      "expires_at": "2030-01-01T09:59:00+02:00"
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "CommandReceipt",
+    "example": {
+      "outcome": {
+        "operation_key": "00000000-0000-4000-8000-000000000001",
+        "result": "COMMITTED",
+        "result_code": "BOOKING_CONFIRMED",
+        "decided_at": "2030-01-01T09:50:00+02:00",
+        "booking_id": "00000000-0000-4000-8000-000000000002",
+        "committed_version": "1",
+        "revision_ref": "00000000-0000-4000-8000-000000000003"
+      },
+      "replayed": false
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "ReconcileResult",
+    "example": {
+      "resolution": "UNKNOWN"
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "ReconcileResult",
+    "example": {
+      "resolution": "SAFE_TO_RETRY"
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "Problem",
+    "example": {
+      "type": "about:blank",
+      "title": "Conflict",
+      "status": 409,
+      "code": "SLOT_CONFLICT",
+      "outcome": "NO_EFFECT",
+      "correlation_id": "00000000-0000-4000-8000-000000000004"
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "Problem",
+    "example": {
+      "type": "about:blank",
+      "title": "Outcome unknown",
+      "status": 503,
+      "code": "OUTCOME_UNKNOWN",
+      "outcome": "UNKNOWN",
+      "correlation_id": "00000000-0000-4000-8000-000000000004"
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "GuestAdmission",
+    "example": {
+      "operation": "confirmOnline",
+      "intent": {
+        "intent_ref": "00000000-0000-4000-8000-000000000004",
+        "intent": {
+          "branch_id": "00000000-0000-4000-8000-000000000001",
+          "offer_id": "00000000-0000-4000-8000-000000000002",
+          "slot": {
+            "start_at": "2030-01-01T10:00:00+02:00",
+            "end_at": "2030-01-01T10:40:00+02:00",
+            "local_start": "2030-01-01T10:00:00",
+            "zone_name": "Africa/Cairo",
+            "utc_offset_seconds": 7200
+          },
+          "allocation": {
+            "mode": "AUTO"
+          },
+          "terms": {
+            "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+            "price": "100.00",
+            "currency": "EGP",
+            "duration_minutes": 40,
+            "accepted": true
+          },
+          "contact": {
+            "display_name": "Synthetic Guest",
+            "mobile": "SYNTHETIC_ONLY",
+            "email": "guest@example.invalid"
+          }
+        }
+      }
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  },
+  {
+    "schema": "Renewal",
+    "example": {
+      "expected_version": "3",
+      "verified_evidence_ref": "00000000-0000-4000-8000-000000000002",
+      "approved_period_ref": "00000000-0000-4000-8000-000000000003"
+    },
+    "note": "Synthetic shape example; not real booking, approved policy, identity, date horizon, or secret."
+  }
+]

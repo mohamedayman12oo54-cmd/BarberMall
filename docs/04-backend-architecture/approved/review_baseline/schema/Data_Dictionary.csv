@@ -1,0 +1,345 @@
+﻿table,column,pg_type,nullable,default_policy,meaning
+tenant,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+tenant,slug,varchar(128),N,No database default; explicit owner/approved framework writes,Canonical public route key; rules TBD
+tenant,public_name,text,N,No database default; explicit owner/approved framework writes,Published business name
+tenant,brand_content,jsonb,N,No database default; explicit owner/approved framework writes,"Allowlisted public branding fields only; validated schema, not arbitrary secrets"
+tenant,published,boolean,N,No database default; explicit owner/approved framework writes,Explicit publication flag; lapse does not toggle
+tenant,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Authoritative creation time
+tenant,current_grace_id,uuid,Y,No database default; explicit owner/approved framework writes,Configured tenant-wide policy; null means not ready
+tenant,version,bigint,N,No database default; explicit owner/approved framework writes,Coordinated configuration revision
+principal,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+principal,login_identifier,varchar(254),N,No database default; explicit owner/approved framework writes,Canonical sign-in identifier; enrollment/normalization held H04
+principal,password_hash,varchar(128),N,No database default; explicit owner/approved framework writes,Django encoded credential; never plaintext; disabled account usable flag separately
+principal,last_login,timestamptz,Y,No database default; explicit owner/approved framework writes,Django authentication metadata; not authority
+principal,is_active,boolean,N,No database default; explicit owner/approved framework writes,Current identity enabled state
+principal,identity_epoch,bigint,N,No database default; explicit owner/approved framework writes,Increment upon global authority revocation/change
+principal,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Creation evidence
+branch,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+branch,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+branch,public_name,text,N,No database default; explicit owner/approved framework writes,Branch label
+branch,public_content,jsonb,N,No database default; explicit owner/approved framework writes,Allowlisted address/display content only
+branch,zone_name,text,Y,No database default; explicit owner/approved framework writes,IANA zone; unconfigured branch not bookable
+branch,active,boolean,N,No database default; explicit owner/approved framework writes,"Resource availability setting, not commercial state"
+branch,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Creation time
+branch,version,bigint,N,No database default; explicit owner/approved framework writes,Configuration revision
+barber,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+barber,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+barber,display_name,text,N,No database default; explicit owner/approved framework writes,Resource display label
+barber,active,boolean,N,No database default; explicit owner/approved framework writes,Resource availability; guarded changes
+barber,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Creation time
+barber_branch,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+barber_branch,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+barber_branch,branch_id,uuid,N,No database default; explicit owner/approved framework writes,Branch scope
+barber_branch,barber_id,uuid,N,No database default; explicit owner/approved framework writes,Canonical resource identity
+barber_branch,active,boolean,N,No database default; explicit owner/approved framework writes,Current roster participation
+barber_branch,rotation_order,bigint,N,No database default; explicit owner/approved framework writes,"Stable monotonic insertion order per branch, never reused"
+barber_branch,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Creation time
+grace_revision,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+grace_revision,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+grace_revision,revision,bigint,N,No database default; explicit owner/approved framework writes,Tenant-local version
+grace_revision,grace_minutes,integer,N,No database default; explicit owner/approved framework writes,Exact nonnegative elapsed minutes; business range/default H03
+grace_revision,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Policy version time
+grace_revision,actor_id,uuid,N,No database default; explicit owner/approved framework writes,Attributable principal
+tenant_asset,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+tenant_asset,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+tenant_asset,object_ref,varchar(512),N,No database default; explicit owner/approved framework writes,Opaque durable storage reference; not arbitrary external URL
+tenant_asset,media_type,text,N,No database default; explicit owner/approved framework writes,Validated content classification
+tenant_asset,alt_text,text,Y,No database default; explicit owner/approved framework writes,Public description
+tenant_asset,publish_state,text,N,No database default; explicit owner/approved framework writes,Unpublished/published; public allowlist only
+tenant_asset,sort_order,integer,N,No database default; explicit owner/approved framework writes,Gallery order
+tenant_asset,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Creation time
+public_promotion,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+public_promotion,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+public_promotion,title,text,N,No database default; explicit owner/approved framework writes,Public headline
+public_promotion,body,text,N,No database default; explicit owner/approved framework writes,Public content
+public_promotion,published,boolean,N,No database default; explicit owner/approved framework writes,Owner controlled visibility
+public_promotion,sort_order,integer,N,No database default; explicit owner/approved framework writes,Display order
+public_promotion,version,bigint,N,No database default; explicit owner/approved framework writes,Publication version
+staff_grant,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+staff_grant,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+staff_grant,principal_id,uuid,N,No database default; explicit owner/approved framework writes,Global principal
+staff_grant,branch_id,uuid,Y,No database default; explicit owner/approved framework writes,Null for owner; required for operator
+staff_grant,role,text,N,No database default; explicit owner/approved framework writes,OWNER or OPERATOR
+staff_grant,active,boolean,N,No database default; explicit owner/approved framework writes,Current scope validity
+staff_grant,revision,bigint,N,No database default; explicit owner/approved framework writes,Monotonic grant change version
+staff_grant,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Creation time
+commercial_grant,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+commercial_grant,principal_id,uuid,N,No database default; explicit owner/approved framework writes,Global principal
+commercial_grant,active,boolean,N,No database default; explicit owner/approved framework writes,Current narrow commercial authority
+commercial_grant,revision,bigint,N,No database default; explicit owner/approved framework writes,Current authority revision
+commercial_grant,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Creation time
+django_session,session_key,varchar(40),N,Framework managed,Framework session identifier; highly restricted
+django_session,session_data,text,N,Framework managed,"Framework-encoded/signed minimal session state, not treated as encrypted"
+django_session,expire_date,timestamptz,N,Framework managed,Framework expiry
+staff_session_binding,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+staff_session_binding,principal_id,uuid,N,No database default; explicit owner/approved framework writes,Global principal
+staff_session_binding,session_key_digest,bytea,N,No database default; explicit owner/approved framework writes,Protected keyed digest; no raw token duplication
+staff_session_binding,issued_epoch,bigint,N,No database default; explicit owner/approved framework writes,Principal epoch at issuance
+staff_session_binding,issued_at,timestamptz,N,No database default; explicit owner/approved framework writes,Session issuance
+staff_session_binding,expires_at,timestamptz,N,No database default; explicit owner/approved framework writes,"Authority expiry, cannot extend framework session"
+staff_session_binding,revoked_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Explicit revocation
+service_offer,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+service_offer,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+service_offer,kind,text,N,No database default; explicit owner/approved framework writes,ORDINARY or COMPOSITE (single choice)
+service_offer,active,boolean,N,No database default; explicit owner/approved framework writes,"Bookability, coordinated"
+service_offer,current_offer_revision_id,uuid,Y,No database default; explicit owner/approved framework writes,Current terms; null only unconfigured/inactive
+service_offer,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Creation time
+offer_revision,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+offer_revision,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+offer_revision,service_id,uuid,N,No database default; explicit owner/approved framework writes,Service identity
+offer_revision,revision,bigint,N,No database default; explicit owner/approved framework writes,Per-service version
+offer_revision,label,text,N,No database default; explicit owner/approved framework writes,Agreed/display name
+offer_revision,price,numeric,N,No database default; explicit owner/approved framework writes,Exact finite nonnegative amount; scale/bounds/currency policy held
+offer_revision,currency,varchar(3),N,No database default; explicit owner/approved framework writes,Currency code; accepted set/precision pending
+offer_revision,standard_minutes,integer,N,No database default; explicit owner/approved framework writes,"Positive exact whole-minute duration, no grid rounding"
+offer_revision,published,boolean,N,No database default; explicit owner/approved framework writes,Publication at revision
+offer_revision,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Revision creation
+service_eligibility,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+service_eligibility,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+service_eligibility,branch_id,uuid,N,No database default; explicit owner/approved framework writes,Branch scope
+service_eligibility,barber_id,uuid,N,No database default; explicit owner/approved framework writes,Canonical resource
+service_eligibility,service_id,uuid,N,No database default; explicit owner/approved framework writes,Tenant catalog identity
+service_eligibility,eligible,boolean,N,No database default; explicit owner/approved framework writes,Current eligibility
+service_eligibility,version,bigint,N,No database default; explicit owner/approved framework writes,Revision
+schedule_policy,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+schedule_policy,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+schedule_policy,branch_id,uuid,N,No database default; explicit owner/approved framework writes,Branch scope
+schedule_policy,barber_id,uuid,Y,No database default; explicit owner/approved framework writes,Null means base; otherwise barber override
+schedule_policy,current_schedule_revision_id,uuid,Y,No database default; explicit owner/approved framework writes,Current configured version; null unconfigured
+schedule_revision,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+schedule_revision,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+schedule_revision,policy_id,uuid,N,No database default; explicit owner/approved framework writes,Schedule scope
+schedule_revision,revision,bigint,N,No database default; explicit owner/approved framework writes,Version
+schedule_revision,mode,text,N,No database default; explicit owner/approved framework writes,BASE or OVERRIDE or INHERIT (override only); validated against owner policy
+schedule_revision,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Version time
+schedule_window,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+schedule_window,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+schedule_window,schedule_revision_id,uuid,N,No database default; explicit owner/approved framework writes,Immutable parent version
+schedule_window,iso_weekday,smallint,N,No database default; explicit owner/approved framework writes,1 Monday through 7 Sunday
+schedule_window,start_minute,smallint,N,No database default; explicit owner/approved framework writes,"Civil minutes after midnight, inclusive"
+schedule_window,end_minute,smallint,N,No database default; explicit owner/approved framework writes,"Exclusive, at most 1440; no implicit overnight"
+absence_window,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+absence_window,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+absence_window,branch_id,uuid,N,No database default; explicit owner/approved framework writes,Branch scope
+absence_window,barber_id,uuid,N,No database default; explicit owner/approved framework writes,Canonical resource
+absence_window,start_at,timestamptz,N,No database default; explicit owner/approved framework writes,Absolute start
+absence_window,end_at,timestamptz,N,No database default; explicit owner/approved framework writes,Absolute exclusive end
+absence_window,active,boolean,N,No database default; explicit owner/approved framework writes,Current absence validity
+absence_window,version,bigint,N,No database default; explicit owner/approved framework writes,Guarded revision
+absence_window,reason_code,text,Y,No database default; explicit owner/approved framework writes,"Minimum necessary, no health narrative"
+appointment,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+appointment,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+appointment,branch_id,uuid,N,No database default; explicit owner/approved framework writes,Original authorized branch; cross-branch move not approved
+appointment,channel,text,N,No database default; explicit owner/approved framework writes,ONLINE or ASSISTED
+appointment,state,text,N,No database default; explicit owner/approved framework writes,CONFIRMED/CHECKED_IN/IN_SERVICE/COMPLETED/CANCELLED/NO_SHOW
+appointment,version,bigint,N,No database default; explicit owner/approved framework writes,Monotonic mutation version
+appointment,current_commitment_id,uuid,N,No database default; explicit owner/approved framework writes,Mandatory same-booking revision pointer at commit
+appointment,current_barber_id,uuid,N,No database default; explicit owner/approved framework writes,Copied from current commitment; matched by composite FK
+appointment,current_start_at,timestamptz,N,No database default; explicit owner/approved framework writes,Copied from current commitment
+appointment,current_end_at,timestamptz,N,No database default; explicit owner/approved framework writes,Copied from current commitment
+appointment,replacement_for_id,uuid,Y,No database default; explicit owner/approved framework writes,Original mistaken No-Show booking for consented alternative only
+appointment,replacement_correction_ref,uuid,Y,No database default; explicit owner/approved framework writes,Stable correction intent reference; no generic replacement authority
+appointment,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Original confirmation recorded time
+booking_agreement,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+booking_agreement,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+booking_agreement,appointment_id,uuid,N,No database default; explicit owner/approved framework writes,Stable appointment
+booking_agreement,revision,bigint,N,No database default; explicit owner/approved framework writes,Agreement version
+booking_agreement,service_id,uuid,N,No database default; explicit owner/approved framework writes,Agreed service
+booking_agreement,source_offer_revision_id,uuid,N,No database default; explicit owner/approved framework writes,Exact offered revision
+booking_agreement,service_label,text,N,No database default; explicit owner/approved framework writes,Accepted display label
+booking_agreement,agreed_price,numeric,N,No database default; explicit owner/approved framework writes,"Exact finite nonnegative amount, no silent rounding"
+booking_agreement,currency,varchar(3),N,No database default; explicit owner/approved framework writes,Accepted currency
+booking_agreement,agreed_minutes,integer,N,No database default; explicit owner/approved framework writes,Exact positive duration
+booking_agreement,accepted_at,timestamptz,N,No database default; explicit owner/approved framework writes,Attributable acceptance time
+booking_agreement,acceptance_ref,uuid,N,No database default; explicit owner/approved framework writes,"Operation/evidence reference (not secret, not authority)"
+commitment_revision,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+commitment_revision,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+commitment_revision,appointment_id,uuid,N,No database default; explicit owner/approved framework writes,Stable appointment
+commitment_revision,branch_id,uuid,N,No database default; explicit owner/approved framework writes,Branch preserved across reschedule
+commitment_revision,revision,bigint,N,No database default; explicit owner/approved framework writes,Per-booking commitment revision
+commitment_revision,barber_id,uuid,N,No database default; explicit owner/approved framework writes,Canonical resource
+commitment_revision,service_id,uuid,N,No database default; explicit owner/approved framework writes,Agreed single service
+commitment_revision,agreement_id,uuid,N,No database default; explicit owner/approved framework writes,Same booking and same service agreement
+commitment_revision,agreed_minutes,integer,N,No database default; explicit owner/approved framework writes,Copy bound to agreement by composite FK
+commitment_revision,allocation_mode,text,N,No database default; explicit owner/approved framework writes,NAMED / AUTOMATIC / MANUAL
+commitment_revision,start_at,timestamptz,N,No database default; explicit owner/approved framework writes,Absolute inclusive planned start
+commitment_revision,end_at,timestamptz,N,No database default; explicit owner/approved framework writes,Absolute exclusive planned end
+commitment_revision,local_start,timestamp,N,No database default; explicit owner/approved framework writes,Historical civil label
+commitment_revision,zone_name,text,N,No database default; explicit owner/approved framework writes,Historical IANA zone
+commitment_revision,utc_offset_seconds,integer,N,No database default; explicit owner/approved framework writes,"Offset at start, disambiguation evidence"
+commitment_revision,grace_revision_id,uuid,Y,No database default; explicit owner/approved framework writes,Recorded applicable policy if resolved; H03 prevents implicit applicability
+commitment_revision,rotation_version,bigint,Y,No database default; explicit owner/approved framework writes,Auto allocation cursor revision evidence
+commitment_revision,created_at,timestamptz,N,No database default; explicit owner/approved framework writes,Authoritative decision evidence
+booking_contact,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+booking_contact,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+booking_contact,appointment_id,uuid,N,No database default; explicit owner/approved framework writes,One record per booking
+booking_contact,channel,text,N,No database default; explicit owner/approved framework writes,Matched to appointment channel
+booking_contact,display_name,text,Y,No database default; explicit owner/approved framework writes,Mandatory nonblank for new bookings; only verified legacy exception
+booking_contact,mobile,text,N,No database default; explicit owner/approved framework writes,Required contact; not identity evidence
+booking_contact,email,text,Y,No database default; explicit owner/approved framework writes,Original verified email online; optional assisted
+booking_contact,email_verified_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Required online; null assisted
+booking_contact,verification_ref,uuid,Y,No database default; explicit owner/approved framework writes,"Minimal historical proof ID, no indefinite proof FK"
+booking_contact,name_policy,text,N,No database default; explicit owner/approved framework writes,CURRENT or LEGACY_IMPORTED; latter restricted migration provenance
+rotation_state,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+rotation_state,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+rotation_state,branch_id,uuid,N,No database default; explicit owner/approved framework writes,Independent branch scope
+rotation_state,last_barber_id,uuid,Y,No database default; explicit owner/approved framework writes,Cursor anchor; null until first successful auto allocation
+rotation_state,version,bigint,N,No database default; explicit owner/approved framework writes,Increment on successful automatic commitment only
+service_fact,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+service_fact,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+service_fact,appointment_id,uuid,N,No database default; explicit owner/approved framework writes,Booking
+service_fact,commitment_id,uuid,N,No database default; explicit owner/approved framework writes,Exact referenced revision
+service_fact,kind,text,N,No database default; explicit owner/approved framework writes,ARRIVAL/START/FINISH/NO_SHOW_CORRECTION evidence; lifecycle transition owner M06
+service_fact,observed_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Observed time if known; not cutoff authority
+service_fact,recorded_at,timestamptz,N,No database default; explicit owner/approved framework writes,Authoritative record time
+service_fact,actor_id,uuid,N,No database default; explicit owner/approved framework writes,Scoped staff principal
+service_fact,reason,text,Y,No database default; explicit owner/approved framework writes,Restricted necessary correction reason
+service_fact,operation_ref,uuid,N,No database default; explicit owner/approved framework writes,Operation attribution
+commercial_state,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+commercial_state,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+commercial_state,eligible_from,timestamptz,Y,No database default; explicit owner/approved framework writes,Null if not activated; activation H18
+commercial_state,eligible_until,timestamptz,Y,No database default; explicit owner/approved framework writes,Exclusive expiry; H14 pending
+commercial_state,revision,bigint,N,No database default; explicit owner/approved framework writes,Commercial change version
+renewal_evidence,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+renewal_evidence,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+renewal_evidence,commercial_revision,bigint,N,No database default; explicit owner/approved framework writes,Resulting state version
+renewal_evidence,actor_id,uuid,N,No database default; explicit owner/approved framework writes,Attributable authorized principal
+renewal_evidence,proof_ref,text,N,No database default; explicit owner/approved framework writes,"Restricted reference to verified evidence, not payment credentials"
+renewal_evidence,verified_at,timestamptz,N,No database default; explicit owner/approved framework writes,Verification time
+renewal_evidence,eligible_from,timestamptz,N,No database default; explicit owner/approved framework writes,Result period start
+renewal_evidence,eligible_until,timestamptz,N,No database default; explicit owner/approved framework writes,Result period end
+renewal_evidence,operation_ref,uuid,N,No database default; explicit owner/approved framework writes,Idempotent action reference
+verification_challenge,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+verification_challenge,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+verification_challenge,branch_id,uuid,N,No database default; explicit owner/approved framework writes,Intent or existing booking branch
+verification_challenge,purpose,text,N,No database default; explicit owner/approved framework writes,CONFIRM_INTENT or MANAGE_BOOKING
+verification_challenge,intent_ref,uuid,Y,No database default; explicit owner/approved framework writes,"Stable online intent ID, no slot hold"
+verification_challenge,appointment_id,uuid,Y,No database default; explicit owner/approved framework writes,Existing online booking for management
+verification_challenge,email_binding,bytea,N,No database default; explicit owner/approved framework writes,"Protected keyed binding, not plaintext recipient"
+verification_challenge,intent_binding,bytea,Y,No database default; explicit owner/approved framework writes,Canonical intended scope/content binding (BE05/06)
+verification_challenge,verifier,bytea,Y,No database default; explicit owner/approved framework writes,Protected verifier; purge after eligible expiry/verification; no plaintext OTP
+verification_challenge,key_version,text,N,No database default; explicit owner/approved framework writes,"Verifier/binding key reference, no key material"
+verification_challenge,issued_at,timestamptz,N,No database default; explicit owner/approved framework writes,Challenge issue time
+verification_challenge,expires_at,timestamptz,N,No database default; explicit owner/approved framework writes,Expiry; numeric policy H04
+verification_challenge,verified_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Single successful verification
+verification_challenge,invalidated_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Invalidation or replacement
+verification_challenge,failed_attempts,integer,N,No database default; explicit owner/approved framework writes,Bounded count; threshold H04
+guest_grant,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+guest_grant,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+guest_grant,challenge_id,uuid,N,No database default; explicit owner/approved framework writes,"Derive verified purpose, branch and subject from challenge"
+guest_grant,token_digest,bytea,N,No database default; explicit owner/approved framework writes,"Protected token verifier, not raw token"
+guest_grant,issued_at,timestamptz,N,No database default; explicit owner/approved framework writes,Issuance
+guest_grant,expires_at,timestamptz,N,No database default; explicit owner/approved framework writes,Grant expiry
+guest_grant,revoked_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Revocation
+guest_grant,consumed_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Confirmation use; management grant not consumed by read
+guest_grant,consumed_booking_id,uuid,Y,No database default; explicit owner/approved framework writes,"Bound result of confirmation, not a permanent proof FK from booking"
+operation_outcome,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+operation_outcome,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+operation_outcome,caller_kind,varchar(32),N,No database default; explicit owner/approved framework writes,STAFF / GUEST_INTENT / GUEST_BOOKING / SYSTEM / COMMERCIAL
+operation_outcome,caller_ref,uuid,N,No database default; explicit owner/approved framework writes,"Stable scoped identity, not session token"
+operation_outcome,operation_type,varchar(64),N,No database default; explicit owner/approved framework writes,Named semantic command
+operation_outcome,operation_key,uuid,N,No database default; explicit owner/approved framework writes,Client/server operation identity
+operation_outcome,fingerprint,bytea,N,No database default; explicit owner/approved framework writes,Canonical protected payload fingerprint; no plaintext PII
+operation_outcome,fingerprint_version,text,N,No database default; explicit owner/approved framework writes,Algorithm/serialization version
+operation_outcome,result_code,text,N,No database default; explicit owner/approved framework writes,"Committed effect or definitive safe refusal, no UNKNOWN as success"
+operation_outcome,appointment_id,uuid,Y,No database default; explicit owner/approved framework writes,Scoped result target
+operation_outcome,commitment_id,uuid,Y,No database default; explicit owner/approved framework writes,Result revision when relevant
+operation_outcome,decided_at,timestamptz,N,No database default; explicit owner/approved framework writes,"Decision evidence, not proof of physical commit time"
+operation_outcome,retention_review_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Policy-driven review only; H20
+audit_evidence,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+audit_evidence,tenant_id,uuid,Y,No database default; explicit owner/approved framework writes,Null only explicitly global identity/security event
+audit_evidence,branch_id,uuid,Y,No database default; explicit owner/approved framework writes,Scoped branch if applicable
+audit_evidence,actor_kind,text,N,No database default; explicit owner/approved framework writes,Staff/guest/system/commercial context
+audit_evidence,actor_ref,uuid,Y,No database default; explicit owner/approved framework writes,Minimal attribution; no raw session/OTP
+audit_evidence,operation_ref,uuid,Y,No database default; explicit owner/approved framework writes,Correlation identity
+audit_evidence,action,text,N,No database default; explicit owner/approved framework writes,Named action
+audit_evidence,subject_ref,uuid,Y,No database default; explicit owner/approved framework writes,Purpose-limited reference; not access grant
+audit_evidence,recorded_at,timestamptz,N,No database default; explicit owner/approved framework writes,Authoritative record time
+audit_evidence,result_code,text,N,No database default; explicit owner/approved framework writes,Decision result
+audit_evidence,reason_code,text,Y,No database default; explicit owner/approved framework writes,Minimum reason classification
+audit_evidence,restricted_reason,text,Y,No database default; explicit owner/approved framework writes,Only necessary correction/disposition detail
+disposition_case,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+disposition_case,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+disposition_case,case_state,text,N,No database default; explicit owner/approved framework writes,Candidate procedure states; execution H05 held
+disposition_case,requested_at,timestamptz,N,No database default; explicit owner/approved framework writes,Request time
+disposition_case,requester_ref,uuid,Y,No database default; explicit owner/approved framework writes,Attribution
+disposition_case,policy_ref,text,Y,No database default; explicit owner/approved framework writes,Approved policy required before disposition
+disposition_case,approved_by,uuid,Y,No database default; explicit owner/approved framework writes,"Designated authority, not automatically commercial operator"
+disposition_case,approved_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Approval evidence
+disposition_case,review_due_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Policy-driven; no default retention
+disposition_case,resolved_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Verified outcome
+durable_job,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+durable_job,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+durable_job,kind,text,N,No database default; explicit owner/approved framework writes,EMAIL_VERIFY / NO_SHOW / DISPOSITION / DIAGNOSTIC
+durable_job,challenge_id,uuid,Y,No database default; explicit owner/approved framework writes,Email target
+durable_job,appointment_id,uuid,Y,No database default; explicit owner/approved framework writes,No-show target
+durable_job,expected_booking_version,bigint,Y,No database default; explicit owner/approved framework writes,Recheck current version; not authority
+durable_job,case_id,uuid,Y,No database default; explicit owner/approved framework writes,Disposition target
+durable_job,job_key,varchar(200),N,No database default; explicit owner/approved framework writes,Stable scoped purpose-specific dedupe key
+durable_job,state,text,N,No database default; explicit owner/approved framework writes,PENDING/CLAIMED/RESOLVED/REVIEW (technical only)
+durable_job,run_after,timestamptz,N,No database default; explicit owner/approved framework writes,Next eligible execution
+durable_job,attempt_count,integer,N,No database default; explicit owner/approved framework writes,Bounded retries H04/H20
+durable_job,lease_until,timestamptz,Y,No database default; explicit owner/approved framework writes,Recoverable claim deadline
+durable_job,claim_epoch,bigint,N,No database default; explicit owner/approved framework writes,Fencing version for claim completion
+durable_job,resolved_at,timestamptz,Y,No database default; explicit owner/approved framework writes,Technical resolution
+durable_job,last_result_code,text,Y,No database default; explicit owner/approved framework writes,"Sanitized result, never provider payload"
+email_delivery_envelope,id,uuid,N,No database default; explicit owner/approved framework writes,Application-generated stable UUIDv4; no authorization meaning
+email_delivery_envelope,tenant_id,uuid,N,No database default; explicit owner/approved framework writes,Root scope
+email_delivery_envelope,job_id,uuid,N,No database default; explicit owner/approved framework writes,Bound email job
+email_delivery_envelope,ciphertext,bytea,N,No database default; explicit owner/approved framework writes,Authenticated encrypted recipient and code only; no plain OTP at rest
+email_delivery_envelope,key_ref,text,N,No database default; explicit owner/approved framework writes,External protected encryption key reference
+email_delivery_envelope,expires_at,timestamptz,N,No database default; explicit owner/approved framework writes,No later than applicable challenge validity; recheck before send
+email_delivery_envelope,provider_delivery_ref,text,Y,No database default; explicit owner/approved framework writes,Sanitized delivery reference; not proof
+global_operation_outcome,id,uuid,N,Explicit owner write; no implicit backfill/default; pending migration proof,Stable identity
+global_operation_outcome,actor_principal_id,uuid,N,Explicit owner write; no implicit backfill/default; pending migration proof,Designated actor
+global_operation_outcome,target_principal_id,uuid,N,Explicit owner write; no implicit backfill/default; pending migration proof,Affected principal
+global_operation_outcome,operation_type,varchar(64),N,Explicit owner write; no implicit backfill/default; pending migration proof,Semantic identity action
+global_operation_outcome,operation_key,uuid,N,Explicit owner write; no implicit backfill/default; pending migration proof,Server-issued operation identity
+global_operation_outcome,fingerprint,bytea,N,Explicit owner write; no implicit backfill/default; pending migration proof,Protected fingerprint
+global_operation_outcome,fingerprint_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Canonicalization version
+global_operation_outcome,result_code,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Historical result code
+global_operation_outcome,target_epoch,bigint,Y,Explicit owner write; no implicit backfill/default; pending migration proof,"Resulting authority epoch, when appropriate"
+global_operation_outcome,decided_at,timestamptz,N,Explicit owner write; no implicit backfill/default; pending migration proof,Decision evidence
+global_operation_outcome,retention_review_at,timestamptz,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Approved policy review
+staff_session_binding,digest_key_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Version for session binding verification
+guest_grant,digest_key_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Version for protected guest credential digest
+verification_challenge,binding_key_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Version of purpose-separated intent/email binding; existing verifier key_version retained
+tenant,configuration_version,bigint,N,Explicit owner write; no implicit backfill/default; pending migration proof,Collection/aggregate revision bumped with owner config mutations under G2; separate from tenant.version
+barber,version,bigint,N,Explicit owner write; no implicit backfill/default; pending migration proof,Bumped for resource and association edits
+service_offer,version,bigint,N,Explicit owner write; no implicit backfill/default; pending migration proof,"Current resource revision for terms, activity and publication changes"
+offer_revision,description,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,"Plain-text owner offer description, versioned; agreement snapshot still unchanged"
+tenant_asset,version,bigint,N,Explicit owner write; no implicit backfill/default; pending migration proof,Version of public metadata and publication
+tenant_asset,label,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Public nonblank label separate from optional alt_text
+tenant_asset,object_digest,bytea,N,Explicit owner write; no implicit backfill/default; pending migration proof,Verified content digest for immutable object identity; algorithm/provider proof pending
+tenant_asset,object_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Immutable storage generation or verified equivalent
+tenant_asset,verified_at,timestamptz,N,Explicit owner write; no implicit backfill/default; pending migration proof,Verified durable object timestamp; no public staging
+operation_outcome,result_class,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,COMMITTED or REFUSED; not UNKNOWN
+operation_outcome,committed_version,bigint,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Historical appointment version at successful decision; not current version
+operation_outcome,correction_ref,uuid,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Scoped correction evidence ID; held until H15; never authority
+operation_outcome,resource_kind,text,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Command-specific receipt target type; controlled allowlist
+operation_outcome,resource_ref,uuid,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Typed historical resource receipt reference; not live FK or access grant
+operation_outcome,resource_version,bigint,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Resulting persisted version if meaningful and present
+global_operation_outcome,result_class,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,COMMITTED or REFUSED; no unknown as success
+durable_job,admitted_at,timestamptz,N,Explicit owner write; no implicit backfill/default; pending migration proof,Immutable first durable admission time; elapsed budget never reset
+durable_job,contract_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Versioned job semantics; incompatible job held
+durable_job,expected_grace_revision_id,uuid,Y,Explicit owner write; no implicit backfill/default; pending migration proof,No-show applicable approved policy version; never assumed default
+email_delivery_envelope,dispatch_epoch,bigint,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Claim epoch of latest provider attempt intent
+email_delivery_envelope,dispatch_started_at,timestamptz,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Durable pre-dispatch evidence; ambiguous crash treated as unknown
+email_delivery_envelope,dispatch_result,text,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Conclusive no-send/accepted/permanent/unknown classification; separate from verification
+operation_outcome,fingerprint_key_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Protected fingerprint key version distinct from canonicalization; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon
+operation_outcome,admission_expires_at,timestamptz,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Original bounded admission expiry; not retention authorization; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon
+operation_outcome,admission_key_version,text,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Verification key version of authenticated admission; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon
+global_operation_outcome,fingerprint_key_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Protected fingerprint key version distinct from canonicalization; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon
+global_operation_outcome,admission_expires_at,timestamptz,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Original bounded admission expiry; not retention authorization; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon
+global_operation_outcome,admission_key_version,text,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Verification key version of authenticated admission; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon
+abuse_budget,id,uuid,N,Explicit owner write; no implicit backfill/default; pending migration proof,Stable technical row
+abuse_budget,tenant_id,uuid,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Required for tenant namespace; null only global purpose
+abuse_budget,scope_category,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Approved scope category; never raw address
+abuse_budget,scope_binding,bytea,N,Explicit owner write; no implicit backfill/default; pending migration proof,Protected stable canonical scope binding across active windows
+abuse_budget,binding_key_version,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Protected binding key version; rotate without resetting budget
+abuse_budget,action_family,text,N,Explicit owner write; no implicit backfill/default; pending migration proof,Approved bounded action family
+abuse_budget,window_start,timestamptz,N,Explicit owner write; no implicit backfill/default; pending migration proof,Authoritative window start
+abuse_budget,window_end,timestamptz,N,Explicit owner write; no implicit backfill/default; pending migration proof,Exclusive window end
+abuse_budget,consumed_units,bigint,N,Explicit owner write; no implicit backfill/default; pending migration proof,Atomic charged units
+abuse_budget,updated_at,timestamptz,N,Explicit owner write; no implicit backfill/default; pending migration proof,Last charge
+abuse_budget,review_at,timestamptz,Y,Explicit owner write; no implicit backfill/default; pending migration proof,Lawful finite cleanup review

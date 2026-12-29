@@ -1,0 +1,15 @@
+﻿id,from_state,to_state,command,authority,guard,effect,verification
+T01,none,CONFIRMED,C01,R05,"valid channel authority, proof if online, active, terms, full availability",commit agreement/current allocation/outcome; auto rotation if relevant,NOT_EXECUTED
+T02,CONFIRMED,CONFIRMED,C02,R05,"eligible pre-start, active, fresh scope, terms accepted, new feasible interval",atomic replacement; failure preserves old,NOT_EXECUTED
+T03,CONFIRMED,CANCELLED,C03,R05,eligible strictly pre-start; lapse prior obligation allowed,"release applicable occupancy, history",NOT_EXECUTED
+T04,CONFIRMED,CHECKED_IN,C06,R06/R05,scoped staff actual timely recorded arrival; early boundary conditional,actual arrival fact + state,NOT_EXECUTED
+T05,CHECKED_IN,IN_SERVICE,C06,R06/R05,scoped staff actual start; legitimate timing and resource available,start fact + state; no planned change,NOT_EXECUTED
+T06,CONFIRMED,IN_SERVICE,C06,R06/R05,actual legitimate start with omitted check-in; candidate guard; no early override,start fact; protect from No-Show; flag missing arrival,NOT_EXECUTED
+T07,IN_SERVICE,COMPLETED,C06,R06/R05,actual finish; ordering consistent,finish fact + state; no forced duration,NOT_EXECUTED
+T08,CONFIRMED,NO_SHOW,C07,R05,"strictly past known deadline, no arrival/start; latest version",release eligible remaining occupancy; never offer elapsed time,NOT_EXECUTED
+T09,NO_SHOW,CHECKED_IN,C08,R05/R06,"verified missed arrival, scoped staff, reason, original feasible, no displacement; conditional timing/access",restore original; history preserved,NOT_EXECUTED
+T10,NO_SHOW,NO_SHOW,C08,R05,"verified error, infeasible or declined; replacement only C01 active with consent",record misclassification/outcome; link replacement if committed,NOT_EXECUTED
+T11,CHECKED_IN,UNCHANGED,C02/C03,R05,before start state eligibility unresolved; at/after start deny,hold before start until explicit policy; no change,NOT_EXECUTED
+T12,COMPLETED/CANCELLED/NO_SHOW,UNCHANGED,C02/C03/C06/C07,R05,ordinary terminal mutation denied; C08 only for false No-Show,no resurrection,NOT_EXECUTED
+T13,CHECKED_IN/IN_SERVICE/COMPLETED,UNCHANGED,C07,R05,protected actual fact or state,no auto-No-Show,NOT_EXECUTED
+T14,CHECKED_IN/IN_SERVICE,UNCHANGED,exception,R05,left without service/emergency/mistaken facts unresolved,escalate; no generic override,NOT_EXECUTED

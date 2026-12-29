@@ -1,0 +1,12 @@
+criterion,importance,A_Django_DRF_PG,B_FastAPI_SQLAlchemy_PG,C_NestJS_TypeORM_PG,D_ASPNET_EF_Npgsql_PG,rationale_or_gate
+Requirement/transaction fit,HARD,"Strong: atomic, PG-specific constraints",Strong: SQLAlchemy transaction and PG dialect,"Strong: TypeORM transaction, PG constraints","Strong: EF transactions, Npgsql",All require complete coordination protocol
+Tenant isolation,HARD,Scoped ORM + PG row policies; custom guards,Explicit scoped queries + PG policies,Scoped repositories + PG policies,Scoped DbContext + PG policies,None grants isolation automatically; V04
+Session/guest workflow,HIGH,Integrated auth/session/CSRF; guest flow custom,Assemble persistence/session/CSRF,Compose session and auth integrations,Integrated auth primitives; custom domain grants,H04/H17 remain open
+Modularity,HIGH,Apps/packages; dependency rules required,Flexible; architecture discipline required,Explicit module/provider model,Explicit projects/DI; discipline required,BE-02 owns package layout
+Data constraints/migrations,HIGH,Native ExclusionConstraint plus controlled SQL,SQLAlchemy ExcludeConstraint + Alembic,TypeORM migrations + PG-specific operations,EF/Npgsql migrations + provider-specific SQL,BE-03 and real DB proof
+Maintenance/support,HIGH,5.2 LTS to Apr 2028; plan 6.2 review,Release/dependency policies to evaluate,Node LTS + Nest releases; verify exact tuple,NET10 LTS to Nov 2028,Django LTS security/data-loss only now
+API tooling,HIGH,DRF serializers/views/permissions,OpenAPI and typed validation built in,Nest modules/DTO validation,ASP.NET Core API tooling,No API contract selected until BE-06
+Operability/build burden,HIGH,Integrated components; low extra service count,More assembly; low service count,More assembly; low service count,Strong integrated stack; new ecosystem if unfamiliar,"Qualitative only, team unknown"
+Workload/performance,UNKNOWN,No benchmark,No benchmark,No benchmark,No benchmark,V09; no throughput ranking
+TCO/team readiness,UNKNOWN,Not measured,Not measured,Not measured,Not measured,"H08, evidence may change preference"
+Exit/reversibility,MEDIUM,SQL/PG-specific migrations; modular interfaces,SQL/PG-specific migrations,SQL/PG-specific migrations,SQL/PG-specific migrations,Portability not promised

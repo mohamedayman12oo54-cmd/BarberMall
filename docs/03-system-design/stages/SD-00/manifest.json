@@ -1,0 +1,33 @@
+{
+  "stage": "SD-00",
+  "version": "0.1",
+  "status": "AWAITING_APPROVAL",
+  "roadmap": "v1.0 APPROVED",
+  "requirements": {
+    "BQR": 5,
+    "FR": 42,
+    "QR": 12,
+    "TR": 5,
+    "INV": 10
+  },
+  "acceptance_unique": 140,
+  "acceptance_rows": 144,
+  "acceptance_executed": 0,
+  "rule_source_rows": 160,
+  "rule_source_unique": 149,
+  "explicit_fr_ac": 137,
+  "explicit_requirement_ac": 139,
+  "files": {
+    "00_README.md": "ea029728b1339c5e924d59cb3150cef0685b73263d1aaee26911f69681741157",
+    "01_Source_Index.csv": "890364fc26f017e76ef2e7c6f032b7a1965a1023f37c6d4e20dd786423337351",
+    "02_Charter_and_Source_Precedence.md": "0c61c616c821e7c35ccbb0c6ef78372c801142b11d422dbb3ea31497c8b010ee",
+    "03_Requirements_and_Invariants.csv": "fec8eda01de25208495364a02ec2d2cbc875b2b792e71bee449edd10fdd64236",
+    "04_Decision_Index.csv": "269d6703cb11201ac8e86d217d50401f102ec61613c9fab26fb6294cbf97820b",
+    "05_Acceptance_Catalogue.csv": "06923e570500f96cd05fe9b9f9fc63fcff3bd9d8b2e1fe2a384a7f7c3c267af0",
+    "06_Business_Rule_Source_Inventory.csv": "980fd4116433c5deb0d86820017fb38ba44a64782ed510a6d6591f77b7ab6049",
+    "07_Initial_Traceability.csv": "2df649a4e1ee6a5ecd19e01b71c6eff9d3ea82c1c09c7a77b133abd86353e638",
+    "08_Risks_Constraints_and_Gates.md": "7e874f5a374eec4aacaac3db4562063a1af7013ce18c658d8641ac8b74396c7e",
+    "09_Findings_and_QA.md": "a610588ecdb0ad651b5cf0884ab5c89c8c605788d3efafaebad080a2c4f5b58e",
+    "10_Approval_and_Handoff.md": "06273b2b483ffa7b880e3e79ef20406156333d12c8f4746719db74cb53207bca"
+  }
+}

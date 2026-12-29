@@ -1,0 +1,10 @@
+﻿id,source,url,supported_claim,limitation
+SE01,Django 5.2 sessions,https://docs.djangoproject.com/en/5.2/topics/http/sessions/,"Database session backend, key cycling and flush",No BarberMall-specific authority or CP-01 proof
+SE02,Django 5.2 security,https://docs.djangoproject.com/en/5.2/topics/security/,Browser protections and secure cookie guidance,Configuration and real tests needed
+SE03,PostgreSQL 18 row security,https://www.postgresql.org/docs/18/ddl-rowsecurity.html,"Row policies, owner/bypass considerations and default deny",No protection from fully compromised trusted runtime asserted
+SE04,PostgreSQL 18 CREATE POLICY,https://www.postgresql.org/docs/18/sql-createpolicy.html,Policy enforcement and WITH CHECK semantics,No SQL executed
+SE05,NIST SP 800-63B-4,https://pages.nist.gov/800-63-4/sp800-63b.html,Email not allowed as out-of-band authentication for assurance levels; confirmation separate,No NIST AAL or legal compliance claimed
+SE06,OWASP Session Management Cheat Sheet,https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html,Session token protection and browser storage guidance,Defensive reference; no test performed
+SE07,OWASP Authentication Cheat Sheet,https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html,Authentication monitoring and lifecycle guidance,Parameter and factor selection require review
+SE08,Django 5.2 password management,https://docs.djangoproject.com/en/5.2/topics/auth/passwords/,Argon2id supported with additional dependency,Dependency and cost review pending
+SE09,DRF authentication,https://www.django-rest-framework.org/api-guide/authentication/,Session authentication and CSRF; login requires explicit protection,No automatic assurance for all anonymous or guest endpoints

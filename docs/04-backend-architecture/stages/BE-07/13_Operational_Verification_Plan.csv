@@ -1,0 +1,45 @@
+﻿id,scenario,required_result,design_ref,sd_validation,environment,execution
+OV01,Crash before challenge+intent commit,No visible challenge success or orphan job,J01,V05 V06,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV02,Crash after intent commit before wakeup,Polling finds durable job,J01,V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV03,Two claimers same due row,One current epoch; no double ownership,JCP-01,V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV04,Expired claim recovered,New epoch; stale completion rejected,JCP-01,V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV05,Worker paused after claim; old worker resumes,No stale business effect after replacement,JCP-01,V02 V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV06,Lease expires during guarded transaction,No concurrent takeover while job locked; H14 independent,JCP-01,V02 V03 V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV07,Claim response lost,Verify or let expire; no assumed claim,JCP-01,V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV08,Guard ordering claim versus domain write,No reverse lock path; classify deadlocks,JCP-01,V02,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV09,Invalid worker scope/target,No unauthorized data or effect,SA11,V04,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV10,Poll fairness across tenants under backlog,Bounded scan coverage; no indefinite hidden due work,J02,V09,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV11,New appointment changes during due scan,Rediscovery of current version; no lost obligation,J02,V05 V07,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV12,Check-in at deadline vs delayed job,"Timely attendance protected, exact guards",J02,V03 V07,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV13,Unknown grace applicability,No automatic no-show,J02,V07,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV14,Expired subscription with stopped worker,No new commitment; existing obligations protected,I02,V02 V03,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV15,"Provider accepts, response lost",Unknown delivery; no proof or blind retry,J01,V06,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV16,"Known provider no-send, transient failure",Bounded retry only while eligible,J01,V06,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV17,Superseded challenge while email in flight,Old code cannot verify; late mail limitation visible,J01,V06,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV18,Envelope expired or key missing,No dispatch; no insecure fallback,J01,V06,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV19,Provider rate limit/outage and backlog,Bounded concurrency/backoff; assisted path independent,REL-01,V06 V09,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV20,Retry budget exhausted,REVIEW; no indefinite automatic replay,JCP-01,V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV21,Worker cancellation/drain,No false completion; recover lease or review,OPS-01,V05 V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV22,Shared abuse accounting across processes,All approved dimensions enforced atomically,SA16,V04 V06,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV23,Resend/unknown locator and boundary burst,"Neutral response, no reset of aggregate budget",SA16,V06,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV24,Budget store failure/unknown charge,Deny affected intake; no automatic refund,SA16,V06,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV25,Private asset upload succeeds; DB rollback,Private orphan; no public access,I07,V04 V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV26,Asset commit outcome unknown,No deletion or overwrite until reconciliation,I07,V05 V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV27,Published object missing,Safe placeholder; no private fallback,I07,V04 V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV28,Stale asset version or revoked owner,No unauthorized publication,I07,V02 V04,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV29,Audit required write fails,Business effect rolled back,OBS-01,V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV30,Telemetry exporter down or redaction test,Bounded diagnostics; no secret/PII exposure,OBS-01,V04 V09,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV31,Email outage readiness,Web assisted path stays eligible; email degraded separately,OBS-01,V06 V09,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV32,Primary outage readiness,No stale private/authoritative response,OBS-01,V04 V05,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV33,Incompatible worker release,Claims held; no old intent reinterpretation,OPS-01,V08 V10,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV34,Migration interrupted/rollback compatibility,No blind data rollback; verified recovery,OPS-01,V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV35,Restore missing later booking/outcome,Hold affected operations; no safe absence,DR-01,V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV36,Restore revocation/disposition gap,Old authority/deleted records not automatically served,DR-01,V04 V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV37,Restore old lease/envelope while old runtime exists,Fence old runtime; no automatic dispatch,DR-01,V05 V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV38,Backup DB/asset/key consistency,Verified recoverability and measured RPO/RTO,DR-01,V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV39,Disposition interrupted midway,Current case and step evidence; no inferred erasure,J03,V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV40,Capacity 2/5/10/20 contenders and email outage,Measure latency/lag/connection headroom; preserve invariants,CAP-01,V01 V09,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV41,Config missing/invalid cross-parameter relation,Affected readiness held; no permissive defaults,CAP-01,V06 V09,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV42,Key rotation vs admitted replay and retention,No expired new effect; retained authorized result only,OA-01,V05 V06 V08,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV43,Clock step / commit delay crosses cutoff,H14 not waived; affected paths held until proved,CP-01,V03,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED
+OV44,Global revocation during scoped worker-related operation,Current authority and purpose; no stale private access,IAM-01,V02 V04,Authorized isolated synthetic environment; actual criterion/threshold from holds,NOT_EXECUTED

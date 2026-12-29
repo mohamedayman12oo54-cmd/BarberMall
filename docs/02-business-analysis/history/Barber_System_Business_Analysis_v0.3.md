@@ -1,0 +1,331 @@
+# Barber System — Business Analysis Working Record
+
+**Version:** 0.3  
+**Date:** 2026-11-27  
+**Phase:** Business Analysis  
+**Current activity:** BA-02 — Business Process Analysis (booking workflows)  
+**Status:** BA-01 completed; BA-AUTH-01 approved. BA-02.2 any-barber assignment approach C approved by founder; core BA-02 booking flows and basic change/cancellation paths captured. Detailed scheduling and exception policies deferred to BA-03.  
+**Upstream stage gate:** Product Discovery closed **for BA handoff**, not for coding/implementation approval.
+
+## 0. Reading guide and evidence conventions
+
+Use the following labels strictly:
+- **DECIDED (product direction):** choice expressly made by the founder/team during Discovery. Still subject to detailed BA policy rules.
+- **REPORTED:** founder account of field experience or a prospective barber's statements; not independently verified.
+- **PROPOSED:** analyst's suggested treatment; not an approved business policy.
+- **HYPOTHESIS:** plausible expected result to validate with an actual operator/customer.
+- **OPEN:** requires business-owner/appropriate policy-owner confirmation before a dependent rule is finalized.
+- **DEFERRED:** outside the first release or subject to a later commercial decision.
+
+### Sources actually reviewed
+
+| Source ID | Artifact | Use |
+|---|---|---|
+| SRC-01 | `Barber_System_Product_Discovery_Final_Handoff_v1.0.md` (2026-11-27) | Official Discovery phase gate, working scope M-01…M-13, evidence E-PD-001…013, risks and first BA work package |
+| SRC-02 | `Barber_System_Product_Discovery_v1.5.md` (2026-11-27) | Detailed historical finding/decision chronology, including corrections to the walk-in definition |
+| SRC-03 | `Business-Analysis-Skill.md`, v1.0.0 | Adaptive BA process, authority/evidence separation, useful minimum artifacts, handoff quality controls |
+| SRC-04 | Founder statements reported during Product Discovery | Underlie SRC-01/SRC-02; no independent interviews or pilot operations audited by BA |
+
+Neither SRC-01 nor SRC-02 represents confirmed willingness to pay, final operational policies, a tested pilot, or engineering specifications. Earlier informal walk-in practices describe **as-is** behavior, not the approved **to-be** process.
+
+---
+
+## 1. BA-01 — Business context and need
+
+### 1.1 Business context
+
+Barber System is a proposed multi-tenant SaaS offering one standard business-branded hosted website and a shared scheduling platform to barbershop owners. A tenant corresponds to one business/brand and may contain one or multiple branches with one or more barbers. A separate paid custom storefront implementation may be offered by the team; it is not a visual website builder and is not a prerequisite for the standard MVP.
+
+**Prospective pilot evidence:** founder reports about 3–4 interested parties across solo, one-branch/multiple-barber, and multiple-branch/multiple-barber cases. One multi-branch prospect tried a private Claude-generated tool and was reluctant to publish it due to hosting effort and concerns about old walk-in customers. That prospect accepted **trying** the hybrid booking concept, but no first pilot or paying customer has been confirmed.
+
+### 1.2 Problems, needs, and desired outcomes
+
+| Need ID | Need / problem | Source | Desired business outcome | Evidence status |
+|---|---|---|---|---|
+| BN-01 | Informal WhatsApp arrangements and unclear service priority cause waiting, complaints, or friction (PS-001) | E-PD-001/002/003 | Appointments are understandable and less likely to conflict; customers know what time is offered | REPORTED; frequency and improvement unmeasured |
+| BN-02 | Unposted, discretionary prices place awkward negotiation on the barber (PS-002) | E-PD-004/005/006 | Service price is visible before commitment; operator can refer to posted price | REPORTED; actual collection improvement HYPOTHESIS |
+| BN-03 | Barbers want professional presentation of brand, services, images and offers | E-PD-004/008/009 | Published, usable branded presence with a booking entry point | REPORTED motivation; commercial value unmeasured |
+| BN-04 | Shop owners fear that rigid new appointment practices will upset familiar customers (PS-003) | E-PD-009/010 | Existing walk-in customers can be offered a normal future appointment in person | REPORTED fear; actual retention impact unmeasured |
+| BN-05 | The business needs a low-friction hosted service and consistent access to branch/barber schedules | E-PD-008/011/012/013 | Owner can manage the operation without maintaining a custom software deployment | Founder/product direction; adoption untested |
+
+**Do not claim:** zero waiting, increased revenue or customer acquisition, a proven shop market percentage without reception, guaranteed price enforcement, or validated paid demand.
+
+### 1.3 Operating models to accommodate
+
+1. **Solo barber:** one person may simultaneously own the business, perform haircuts and manage appointments.
+2. **One branch / multiple barbers:** working *reference scenario* for analysis; named-barber and any-barber requests coexist.
+3. **Multi-branch business:** shared owner oversight, distinct branches/staff schedules, potential local delegated booking operator.
+
+The reference scenario does not mandate which prospective shop becomes the first live pilot.
+
+### 1.4 Business boundary (product-level)
+
+**In candidate MVP scope:** M-01…M-13 from SRC-01, including onboarding, standard branded storefront, services/prices/durations, branch/staff profiles, online self-booking, assisted in-branch booking, **one authoritative appointment calendar**, basic appointment changes, owner-facing operation, conditional branch delegate, minimal confirmation, subscription activation and tenant/branch data safeguards.
+
+**Outside the candidate MVP:** compulsory separate barber dashboards, independent walk-in queue, automated wait prediction, standalone 'barber busy' feature, forced online haircut payments, POS, advanced CRM/loyalty/inventory/payroll, AI, rich marketing automation, advanced reporting, visual website builder and automated recurring subscription charging. Custom storefronts are a separately arranged team service.
+
+**Important boundary:** commercial packaging and payment link approach are working directions, not validated final prices or subscription acceptance rules.
+
+---
+
+## 2. BA-01 — Stakeholder, operational responsibility and authority register
+
+| Stakeholder ID | Stakeholder / perspective | Performs / needs | Authority already supported by evidence | Authority NOT yet established |
+|---|---|---|---|---|
+| ST-01 | **Platform founder / product owner** | Defines product scope, pilot conditions, commercial packaging and company-level product intent | Founder has made PD-D-008 two-channel one-calendar direction and set candidate MVP direction | Who approves all final platform policies and commercial terms; should be explicit in BA signoff |
+| ST-02 | **Tenant business owner** (buyer / account administrator) | Oversees business profile, barber/branch operations, appointments, commercial relationship with platform | **BA-D-001 approved:** owner controls prices, services, base hours, branch setup and delegation; can manage owned-business appointments | Exceptional booking overrides and precise cancellation/late/no-show policies still OPEN |
+| ST-03 | **Delegated branch operator** (conditional role) | Makes in-person appointments, checks offered time, helps customers; could be a senior barber rather than receptionist | **BA-D-001 approved:** assigned-branch appointment viewing, creation, modification and cancellation under standard rules; **BA-D-002 approved:** may manually pick an eligible available barber or use automatic choice for in-branch any-barber requests | Booking override authority, late/no-show exceptions and cancellation deadlines remain OPEN; no cross-branch or pricing policy rights implied |
+| ST-04 | **Barber / service provider** | Delivers services, is listed as schedulable staff, has service eligibility and availability | No mandatory barber user account in MVP; operational profile distinct from login | Who reports unavailability, overruns and leave; whether barber can override own reservations; future portal deferred |
+| ST-05 | **End customer (online)** | Sees service/price, chooses branch/barber or any, reserves a time | Can initiate online reservation in approved concept | Customer account mandatory? cancel/reschedule permissions? required contact information? privacy choices? OPEN |
+| ST-06 | **End customer (arrives without reservation)** | Is offered a suitable slot by an owner/authorized operator, accepts/declines, waits or returns | Same booking object and availability rules apply; does **not** join a separate untracked waitlist | Identity/contact minimal data, modification/cancellation and late-arrival cases OPEN |
+| ST-07 | **Platform admin / support** | Provision tenant, activate plan, help resolve platform issues | Simple SaaS provisioning/activation is within candidate scope | Operational access to customer/tenant data, support-impersonation authority, audit controls OPEN; no unrestricted access assumed |
+| ST-08 | **Implementation / QA / operations team** | Specify, build, validate and operate the approved capability | Responsible for downstream technical assurance after BA policies are agreed | Cannot invent pricing, cancellation, precedence, access or exception policies |
+
+**Authority principle:** being the person who enters or edits an appointment does not automatically grant authority to change business policy or the shop's published prices. Similarly, access to a calendar does not imply access to another tenant's records. Policies should be owned by the business role accountable for their outcomes, then expressed as testable requirements.
+
+### 2.1 Operating accountability (founder-approved authority boundary; detailed BA rules pending)
+
+| Activity | Shop owner | Delegated operator | Barber profile | Customer | Status |
+|---|---|---|---|---|---|
+| Public online reservation | Not required to enter it | Not required to enter it | Target resource | Creates reservation | DECIDED channel, detailed rules OPEN |
+| Assisted in-branch reservation | Can act | Can act for authorized branch | Target resource | Accepts/refuses offered time | Product direction, subject to operator feasibility |
+| View branch appointment calendar | Oversee owned branches | View assigned branch as needed | No required login | Only own reservation information if made available | PROPOSED access boundary |
+| Manage service prices, services and basic shop working hours | **Authorized owner** | **Not authorized** | No required login | No | **DECIDED — BA-AUTH-01** |
+| Edit/cancel appointments within approved booking rules | **Authorized owner** | **Authorized in assigned branch** | No required login | Customer rights OPEN | **DECIDED authority boundary; modification rules pending** |
+| Manage branches, create/revoke delegated operator access | **Authorized owner** | **Not authorized** | No | No | **DECIDED — BA-AUTH-01** |
+| Change rules, prices or base shop opening hours | **Authorized owner** | **Not authorized** | No required login | No | **DECIDED — BA-AUTH-01** |
+| Overbook, bypass validation, waive fees or override appointment policy | **OPEN** | **NOT implied by booking permission** | No implied role | No implied right | Exceptional authority OPEN; do not implement by default |
+| Manage subscription activation | Own subscription/plan requests | No automatic authority | No | No | Platform staff operational authority remains to define |
+
+---
+
+## 3. Business-level context diagram and invariants
+
+```text
+Customer using branded website -------+
+                                       |
+                                       v
+                                 Appointment service <---- Tenant owner / authorized branch operator
+                                       |                        (in-branch assisted reservation)
+                                       v
+                           One shared availability calendar
+                                       |
+                                       v
+                            Branch / service / barber schedule
+                                       |
+                              Owner / operator visibility
+
+Platform admin -> tenant/plan provisioning (tenant access limited by policy)
+```
+
+**Known business invariants / requirement candidates:**
+1. A reservation created from either channel is a reservation under the same availability and conflict rules (**DECIDED product intent**; acceptance behavior to specify in BA-02/03).
+2. A customer arriving without a reservation is offered a time; if accepted, it is **booked in the system** and the customer may wait or return (**DECIDED product intent**).
+3. A customer can request a named barber or any suitable barber. With **any barber**, website reservations are automatically assigned to one eligible available barber, while an authorized in-branch operator may select an eligible available barber manually or invoke automatic assignment (**APPROVED BA-D-002**). Tie-break criteria among multiple available barbers are OPEN for BA-03.
+4. Separate tenants must not see one another's business/customer records (**mandatory safeguard**).
+5. Delegated branch operators must not automatically receive authority over other branches (**safeguard**, detailed permission matrix OPEN).
+6. Service prices and expected durations should be disclosed before confirmation (**MVP candidate**); actual collection control is a business adoption question, not a guaranteed product result.
+7. No separate queue engine, untracked default walk-in service, or compulsory individual barber login is required for MVP (**current scope exclusion**).
+
+---
+
+## 4. BA approach — lean route and decision gates
+
+| BA work package | Main question | Useful output | Approval/next decision |
+|---|---|---|---|
+| **BA-01 — Context & authority** | Who acts, owns policy and can approve changes? | Stakeholder/authority matrix, context, scope and specific open decisions | **COMPLETED — BA-AUTH-01 approved (choice A)** |
+| **BA-02 — Future workflows** | How do the two booking channels work, including exceptions? | Short online/in-branch processes, alterations and fail cases | **Core paths documented:** BA-02.1 drafted, BA-02.2 choice C approved, and change/cancellation paths drafted; timing and exception policies move to BA-03 |
+| **BA-03 — Rules & lifecycle** | What makes a slot bookable, and what happens for late/no-show/overrun/change? | Business rule IDs, decision tables and booking lifecycle | Founder/appropriate tenant policy owner signs off on behavior |
+| **BA-04 — Data, access, quality** | Which fields, roles and safeguards are needed? | Minimal glossary, authorization boundaries and quality scenarios | Privacy, tenant isolation and identity assumptions resolved |
+| **BA-05 — Requirements & acceptance** | Can each core capability be tested and traced? | Prioritized business/stakeholder/functional/quality/transition requirements | Verify and validate; no orphan features or untestable terms |
+| **BA-06 — Release/pilot handoff** | Is there enough clarity for System Design? | Baseline, open items, pilot responsibilities, downstream handoff | GO for System Design, or HOLD dependent items |
+
+**Not yet doing:** UI layouts, database schema, API endpoints, code, capacity claims, fixed SLA, final tech stack or System Design.
+
+---
+
+## 5. Open decisions, hypotheses and risks
+
+| Ref | Question or risk | Status / significance | Accountable role | Required evidence and timing |
+|---|---|---|---|---|
+| **BA-AUTH-01** | Branch operator authority vs owner authority | **DECIDED — Choice A, 2026-11-27:** branch-scoped booking management only; owner alone changes prices, services, base working hours and delegates access | Founder/product; pilot tenant owner for adoption review | Preserve branch scope in requirements and QA; revisit only on explicit change |
+| BA-OPS-01 | What happens if a solo barber has no free person to create in-branch appointments during a haircut? | OPEN / launch adoption risk | Founder + pilot operator | Demonstrate workflow with a real shop before pilot go-live |
+| BA-BOOK-01 | What are modification, cancellation, late/no-show and overrun policies? | OPEN / booking correctness | BA + relevant business-policy owner | BA-03 rules and scenario review before implementation |
+| **BA-BOOK-02** | Who assigns the barber for an any-barber request? | **DECIDED — Choice C (BA-D-002):** automatic online; optional manual or automatic in-branch. The tie-break criterion if several barbers qualify remains OPEN (BA-BOOK-03). | Founder/product | Preserve explicit customer preference and branch-specific eligibility; detail tie-break in BA-03. |
+| BA-BOOK-03 | Which eligible barber is selected automatically when multiple barbers are free? | OPEN / fairness, predictability, and scheduling policy | Founder + representative shop owner | Specify acceptable business rule in BA-03; do not silently infer load balancing, ranking or preference. |
+| BA-CUST-01 | What customer fields, access and confirmation channel are necessary? | OPEN / privacy and usability | Product + pilot owner | BA-04 data-minimization and customer journey review |
+| BA-PILOT-01 | Which interested shop agrees to become the first live pilot and give access to an operator? | OPEN / no contract claimed | Founder | Obtain explicit participation/feedback arrangement before go-live |
+| BA-COMM-01 | Which subscription price/package, billing cycle, setup fee and simple URL packaging will be offered? | OPEN / commercial | Founder/product | Commercial choice and willingness-to-pay test; not a reason to pause BA-02 |
+| BA-SEC-01 | How will isolation and permission checks be verified? | Release-blocking safeguard | BA specifies access; System Design/Architecture/QA prove | Document access matrix and tests before release |
+
+### Initial measurable pilot learning goals
+
+Track, where practical and privacy-appropriate: reservation source, branch, assigned barber/service, promised appointment time vs actual service start, conflict attempts, canceled/late/no-show cases, operator burden, in-branch offer acceptance, and customer complaints. **All quantitative baselines and targets are TBD; none are fabricated or presumed validated.**
+
+---
+
+## 6. BA-01 closure and decision log
+
+**BA-01 status: CLOSED for the current analysis stage.** Founder explicitly selected **Choice A** on 2026-11-27. The owner governs prices, services, basic opening hours and delegation. A branch operator may view, create, edit and cancel appointments for **their assigned branch only**, subject to the same booking policies as the owner. These actions do not include overbooking or business-rule overrides unless later explicitly authorized. The barber profile remains schedulable without a compulsory account.
+
+| Decision ID | Statement | Authority / evidence | Status | Design implication to preserve (without designing solution yet) |
+|---|---|---|---|---|
+| **BA-D-001 / BA-AUTH-01** | Use **Owner Policy Control + Branch-Scoped Booking Operations** for first MVP | Founder explicit choice in current conversation, 2026-11-27 | **APPROVED founder decision** | Differentiate user sign-in role and barber resource; protect tenant and branch boundaries; an operator cannot change price, service definitions or base hours. |
+
+Business owner/pilot shop validation is still needed before release, particularly where an operator is a barber with limited time to use a device. This does **not** reopen the founder's approved product direction.
+
+---
+
+## 7. BA-02.1 — Future-state booking processes (2026-11-27)
+
+**Purpose:** translate the approved two-channel booking model into consistent business flows without making unapproved cancellation, timing or exception policies. **Model type:** to-be process; it is NOT a description of all current shops' existing behavior.
+
+### 7.1 Booking process boundaries and actors
+
+- **Trigger:** customer requests a barber service and appointment time either through the shop's branded website or in person at a branch.
+- **Success end condition:** a reservation is *confirmed in the shared schedule* for an eligible service, branch, barber/resource and time, with visible price and basic confirmation information. Confirmation delivery mechanics and identifiers are not yet approved.
+- **No-booking end condition:** no acceptable time, customer declines, invalid information, or a conflicting time is no longer available; no confirmed appointment is silently created.
+- **Actors:** customer; owner or branch-scoped operator for in-person route; schedulable barber profile (not necessarily a logged-in actor); platform booking capability.
+- **Business record:** one appointment model and one authoritative logical availability source across booking channels. Individual barber/branch availability remains distinct, not one undifferentiated chair/calendar.
+
+### 7.2 FLOW-01 — Customer self-service online booking
+
+| Step | Actor | Business activity | Known vs unresolved |
+|---|---|---|---|
+| O1 | Customer | Open the barbershop's branded booking website. | DECIDED, PD-D-008 |
+| O2 | Customer | Select branch when relevant, service(s), and preferred named barber or **any eligible barber**. | M-04/M-05/M-06; for **any barber**, assignment is automatic (BA-D-002); multiple-service combinations TBD |
+| O3 | Booking capability | Show service price, expected duration and times consistent with that branch's working hours and barber availability. | Display and common availability DECIDED direction; precise slot granularity/eligibility BA-03 |
+| O4 | Customer | Select a suitable time, supply only required details, review and confirm. | Core flow supported; mandatory fields and consent TBD BA-04 |
+| O5 | Booking capability | Recheck availability at confirmation. For **any barber**, automatically select one eligible and available barber and confirm a reservation associated with that specific barber. If the resource/slot is no longer valid, do not confirm it. | **APPROVED BA-D-002 + M-07**; tie-break choice BA-BOOK-03 and exact conflict handling BA-03 |
+| O6 | Booking capability | Make reservation visible to owner/authorized branch operator and provide confirmation to customer. | Core M-09/M-11; channel and format TBD |
+
+### 7.3 FLOW-02 — Staff-assisted booking for an arriving customer ("Walk-in")
+
+| Step | Actor | Business activity | Known vs unresolved |
+|---|---|---|---|
+| W1 | Customer | Arrive at the branch without a reservation and ask for service. | DECIDED corrected interpretation, E-PD-013 |
+| W2 | Owner / branch operator | Look up the SAME schedule, taking account of requested service and named/any barber preference. For **any barber**, operator may select an eligible, available barber or request automatic assignment. | **APPROVED BA-D-001 + BA-D-002**; branch-scoped permissions apply |
+| W3 | Owner / branch operator | Explain price, expected service duration and closest suitable open appointment; offer customer the option. | Product direction; method of choosing "closest" remains candidate rule |
+| W4 | Customer | Accept offered appointment or decline. | DECIDED; decline means no confirmed appointment |
+| W5 | Owner / branch operator | If accepted, confirm appointment in the SAME booking system against the selected or automatically assigned eligible available barber. Recheck availability at confirmation; do not overbook. | M-07/M-08, **APPROVED BA-D-002**; priority/tie-break detail TBD |
+| W6 | Customer | Either wait at the shop or leave and return at the appointed time. | DECIDED; not a separate queue status |
+
+**Correction preserved:** In-branch booking is not a separate live walk-in queue, an occupancy marker, a mandatory reception role or permission to serve someone outside the booking record by default. If no operator is available, operational compliance is a **pilot risk**, not a feature silently added.
+
+### 7.4 Shared business constraints (candidate rule IDs)
+
+| Rule candidate | Meaning | Status / authority |
+|---|---|---|
+| **BR-C01** | Both creation channels use a shared availability and confirmed-appointment record. | **DECIDED product direction** PD-D-008 |
+| **BR-C02** | A conflicting second reservation cannot be confirmed for the same required barber/resource/time. | **DECIDED correctness goal**, exact conflict criteria BA-03 |
+| **BR-C03** | Show price and expected duration before customer confirms/accepts appointment. | **MVP candidate**, to express as acceptance requirement |
+| **BR-C04** | Operators can book/alter/cancel appointments only in authorized branches and cannot modify shop price/service/base hours. | **APPROVED**, BA-D-001; cancellation limits TBD |
+| **BR-C05** | A shop's tenant data and another shop's records are isolated. | **Required release safeguard**, access detail BA-04 |
+| **BR-C06** | For **online any-barber** booking, the system automatically assigns one eligible available barber at confirmation; for **in-branch any-barber**, owner/operator may choose a specific eligible available barber or use automatic selection. Named-barber requests must respect the customer's explicit choice. | **APPROVED founder policy — BA-D-002**, allocation tie-break remains OPEN (BA-BOOK-03) |
+
+### 7.5 Important exception paths (not arbitrarily resolved)
+
+| Exception | Minimum safe expected behavior | Details not yet approved |
+|---|---|---|
+| No available time | No booking made; show/offer alternatives or decline | How far ahead to search; future dates; special request policy |
+| Two channels request same slot concurrently | Only one conflicting booking may succeed; other must be re-offered another time | Time hold, retry, selection ordering, final confirmation UX |
+| Requested named barber unavailable | Do not silently assign a different barber | Whether to offer any-barber alternative requires customer agreement |
+| Customer says "any barber" | Online: automatic eligible-barber assignment; in-branch: operator manually picks eligible barber or invokes automatic assignment | **BA-D-002 approved**, automatic tie-break BA-BOOK-03 OPEN |
+| Customer cancels or requests new time | Owner/operator can administer an allowed change in their scope | Deadlines, customer self-service, confirmation and capacity re-release TBD |
+| Customer arrives early/late or fails to appear | Avoid silently overriding existing confirmed commitments | Grace period, no-show definition, freed slot treatment TBD |
+| Haircut runs beyond estimated duration | Staff recognize and handle delay; do not promise zero waiting | Shift/rebook notification and responsibility TBD |
+| Branch has no available operator | Cannot assume in-branch booking was entered | Operational fallback/solo scenario needs pilot walkthrough |
+| Customer asks for price exception | Operator cannot edit the service's published price | Discounts/tips/payment handling and override authority TBD |
+
+### 7.6 Preliminary business booking lifecycle (unapproved policy)
+
+```text
+Request / Inquiry
+   |-- no suitable time / customer declines --> No booking
+   `-- price, service, resource and time agreed --> Confirmed appointment
+          |-- service takes place --> Completed [candidate]
+          |-- approved cancellation --> Cancelled [candidate]
+          |-- late / no-show --> Resolution policy [OPEN]
+          `-- change request --> Recheck availability, then replace/revise [OPEN]
+```
+
+`Inquiry` and `No booking` are **business process events**, not mandated database status values. `Completed`, `Cancelled` and `No-show` behaviors and required timestamps are **BA-03 candidates**, not approved system state transitions.
+
+### 7.7 Reference tests and cross-segment fit
+
+| Scenario ID | Case | Expected / knowledge boundary |
+|---|---|---|
+| **AT-01** | One customer books online while operator books overlapping time for same barber | At most one conflicting booking becomes confirmed; no silent double assignment (known intent) |
+| **AT-02** | Walk-in accepts earliest suitable appointment and waits or returns | Same confirmed reservation appears in branch calendar; no separate queue booking (known intent) |
+| **AT-03** | Customer chooses specific barber unavailable at requested time | Offer eligible times; do not silently substitute barber (proposed confirmation control) |
+| **AT-04** | Operator assigned to Branch A attempts to modify Branch B booking, prices or base hours | Access denied for prohibited action (approved role boundary) |
+| **AT-05** | Solo barber is cutting hair, and arriving customer requests in-person booking | Operational feasibility unknown; observe pilot, do not fabricate a receptionist |
+| **AT-06** | Online customer books with "any barber" while two barbers are eligible/free | Confirmation identifies one eligible available barber automatically; never leave assignment blank. Which eligible barber wins is TBD (BA-BOOK-03). |
+| **AT-07** | In-branch operator books for "any barber" | May select an eligible available barber manually **or** request automatic assignment; same availability/conflict checks as online. |
+| **AT-08** | Operator manually selects barber who cannot perform service or is unavailable | No conflicting/ineligible appointment is confirmed; show alternative availability or request a new choice. |
+| **AT-09** | In-branch operator attempts manual assignment to barber in another branch or tenant | Reject unauthorized or wrong-branch assignment; do not expose another tenant's information. |
+| **AT-10** | Appointment is moved to a different slot/resource | Check authorization and new slot availability before applying; original confirmed appointment remains intact if the requested change fails; deadline/customer permissions TBD. |
+
+All performance, delay, capacity, conversion and willingness-to-pay numbers remain TBD until evidence exists.
+
+---
+
+
+### 7.8 BA-02.2 — Any-barber allocation policy (founder decision; 2026-11-27)
+
+**BA-D-002 / BA-BOOK-02 — APPROVED (Choice C).** The founder expressly approved:
+
+1. **Online self-booking:** if the customer selects **Any Available Barber**, the booking capability automatically assigns an **eligible available barber**.
+2. **In-branch assisted booking:** if the customer selects **Any Available Barber**, the authorized owner/branch operator can **manually choose an eligible available barber** **or** use automatic assignment.
+3. **Named-barber request:** the customer-selected barber must be honored if eligible and available; never silently replace a named barber with another.
+4. **Both channels use the same confirmed-appointment records** and enforce the same time/resource non-overlap constraints, with revalidation at confirmation. An operator does not receive overbooking privileges merely because they can choose a barber.
+5. **An actual barber must be associated with each confirmed appointment**, regardless of channel. "Any barber" describes how a barber is selected, not a permanent unassigned resource or a separate calendar.
+
+**Business meaning / boundary:** this choice covers **who selects a barber in each channel**. It does **not** yet approve how the automated chooser prioritizes two equally eligible barbers (round-robin, least booked, fixed order, etc.); that is **BA-BOOK-03**, to be approved in BA-03 after considering operational fairness. No algorithm or numeric service-time rule is invented here.
+
+#### Decision table — customer preference and channel
+
+| Channel | Customer barber preference | Authorized selector | Allowed result | Not allowed |
+|---|---|---|---|---|
+| Online | Named barber | Customer identifies specific barber | Confirm that barber if eligible/available | Silent substitution; conflicting confirmation |
+| Online | Any available | System selects | Confirm one eligible/available barber automatically | Manual intervention as default prerequisite; unassigned confirmed booking |
+| In-branch | Named barber | Customer identifies; operator records | Confirm that barber if eligible/available | Operator changing preferred barber without customer agreement |
+| In-branch | Any available | Operator chooses manually OR requests system choice | Confirm one eligible/available barber under same rules | Unavailable or unqualified assignment, unauthorized branch, forced overbooking |
+
+**Eligibility concept to refine in BA-03:** the barber must belong to the selected branch, be able to perform the selected service, and have compatible working availability covering the full booked interval. The specifics of service duration, breaks, leave, buffers and changes of working hours remain business-policy questions, not predefined code design.
+
+### 7.9 BA-02.3 — Basic modification / cancellation business paths (draft, not policy approval)
+
+**Why here:** scope M-09 includes basic appointment changes and cancellations. Record the normal process now, leaving limits and authority for edge cases to BA-03.
+
+**Change request:** a customer contacts the shop or an authorized owner/operator initiates a correction → the owner/operator identifies the existing reservation → checks their **tenant and branch authority** → checks whether the requested change is allowed (**deadline/conditions OPEN**) → offers a revised time and, if applicable, eligible barber → checks live availability → records an authorized change and confirms it. If the revised slot is unavailable or the change is not permitted, **the original confirmed booking is retained** rather than silently destroyed. Customer self-service rescheduling is not an approved MVP requirement.
+
+**Cancellation request:** an authorized owner/operator identifies reservation → confirms scope and cancellation policy (**window/conditions OPEN**) → if allowed, records cancellation and the appointment no longer occupies a confirmed slot; communicate outcome as policy later specifies. If not allowed or actor unauthorized, the appointment remains unchanged. Customer self-service cancellation and reminder channels are still OPEN/DEFERRED rather than silently included.
+
+**No-show, late arrival, haircut overrun:** remain exception analysis for **BA-03**. No grace-period minutes, financial penalties or automatic forfeiture are inferred.
+
+### 7.10 Working business requirements / traceability (not implementation specs)
+
+| Candidate requirement ID | Business-level statement | Source / reason | Status | Illustrative acceptance evidence |
+|---|---|---|---|---|
+| **FR-BK-01** | Self-service bookings using the 'any available' option shall receive an eligible available barber automatically upon confirmation. | BA-D-002; BN-01; M-06/M-07 | Approved direction, wording for BA-05 review | An online 'any barber' confirmed booking shows an actual eligible barber. |
+| **FR-BK-02** | An authorized branch operator shall be able to manually select an eligible available barber or use automatic selection for an in-branch 'any barber' appointment. | BA-D-002; M-08/M-10 | Approved direction, wording for BA-05 review | Both alternatives create a normal confirmed appointment in that branch. |
+| **FR-BK-03** | Both booking channels shall refuse confirmation that conflicts with an existing commitment for the assigned barber's required time. | PD-D-008; M-07; BN-01 | Decided goal; detailed interval rules pending | Concurrent incompatible requests cannot both become confirmed for same barber. |
+| **FR-BK-04** | A request for a specific barber shall not result in another barber being assigned without customer agreement. | E-PD-003 / customer expectation; protective constraint | Proposed safeguard for BA-03 review | Unavailable named barber results in alternatives, not silent substitution. |
+| **FR-BK-05** | A branch operator shall not book or alter appointments outside authorized branch scope or change business-owner policies. | BA-D-001; M-10/M-13 | Approved boundary; implementation details BA-04/05 | Operator in Branch A cannot create a Branch B appointment. |
+
+**Explicitly deferred:** allocation ranking/tie-break, barber-specific duration policy, customer change rights, cancellation windows, late/no-show handling, exact confirmation delivery, and any real-world pilot metrics. All are recorded as open analysis, not defaults.
+
+## 8. BA-02 status and next decision
+
+**BA-01:** CLOSED and approved. **BA-02.1:** core online and in-branch flows documented. **BA-02.2:** **APPROVED founder choice C**, with branch and eligibility safeguards. **BA-02.3:** basic change/cancellation request paths drafted without inventing policy deadlines. **BA-02:** core process mapping **sufficient to move to BA-03**; real-shop operator usability remains a pilot validation risk.
+
+**Next focus — BA-03 (Scheduling Rules & Appointment Lifecycle):** confirm how expected service time and actual barber availability are defined; then formalize allocation tie-break, appointment changes, lateness and overruns. We should make no assumption that each service takes the same time for every barber until the founder/shops clarify it.
+
+**Next high-value founder question (BA-03.1):** In the barbershops we expect to serve, is a haircut/service duration generally a standard duration set by the shop per service (e.g. haircut 30 minutes for everyone), or is it commonly different for each barber and needs to be configurable per barber? What does the real shop practice support? This informs availability correctness and prevents fictitious scheduling rules.
+
+### Change log
+
+- **v0.1 — 2026-11-27:** BA kickoff from Discovery Final Handoff v1.0, Discovery Working Record v1.5 and Business Analysis Skill v1.0.0. Context, source index, stakeholder/authority map, scope, booking invariants, BA plan and BA-AUTH-01 assembled. No business-policy approval or pilot result claimed.
+- **v0.2 — 2026-11-27:** Founder approved choice A / BA-D-001: owner-only price/service/base-hours policy; branch-scoped operators manage bookings. BA-02.1 online vs in-branch future-state process flows, shared constraints, exceptions, initial lifecycle and test examples drafted. BA-BOOK-02 remained open.
+- **v0.3 — 2026-11-27:** Founder explicitly approved BA-D-002 / Choice C for any-barber allocation (online automatic; in-branch authorized operator manual or automatic). Updated stakeholder responsibility, workflow steps, business rules, exceptions, test cases, and candidate requirements; documented basic change/cancel flows. Auto-selection tie-break and scheduling duration rules remain open for BA-03.

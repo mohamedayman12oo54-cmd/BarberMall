@@ -1,0 +1,23 @@
+﻿id,entity,owner,logical_identity,attributes,constraints
+D01,Tenant,R02,tenant_id,"identity, status reference, grace policy reference","Root scope; commercial state owned by R08, not duplicated"
+D02,Branch,R02,"tenant_id, branch_id","public identity, timezone policy reference",Belongs to one tenant; timezone not assumed
+D03,StaffGrant,R02,grant_id,"staff principal, tenant, branch scope, role, revision",Owner and operator scope; commercial authority separate; SD03 authentication
+D04,BarberProfile,R02,barber_id,"tenant, branch association, resource status",Not user account; cross-branch resource identity unresolved if shared staff needed
+D05,ServiceOffer,R03,service_id,"tenant, scope, active revision",Ordinary or owner-defined composite; no cart
+D06,OfferRevision,R03,"service_id, revision","label, price exact decimal, currency, duration, publication",Immutable revisions; historical agreement copied/reference retained; positive duration
+D07,ServiceEligibility,R03,"scope, barber_id, service_id","eligible status, revision",Same tenant and branch eligibility; authoritative assignment check
+D08,SchedulePolicy,R04,"schedule_id, revision","branch hours, optional barber override, local windows",Override constrained by branch hours; no conflicting edits
+D09,AbsenceWindow,R04,absence_id,"barber, interval, reason if necessary",Effective availability excludes absences; do not invalidate protected allocations
+D10,Appointment,R05,booking_id,"tenant, branch, channel, current revision, lifecycle state/version",Stable identity; only one current revision; same model both channels
+D11,CommitmentRevision,R05,"booking_id, revision","barber, service, allocation mode, start instant, local label/zone, planned end, agreement, policy reference",Immutable historical revisions; current occupancy derived from state and current revision
+D12,BookingAgreement,R05,"booking_id, agreement_revision","service identity/label, offered revision, agreed price/currency/duration, acceptance evidence",Never rewrite due to catalog change; reschedule explicit agreement as needed
+D13,BookingContact,R05,booking_id,"display name, mobile, channel email, originally verified email reference",Not global customer identity; no merge by name/phone; booking purpose only
+D14,ActualServiceFact,R06,event_id,"booking, type, observed/recorded instant, actor, reason, commitment revision",R05 authorizes lifecycle transition; facts/history coordinated atomically; no inferred actual finish
+D15,RotationState,R05,"tenant_id, branch_id","stable order reference, cursor, revision",Successful automatic assignment only advances; candidate ADR009
+D16,CommercialState,R08,tenant_id,"eligibility, effective lapse instant, revision",Effective state checked at decision; no expiry-only delete
+D17,RenewalEvidence,R08,renewal_id,"tenant, authorized actor, verified evidence reference, resulting revision",Manual verified renewal only; no payment engine
+D18,VerificationEvidence,R07,proof_id,"purpose, booking/request binding, email binding, expiry, outcome",No raw OTP in booking or logs; SD03 specifies parameters and replay controls
+D19,OperationOutcome,R05,"scope, operation_id","fingerprint, actor binding, decision outcome, booking/revision ref",Atomic success record; scoped replay; no sensitive response cached indiscriminately; retention TBD
+D20,AuditEvidence,R10,audit_id,"scope, operation/event ref, actor, reason, outcome","Minimal attributable evidence, not second lifecycle truth; retention TBD"
+D21,DispositionCase,R09,case_id,"tenant, closure intent, obligation check, policy reference, case state",Legal gates; no automatic purge; export conditional
+D22,GracePolicyRevision,R02,"tenant_id, revision","configured grace duration, effective policy metadata",One tenant-wide value; no numeric default; applicability to prior bookings explicitly open

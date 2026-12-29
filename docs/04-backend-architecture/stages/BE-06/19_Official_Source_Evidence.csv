@@ -1,0 +1,6 @@
+﻿source,url,use,checked
+OpenAPI 3.1.1,https://spec.openapis.org/oas/v3.1.1.html,"Description structure and cookie/header security schemes; deliberately selected compatible series, not latest claim",2026-12-13
+HTTP Semantics RFC 9110,https://www.rfc-editor.org/rfc/rfc9110.html,Status semantics and Retry-After,2026-12-13
+RFC 9457 Problem Details,https://www.rfc-editor.org/rfc/rfc9457.html,Problem response profile with product-specific extensions,2026-12-13
+DRF permissions,https://www.django-rest-framework.org/api-guide/permissions/,List and object permission enforcement distinction,2026-12-13
+DRF authentication,https://www.django-rest-framework.org/api-guide/authentication/,"Session authentication, CSRF and 403 convention",2026-12-13

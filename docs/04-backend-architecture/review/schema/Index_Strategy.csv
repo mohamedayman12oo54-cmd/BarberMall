@@ -1,0 +1,46 @@
+﻿id,table,key_order,predicate,type,access_pattern,status
+IX001,branch,"tenant_id,active,id",,btree,Public/owner branch list,Candidate; measure plans/write overhead before retaining
+IX002,barber_branch,"tenant_id,branch_id,active,rotation_order",,btree,Eligible roster ordered rotation,Candidate; measure plans/write overhead before retaining
+IX003,staff_grant,"principal_id,tenant_id,active",,btree,Current principal grants and revocation,Candidate; measure plans/write overhead before retaining
+IX004,staff_session_binding,"principal_id,revoked_at,expires_at",,btree,Session revocation/cleanup,Candidate; measure plans/write overhead before retaining
+IX005,django_session,expire_date,,btree,Framework expiry cleanup,Candidate; measure plans/write overhead before retaining
+IX006,service_offer,"tenant_id,active,id",,btree,Current catalog,Candidate; measure plans/write overhead before retaining
+IX007,public_promotion,"tenant_id,published,sort_order,id",,btree,Public offers,Candidate; measure plans/write overhead before retaining
+IX008,tenant_asset,"tenant_id,publish_state,sort_order,id",,btree,Public gallery,Candidate; measure plans/write overhead before retaining
+IX009,service_eligibility,"tenant_id,branch_id,service_id,eligible,barber_id",,btree,Eligible resources for offer,Candidate; measure plans/write overhead before retaining
+IX010,schedule_window,"tenant_id,schedule_revision_id,iso_weekday,start_minute",,btree,Effective hours,Candidate; measure plans/write overhead before retaining
+IX011,absence_window,"tenant_id,branch_id,barber_id,start_at,end_at",active,btree,Availability overlaps; compare GiST if measured,Candidate; measure plans/write overhead before retaining
+IX012,appointment,"tenant_id,branch_id,current_start_at,id",,btree,"Scoped calendar, stable pagination",Candidate; measure plans/write overhead before retaining
+IX013,appointment,"tenant_id,state,current_start_at,id","state in CONFIRMED,CHECKED_IN,IN_SERVICE",btree,Outstanding obligations and no-show candidates; no deadline guess,Candidate; measure plans/write overhead before retaining
+IX014,appointment,"tenant_id,current_barber_id, state",state = IN_SERVICE,btree,Actual-start conflict guard candidate; not second occupancy model,Candidate; measure plans/write overhead before retaining
+IX015,service_fact,"tenant_id,appointment_id,recorded_at,id",,btree,Latest own progress and facts,Candidate; measure plans/write overhead before retaining
+IX016,verification_challenge,"tenant_id,purpose,intent_ref,issued_at",,btree,Intent resend/verification lookup,Candidate; measure plans/write overhead before retaining
+IX017,verification_challenge,"tenant_id,purpose,appointment_id,issued_at",,btree,Fresh management verification,Candidate; measure plans/write overhead before retaining
+IX018,verification_challenge,"tenant_id,expires_at",,btree,Authorized expiration/cleanup,Candidate; measure plans/write overhead before retaining
+IX019,guest_grant,"tenant_id,expires_at",,btree,Grant expiry review,Candidate; measure plans/write overhead before retaining
+IX020,operation_outcome,"tenant_id,retention_review_at",,btree,Approved retention review,Candidate; measure plans/write overhead before retaining
+IX021,audit_evidence,"tenant_id,recorded_at,id",,btree,Restricted evidence access,Candidate; measure plans/write overhead before retaining
+IX022,disposition_case,"tenant_id,case_state,review_due_at",,btree,Approved disposition candidate,Candidate; measure plans/write overhead before retaining
+IX023,durable_job,"tenant_id,state,run_after,id",,btree,Scoped due-job selection,Candidate; measure plans/write overhead before retaining
+IX024,durable_job,"tenant_id,state,lease_until,id",,btree,Scoped expired claim recovery,Candidate; measure plans/write overhead before retaining
+IX025,email_delivery_envelope,"tenant_id,expires_at",,btree,Expiry review,Candidate; measure plans/write overhead before retaining
+IX026,appointment,"tenant_id equality; current_barber_id equality; tstzrange(current_start_at,current_end_at,[)) overlap","state in CONFIRMED,CHECKED_IN,IN_SERVICE",GiST exclusion,Enforcement index; adjacency valid; history excluded,Candidate; measure plans/write overhead before retaining
+IX027,verification_challenge,"tenant_id,branch_id",,btree,FK/reference maintenance candidate for branch; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX028,commitment_revision,"tenant_id,branch_id,barber_id",,btree,FK/reference maintenance candidate for barber_branch; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX029,booking_agreement,"tenant_id,service_id",,btree,FK/reference maintenance candidate for service_offer; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX030,booking_agreement,"tenant_id,service_id,source_offer_revision_id",,btree,FK/reference maintenance candidate for offer_revision; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX031,commitment_revision,"tenant_id,branch_id,appointment_id",,btree,FK/reference maintenance candidate for appointment; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX032,operation_outcome,"tenant_id,appointment_id",,btree,FK/reference maintenance candidate for appointment; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX033,durable_job,"tenant_id,appointment_id",,btree,FK/reference maintenance candidate for appointment; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX034,verification_challenge,"tenant_id,branch_id,appointment_id",,btree,FK/reference maintenance candidate for appointment; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX035,appointment,"tenant_id,branch_id,replacement_for_id",,btree,FK/reference maintenance candidate for appointment; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX036,commitment_revision,"tenant_id,appointment_id,agreement_id,service_id,agreed_minutes",,btree,FK/reference maintenance candidate for booking_agreement; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX037,commitment_revision,"tenant_id,grace_revision_id",,btree,FK/reference maintenance candidate for grace_revision; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX038,service_fact,"tenant_id,appointment_id,commitment_id",,btree,FK/reference maintenance candidate for commitment_revision; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX039,operation_outcome,"tenant_id,appointment_id,commitment_id",,btree,FK/reference maintenance candidate for commitment_revision; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX040,guest_grant,"tenant_id,consumed_booking_id",,btree,FK/reference maintenance candidate for appointment; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX041,durable_job,"tenant_id,challenge_id",,btree,FK/reference maintenance candidate for verification_challenge; verify plan before retain,Candidate; measure plans/write overhead before retaining
+IX042,durable_job,"tenant_id,case_id",,btree,FK/reference maintenance candidate for disposition_case; verify plan before retain,Candidate; measure plans/write overhead before retaining
+BE08-IX01,abuse_budget,review_at,,btree,Approved cleanup review,Candidate; verify plans and privacy before retaining
+BE08-IX02,global_operation_outcome,retention_review_at,,btree,Restricted outcome review,Candidate; verify plans and privacy before retaining
+BE08-IX03,durable_job,"tenant_id,expected_grace_revision_id",,btree,FK maintenance and version reconciliation,Candidate; verify plans and privacy before retaining

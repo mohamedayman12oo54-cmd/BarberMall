@@ -1,0 +1,11 @@
+﻿responsibility,deployment_mapping,write_rule
+R01,Web public projection; scoped asset metadata,Owner interface; decisive writes coordinated; no independent authority
+R02,Web owner/authority interface; primary identity/grants/policy,Owner interface; decisive writes coordinated; no independent authority
+R03,Catalog module; primary service revisions/eligibility,Owner interface; decisive writes coordinated; no independent authority
+R04,Scheduling module; primary schedule/absence + derived availability,Owner interface; decisive writes coordinated; no independent authority
+R05,Commitment authority; primary appointment/outcome/rotation; atomic coordinator,Owner interface; decisive writes coordinated; no independent authority
+R06,Operations module; actual facts atomically with R05,Owner interface; decisive writes coordinated; no independent authority
+R07,"Verification module; primary challenges/grants, worker email adapter",Owner interface; decisive writes coordinated; no independent authority
+R08,Commercial module; primary effective eligibility and renewal,Owner interface; decisive writes coordinated; no independent authority
+R09,"Privacy module; authorized disposition worker, primary case state",Owner interface; decisive writes coordinated; no independent authority
+R10,"Accountability module; primary critical audit, restricted diagnostics",Owner interface; decisive writes coordinated; no independent authority

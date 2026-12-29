@@ -1,0 +1,19 @@
+﻿id,parameter,candidate_direction,owner_role,holds,closure_evidence,value,status
+SP01,Staff password hashing & credential policy,"Supported adaptive hasher, reviewed validators; no raw secret",Security + Backend,H04,Calibrate cost on supported runtime; verify recovery,TBD,OPEN; before affected live flow
+SP02,Staff absolute and idle lifetime,Bounded; explicit authorized renewal only,Security + Founder,H04,Usability and revocation evidence,TBD,OPEN; before affected live flow
+SP03,Guest confirmation grant lifetime,"Short, bounded to intent; no slot hold",Security + Backend,H04 H14,Delivery and timing tests,TBD,OPEN; before affected live flow
+SP04,Guest management session lifetime,"Fresh proof each new session; bounded, revocable",Security + Founder,H04,Mailbox and operator workflow review,TBD,OPEN; before affected live flow
+SP05,OTP entropy/format,Cryptographic RNG; protected verifier,Security,H04,"Threat review, attempt budget and UX",TBD,OPEN; before affected live flow
+SP06,OTP validity,"Authoritative expiry, no resend extension of old code",Security + Ops,H04,Measured delivery latency and abuse evidence,TBD,OPEN; before affected live flow
+SP07,Attempt and resend budgets,Per challenge plus aggregate durable limits,Security + Ops,H04 H08,Concurrent and distributed enforcement,TBD,OPEN; before affected live flow
+SP08,Login rate/concurrency limits,Shared limits; no permanent attacker-induced lockout,Security + Ops,H04 H08,Load/abuse and recovery review,TBD,OPEN; before affected live flow
+SP09,Privileged factor and step-up freshness,Independent stronger evidence; bind action,Security + Founder,H04 H06 H18,"Enrollment, recovery and renewal SOP",TBD,OPEN; before affected live flow
+SP10,Key rotation and overlap,Versioned purpose-separated keys,Security + Ops,H04 H05 H20,Old proof/replay horizon tests,TBD,OPEN; before affected live flow
+SP11,Delivery envelope lifetime,No later than challenge; restricted cleanup,Security + Ops,H04 H05,Duplicate/delayed email and purge verification,TBD,OPEN; before affected live flow
+SP12,Operation admission validity,Bounded authenticated issuance,Security + Backend,H20,Prove no expired unknown new effect,TBD,OPEN; before affected live flow
+SP13,Outcome retention and replay window,Retention covers accepted retry horizon subject to law,Privacy + Security + Backend,H05 H20,Restore and deletion review,TBD,OPEN; before affected live flow
+SP14,"Audit, logs and backups retention",Finite approved purpose-based windows,Privacy + Ops,H05 H08,Lawful review and restore drills,TBD,OPEN; before affected live flow
+SP15,"Request, page, upload and provider limits",Bounded per cost and purpose,Backend + Ops,H08,BE06/07 capacity evidence,TBD,OPEN; before affected live flow
+SP16,Recovery and initial provisioning,Controlled verification/authorized actors; no automatic fallback,Founder + Security + Ops,H04 H18,Approved procedure and negative tests,TBD,OPEN; before affected live flow
+SP17,Parallel guest sessions / revocation,Fresh OTP each session; no assumed global invalidation,Founder + Security,H04,Policy and concurrency review,TBD,OPEN; before affected live flow
+SP18,Clock and commit boundaries,Authoritative clock; no numeric safety margin as proof,Backend + Founder + QA,H14,Interpretation or proof before affected live flow,TBD,OPEN; before affected live flow

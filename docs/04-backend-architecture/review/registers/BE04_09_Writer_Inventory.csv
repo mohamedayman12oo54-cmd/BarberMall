@@ -1,0 +1,17 @@
+﻿id,path,tables,guard_order,owner_boundary
+W01,C01–03/C08,appointment; commitment_revision; booking_agreement; booking_contact; rotation_state,G1 if staff -> G2 -> G3,M06/M08/M11; all protected writes
+W02,C04/C05,schedule_policy; schedule_revision; schedule_window; absence_window; service_offer; offer_revision; service_eligibility; barber; barber_branch,G1 -> G2 -> G3,M03/M04/M05; prospective compatibility
+W03,C06/C07/C08,appointment; service_fact,G1 if staff -> G2 -> G3,M06/M07; current actual state
+W04,C09,commercial_state; renewal_evidence,G1 if human -> G2 -> G3,M09; effective expiry independent
+W05,C10 scoped,staff_grant; tenant; grace_revision; branch,G1 actor/target -> G2 -> G3,M02/M03; policy holds
+W06,Global revoke/reset/privilege,principal; commercial_grant; staff_session_binding; global_operation_outcome (proposed),G1 actor/target -> G3,M02; no invented authority or tenant
+W07,Staff session issue/logout/refresh,principal; staff_session_binding; django_session,G1 -> detail; G2 if tenant decisive,M02; framework metadata cannot change authority
+W08,RT02/03 verify/resend/revoke,verification_challenge; guest_grant; email_delivery_envelope; durable_job,G2 -> G3,M08; proof and delivery state separate
+W09,RT09 result persistence/replay,operation_outcome; audit_evidence,Same guards as underlying decision,M06/M11; current projection; H20
+W10,Job enqueue/claim/finalize,durable_job; email_delivery_envelope,Enqueue inside G2; job-only claim short separate tx; guarded business G2 -> G3 job,Platform/M08; no job-row-to-root lock inversion; BE07
+W11,RT10 retention/closure,disposition_case; approved owner records,G1 if human -> G2 -> G3,M10/owners; H05; no auto purge; no deletion of roots at runtime
+W12,Storefront/config/asset/promotion,tenant_asset; public_promotion; tenant; branch,G1 -> G2 -> G3,M03/M04; external asset I/O outside guard; no private disclosure
+W13,Provisioning,principal; tenant; grant and commercial roots,H18 controlled unique root creation; G1/G2 existing rows,No rootless operational use; no approved SOP yet
+W14,Migration/restore/admin/repair,All affected owner records,Quiesced approved maintenance or same guard protocol,No direct uncoordinated writes; H05/H08/H10
+W15,Technical telemetry/session metadata,audit_evidence; django_session,No decisive authority changes outside protocol; scope per owner,Diagnostic outside; critical audit atomic; BE05 framework reconciliation
+W16,Outcome cleanup and envelope disposition,operation_outcome; global_operation_outcome (proposed); verification_challenge; guest_grant; email_delivery_envelope,G1 global / G2 scoped -> G3,H05/H20; no purge within admitted replay window; no authority by cleanup

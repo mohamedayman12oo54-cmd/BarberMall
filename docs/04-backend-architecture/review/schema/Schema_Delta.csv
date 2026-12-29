@@ -1,0 +1,54 @@
+﻿amendment,table,column,pg_type,nullable,meaning,status
+SA01,global_operation_outcome,id,uuid,N,Stable identity,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,actor_principal_id,uuid,N,Designated actor,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,target_principal_id,uuid,N,Affected principal,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,operation_type,varchar(64),N,Semantic identity action,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,operation_key,uuid,N,Server-issued operation identity,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,fingerprint,bytea,N,Protected fingerprint,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,fingerprint_version,text,N,Canonicalization version,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,result_code,text,N,Historical result code,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,target_epoch,bigint,Y,"Resulting authority epoch, when appropriate",CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,decided_at,timestamptz,N,Decision evidence,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01,global_operation_outcome,retention_review_at,timestamptz,Y,Approved policy review,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA07,staff_session_binding,digest_key_version,text,N,Version for session binding verification,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA07,guest_grant,digest_key_version,text,N,Version for protected guest credential digest,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA07 SA14,verification_challenge,binding_key_version,text,N,Version of purpose-separated intent/email binding; existing verifier key_version retained,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,tenant,configuration_version,bigint,N,Collection/aggregate revision bumped with owner config mutations under G2; separate from tenant.version,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,barber,version,bigint,N,Bumped for resource and association edits,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,service_offer,version,bigint,N,"Current resource revision for terms, activity and publication changes",CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13 SA15,offer_revision,description,text,N,"Plain-text owner offer description, versioned; agreement snapshot still unchanged",CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13 SA17,tenant_asset,version,bigint,N,Version of public metadata and publication,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA15 SA17,tenant_asset,label,text,N,Public nonblank label separate from optional alt_text,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA17,tenant_asset,object_digest,bytea,N,Verified content digest for immutable object identity; algorithm/provider proof pending,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA17,tenant_asset,object_version,text,N,Immutable storage generation or verified equivalent,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA17,tenant_asset,verified_at,timestamptz,N,Verified durable object timestamp; no public staging,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,operation_outcome,result_class,text,N,COMMITTED or REFUSED; not UNKNOWN,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,operation_outcome,committed_version,bigint,Y,Historical appointment version at successful decision; not current version,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,operation_outcome,correction_ref,uuid,Y,Scoped correction evidence ID; held until H15; never authority,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,operation_outcome,resource_kind,text,Y,Command-specific receipt target type; controlled allowlist,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,operation_outcome,resource_ref,uuid,Y,Typed historical resource receipt reference; not live FK or access grant,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA13,operation_outcome,resource_version,bigint,Y,Resulting persisted version if meaningful and present,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA01 SA13,global_operation_outcome,result_class,text,N,COMMITTED or REFUSED; no unknown as success,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA18,durable_job,admitted_at,timestamptz,N,Immutable first durable admission time; elapsed budget never reset,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA18,durable_job,contract_version,text,N,Versioned job semantics; incompatible job held,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA18,durable_job,expected_grace_revision_id,uuid,Y,No-show applicable approved policy version; never assumed default,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA18,email_delivery_envelope,dispatch_epoch,bigint,Y,Claim epoch of latest provider attempt intent,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA18,email_delivery_envelope,dispatch_started_at,timestamptz,Y,Durable pre-dispatch evidence; ambiguous crash treated as unknown,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA18,email_delivery_envelope,dispatch_result,text,Y,Conclusive no-send/accepted/permanent/unknown classification; separate from verification,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA02 SA10 SA19,operation_outcome,fingerprint_key_version,text,N,Protected fingerprint key version distinct from canonicalization; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA02 SA10 SA19,operation_outcome,admission_expires_at,timestamptz,Y,Original bounded admission expiry; not retention authorization; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA02 SA10 SA19,operation_outcome,admission_key_version,text,Y,Verification key version of authenticated admission; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA02 SA10 SA19,global_operation_outcome,fingerprint_key_version,text,N,Protected fingerprint key version distinct from canonicalization; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA02 SA10 SA19,global_operation_outcome,admission_expires_at,timestamptz,Y,Original bounded admission expiry; not retention authorization; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA02 SA10 SA19,global_operation_outcome,admission_key_version,text,Y,Verification key version of authenticated admission; paired admission fields required for browser-admitted commands; approved internal job/identity procedures use their own durable identity and horizon,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,id,uuid,N,Stable technical row,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,tenant_id,uuid,Y,Required for tenant namespace; null only global purpose,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,scope_category,text,N,Approved scope category; never raw address,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,scope_binding,bytea,N,Protected stable canonical scope binding across active windows,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,binding_key_version,text,N,Protected binding key version; rotate without resetting budget,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,action_family,text,N,Approved bounded action family,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,window_start,timestamptz,N,Authoritative window start,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,window_end,timestamptz,N,Exclusive window end,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,consumed_units,bigint,N,Atomic charged units,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,updated_at,timestamptz,N,Last charge,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF
+SA09 SA16,abuse_budget,review_at,timestamptz,Y,Lawful finite cleanup review,CANDIDATE_PENDING_BE08_APPROVAL_AND_PROOF

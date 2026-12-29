@@ -1,0 +1,32 @@
+﻿from_pattern,to_pattern,rule
+transport,workflows,ALLOW stated same-owner or composition edge only; no transitive permission
+worker,workflows,ALLOW stated same-owner or composition edge only; no transitive permission
+maintenance_entry,workflows,ALLOW stated same-owner or composition edge only; no transitive permission
+workflows,owner_public,ALLOW stated same-owner or composition edge only; no transitive permission
+workflows,coordination_ports,ALLOW stated same-owner or composition edge only; no transitive permission
+workflows,shared,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_public,owner_application,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_public,shared,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_application,owner_domain,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_application,owner_persistence_ports,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_application,shared,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_domain,shared,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_persistence_adapter,owner_persistence_ports,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_persistence_adapter,shared,ALLOW stated same-owner or composition edge only; no transitive permission
+platform_adapters,coordination_ports,ALLOW stated same-owner or composition edge only; no transitive permission
+platform_adapters,shared,ALLOW stated same-owner or composition edge only; no transitive permission
+composition,workflows,ALLOW stated same-owner or composition edge only; no transitive permission
+composition,owner_public,ALLOW stated same-owner or composition edge only; no transitive permission
+composition,owner_persistence_adapter,ALLOW stated same-owner or composition edge only; no transitive permission
+composition,platform_adapters,ALLOW stated same-owner or composition edge only; no transitive permission
+composition,transport,ALLOW stated same-owner or composition edge only; no transitive permission
+composition,worker,ALLOW stated same-owner or composition edge only; no transitive permission
+coordination_ports,shared,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_persistence_ports,shared,ALLOW stated same-owner or composition edge only; no transitive permission
+owner_module,other_owner_private,DENY
+owner_module,other_owner_public,DENY direct import; use workflow composition
+domain,framework_or_provider,DENY
+entrypoint,owner_persistence,DENY
+owner_module,workflows,DENY
+shared,business_or_infrastructure,DENY
+any,unlisted_edge,DENY unless reviewed schema/framework wiring exception

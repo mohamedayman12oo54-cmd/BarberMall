@@ -1,0 +1,5 @@
+# SD-00 decision request
+Roadmap v1.0: explicitly approved by founder in current conversation (2026-12-13). SD-00: awaiting approval. No additional approval stage introduced.
+Requested approval: approve SD-00 documentary intake v0.1, current source precedence, scope constraints, trace initialization and carry-forward gate register; confirm opening instant interpretation per D-032/AC126 and candidate AC82 trace links. Keep all original records unchanged. Approve start of SD-01 only; no architecture style, tech stack, data schema, code, purchase, pilot, release or legal signoff.
+Next: SD-01 System Context & Architecture Drivers. Derive drivers from BA source IDs; logical responsibility/ownership and trust boundaries; measurable quality scenarios and workload assumptions labeled; alternatives only where justified. Booking integrity and tenant/branch/booking authorization first attention. All 64 requirements and 140 acceptance IDs available for trace; no claim of full semantic design coverage yet.
+Progress at issue: 0/6 stages approved; SD-00 submitted; 6 approval gates remaining, 5 later stages after SD-00 approval.

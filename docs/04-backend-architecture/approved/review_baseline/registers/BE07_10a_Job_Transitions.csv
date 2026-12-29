@@ -1,0 +1,8 @@
+﻿from,to,guard,effect,boundary
+PENDING,CLAIMED,"Eligible due row, current scope, budget",increment epoch and attempt; set lease,short technical tx
+CLAIMED,CLAIMED,Expired lease and remaining budget,increment epoch and attempt; new lease,short technical tx
+CLAIMED,RESOLVED,Known result; same epoch; authorized,clear lease; resolved_at; safe result,same business transaction if domain effect
+CLAIMED,PENDING,Known transient no effect; same epoch; budget,clear lease; next run_after,scoped technical tx
+CLAIMED,REVIEW,"Unknown, exhausted or unsafe; current epoch",clear lease; sanitized review reason,scoped technical tx
+PENDING,REVIEW,Invalid config or exhausted,no execution; reason,scoped technical tx
+REVIEW,RESOLVED,Authorized conclusive evidence,record reconciliation; no new effect,appropriate scoped evidence tx

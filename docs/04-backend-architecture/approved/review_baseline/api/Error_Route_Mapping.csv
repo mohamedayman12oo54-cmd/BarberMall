@@ -1,0 +1,700 @@
+﻿endpoint,operation,code,http_status,outcome_rule,scope,status
+API01,getStorefront,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API01,getStorefront,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API01,getStorefront,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API01,getStorefront,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API01,getStorefront,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API02,getRoster,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API02,getRoster,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API02,getRoster,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API02,getRoster,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API02,getRoster,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API03,getPublicAvailability,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API03,getPublicAvailability,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API03,getPublicAvailability,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API03,getPublicAvailability,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API03,getPublicAvailability,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API04,getCsrf,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API04,getCsrf,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API04,getCsrf,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API04,getCsrf,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API05,login,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API05,login,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API05,login,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API05,login,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API05,login,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API05,login,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API05,login,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API05,login,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API06,getSession,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API06,getSession,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API06,getSession,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API06,getSession,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API06,getSession,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API06,getSession,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API06,getSession,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API07,logout,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API08,startOnlineIntent,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API09,startManagement,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API09,startManagement,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API09,startManagement,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API09,startManagement,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API09,startManagement,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API09,startManagement,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API09,startManagement,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API09,startManagement,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,VERIFICATION_NOT_ACCEPTED,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API10,resendChallenge,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,VERIFICATION_NOT_ACCEPTED,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API11,verifyChallenge,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API12,guestAdmission,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,SLOT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,TERMS_CHANGED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API13,confirmOnline,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API14,getGuestBooking,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API14,getGuestBooking,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API14,getGuestBooking,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API14,getGuestBooking,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API14,getGuestBooking,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API14,getGuestBooking,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API14,getGuestBooking,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,SLOT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,TERMS_CHANGED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API15,rescheduleGuest,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API16,cancelGuest,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,CSRF_REJECTED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,OPERATION_ID_CONFLICT,409,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,POLICY_HELD,409,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,PAYLOAD_TOO_LARGE,413,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API17,reconcileGuest,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API18,getStaffOfferOptions,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API18,getStaffOfferOptions,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API18,getStaffOfferOptions,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API18,getStaffOfferOptions,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API18,getStaffOfferOptions,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API18,getStaffOfferOptions,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API18,getStaffOfferOptions,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API19,getStaffBarberOptions,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API19,getStaffBarberOptions,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API19,getStaffBarberOptions,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API19,getStaffBarberOptions,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API19,getStaffBarberOptions,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API19,getStaffBarberOptions,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API19,getStaffBarberOptions,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API20,getStaffAvailability,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API20,getStaffAvailability,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API20,getStaffAvailability,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API20,getStaffAvailability,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API20,getStaffAvailability,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API20,getStaffAvailability,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API20,getStaffAvailability,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API21,getStaffCalendar,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API21,getStaffCalendar,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API21,getStaffCalendar,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API21,getStaffCalendar,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API21,getStaffCalendar,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API21,getStaffCalendar,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API21,getStaffCalendar,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API22,getStaffBooking,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API22,getStaffBooking,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API22,getStaffBooking,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API22,getStaffBooking,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API22,getStaffBooking,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API22,getStaffBooking,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API22,getStaffBooking,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API23,staffAdmission,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,SLOT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,TERMS_CHANGED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API24,confirmAssisted,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,SLOT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,TERMS_CHANGED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API25,rescheduleStaff,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API26,cancelStaff,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API27,checkIn,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API28,startService,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API29,finishService,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,ORIGINAL_NOT_FEASIBLE,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API30,correctNoShow,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,SLOT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,TERMS_CHANGED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,ORIGINAL_NOT_FEASIBLE,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API31,replacementBooking,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,CSRF_REJECTED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,OPERATION_ID_CONFLICT,409,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,POLICY_HELD,409,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,PAYLOAD_TOO_LARGE,413,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API32,reconcileStaff,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API33,getOwnerSettings,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API33,getOwnerSettings,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API33,getOwnerSettings,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API33,getOwnerSettings,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API33,getOwnerSettings,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API33,getOwnerSettings,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API33,getOwnerSettings,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API34,listBranches,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API34,listBranches,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API34,listBranches,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API34,listBranches,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API34,listBranches,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API34,listBranches,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API34,listBranches,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API35,listBarbers,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API35,listBarbers,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API35,listBarbers,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API35,listBarbers,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API35,listBarbers,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API35,listBarbers,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API35,listBarbers,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API36,listOffers,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API36,listOffers,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API36,listOffers,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API36,listOffers,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API36,listOffers,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API36,listOffers,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API36,listOffers,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API37,listEligibility,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API37,listEligibility,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API37,listEligibility,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API37,listEligibility,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API37,listEligibility,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API37,listEligibility,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API37,listEligibility,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API38,listSchedules,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API38,listSchedules,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API38,listSchedules,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API38,listSchedules,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API38,listSchedules,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API38,listSchedules,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API38,listSchedules,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API39,listAbsences,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API39,listAbsences,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API39,listAbsences,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API39,listAbsences,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API39,listAbsences,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API39,listAbsences,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API39,listAbsences,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API40,listOperatorGrants,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API40,listOperatorGrants,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API40,listOperatorGrants,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API40,listOperatorGrants,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API40,listOperatorGrants,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API40,listOperatorGrants,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API40,listOperatorGrants,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API41,listAssets,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API41,listAssets,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API41,listAssets,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API41,listAssets,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API41,listAssets,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API41,listAssets,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API41,listAssets,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API42,listPromotions,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API42,listPromotions,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API42,listPromotions,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API42,listPromotions,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API42,listPromotions,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API42,listPromotions,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API42,listPromotions,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API43,changeBrand,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API44,createBranch,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,PROTECTED_COMMITMENT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API45,changeBranch,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API46,createBarber,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,PROTECTED_COMMITMENT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API47,changeBarber,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API48,createOffer,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,PROTECTED_COMMITMENT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API49,changeOffer,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,PROTECTED_COMMITMENT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API50,setEligibility,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,PROTECTED_COMMITMENT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API51,changeSchedule,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,PROTECTED_COMMITMENT_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API52,changeAbsence,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API53,changeGrace,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API54,setBranchGrant,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API55,changePromotion,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API56,publishAsset,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API57,getOwnerSubscription,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API57,getOwnerSubscription,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API57,getOwnerSubscription,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API57,getOwnerSubscription,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API57,getOwnerSubscription,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API57,getOwnerSubscription,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API57,getOwnerSubscription,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API58,getCommercialStatus,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API58,getCommercialStatus,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API58,getCommercialStatus,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API58,getCommercialStatus,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API58,getCommercialStatus,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API58,getCommercialStatus,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API58,getCommercialStatus,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,SUBSCRIPTION_LAPSED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,STATE_OR_CUTOFF_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API59,commercialAdmission,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API60,renewSubscription,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,INVALID_REQUEST,400,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,AUTH_REQUIRED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,ACCESS_DENIED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,RESOURCE_UNAVAILABLE,404,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,CSRF_REJECTED,403,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,OPERATION_ID_CONFLICT,409,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,POLICY_HELD,409,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,RATE_LIMITED,429,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,PAYLOAD_TOO_LARGE,413,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,DEPENDENCY_UNAVAILABLE,503,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API61,reconcileCommercial,INTERNAL_FAILURE,500,NOT_APPLICABLE,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,INVALID_REQUEST,400,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,AUTH_REQUIRED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,ACCESS_DENIED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,RESOURCE_UNAVAILABLE,404,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,CSRF_REJECTED,403,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,VERSION_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,OPERATION_ID_CONFLICT,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,ADMISSION_EXPIRED,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,POLICY_HELD,409,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,RATE_LIMITED,429,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,PAYLOAD_TOO_LARGE,413,NO_EFFECT,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,DEPENDENCY_UNAVAILABLE,503,NO_EFFECT only if established; otherwise OUTCOME_UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,OUTCOME_UNKNOWN,503,UNKNOWN,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED
+API62,requestClosure,INTERNAL_FAILURE,500,UNKNOWN if possible effect; NO_EFFECT only when established,Current permitted projection; no concealed resource metadata,CANDIDATE_NOT_EXECUTED

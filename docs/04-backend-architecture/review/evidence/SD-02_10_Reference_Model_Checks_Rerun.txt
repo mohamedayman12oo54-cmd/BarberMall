@@ -1,0 +1,31 @@
+PASS: adjacent intervals
+PASS: 40-minute overlap
+PASS: different resource independent
+PASS: opening inclusive
+PASS: closing end inclusive
+PASS: overrun closing refused
+PASS: off-grid refused
+PASS: gap not crossed
+PASS: full 40 minutes protected
+PASS: no duration rounding
+PASS: first aligned opening
+PASS: nonpositive duration refused
+PASS: serialized competing bookings ((0, 30), (15, 45))
+PASS: serialized competing bookings ((15, 45), (0, 30))
+PASS: serialized booking/edit ('book', 'edit')
+PASS: serialized booking/edit ('edit', 'book')
+PASS: serialized lapse ('book', 'lapse')
+PASS: serialized lapse ('lapse', 'book')
+PASS: failed reschedule retains original
+PASS: deadline equality not no-show
+PASS: strictly after deadline
+PASS: arrival protected
+PASS: service started protected
+PASS: completed protected
+PASS: restore conflict refused
+PASS: stable rotation two cycles
+PASS: skip unavailable
+PASS: one eligible
+PASS: none eligible
+PASS: strict cancellation boundary
+TOTAL: 30

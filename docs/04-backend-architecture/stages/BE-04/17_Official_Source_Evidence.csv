@@ -1,0 +1,8 @@
+﻿id,source,url,use
+E01,PostgreSQL 18 transaction isolation,https://www.postgresql.org/docs/18/transaction-iso.html,Read Committed fresh command snapshots; Serializable alternative
+E02,PostgreSQL 18 explicit locking,https://www.postgresql.org/docs/18/explicit-locking.html,Row locks until transaction end; consistent order reduces deadlocks
+E03,PostgreSQL 18 application consistency,https://www.postgresql.org/docs/18/applevel-consistency.html,Snapshot and explicit locking caveats
+E04,PostgreSQL 18 clock functions,https://www.postgresql.org/docs/18/functions-datetime.html,Fresh clock vs transaction timestamp; not commit-time guarantee
+E05,PostgreSQL 18 SQLSTATE,https://www.postgresql.org/docs/18/errcodes-appendix.html,Error classification
+E06,Django 5.2 transactions,https://docs.djangoproject.com/en/5.2/topics/db/transactions/,"Outermost atomic, savepoints, on_commit; not storage proof"
+E07,Django 5.2 QuerySet API,https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update,Lazy reads and row locks; independent transaction testing

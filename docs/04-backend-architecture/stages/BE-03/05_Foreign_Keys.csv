@@ -1,0 +1,79 @@
+﻿id,child,columns,parent,target_columns,delete_update,deferrable_candidate,meaning
+FK001,tenant,"id,current_grace_id",grace_revision,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable pointer only until configured; no new booking without approved applicability
+FK002,service_offer,"tenant_id,id,current_offer_revision_id",offer_revision,"tenant_id,service_id,id",NO ACTION; controlled disposition only,YES,Same service current pointer; active requires configured pointer
+FK003,schedule_policy,"tenant_id,id,current_schedule_revision_id",schedule_revision,"tenant_id,policy_id,id",NO ACTION; controlled disposition only,YES,Same policy current pointer
+FK004,branch,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK005,barber,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK006,barber_branch,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK007,grace_revision,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK008,tenant_asset,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK009,public_promotion,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK010,staff_grant,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK011,service_offer,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK012,offer_revision,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK013,service_eligibility,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK014,schedule_policy,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK015,schedule_revision,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK016,schedule_window,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK017,absence_window,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK018,appointment,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK019,booking_agreement,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK020,commitment_revision,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK021,booking_contact,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK022,rotation_state,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK023,service_fact,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK024,commercial_state,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK025,renewal_evidence,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK026,verification_challenge,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK027,guest_grant,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK028,operation_outcome,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK029,disposition_case,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK030,durable_job,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK031,email_delivery_envelope,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,Root tenant FK
+FK032,barber_branch,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only for owner grant
+FK033,staff_grant,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only for owner grant
+FK034,service_eligibility,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only for owner grant
+FK035,schedule_policy,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only for owner grant
+FK036,absence_window,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only for owner grant
+FK037,appointment,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only for owner grant
+FK038,rotation_state,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only for owner grant
+FK039,verification_challenge,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only for owner grant
+FK040,staff_grant,principal_id,principal,id,NO ACTION; controlled disposition only,NO,
+FK041,commercial_grant,principal_id,principal,id,NO ACTION; controlled disposition only,NO,
+FK042,staff_session_binding,principal_id,principal,id,NO ACTION; controlled disposition only,NO,
+FK043,grace_revision,actor_id,principal,id,NO ACTION; controlled disposition only,NO,Restricted principal reference; legal disposition coordinated
+FK044,renewal_evidence,actor_id,principal,id,NO ACTION; controlled disposition only,NO,Restricted principal reference; legal disposition coordinated
+FK045,service_fact,actor_id,principal,id,NO ACTION; controlled disposition only,NO,Restricted principal reference; legal disposition coordinated
+FK046,barber_branch,"tenant_id,barber_id",barber,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK047,service_eligibility,"tenant_id,branch_id,barber_id",barber_branch,"tenant_id,branch_id,barber_id",NO ACTION; controlled disposition only,NO,"Same tenant, branch and canonical resource; nullable only base schedule"
+FK048,absence_window,"tenant_id,branch_id,barber_id",barber_branch,"tenant_id,branch_id,barber_id",NO ACTION; controlled disposition only,NO,"Same tenant, branch and canonical resource; nullable only base schedule"
+FK049,schedule_policy,"tenant_id,branch_id,barber_id",barber_branch,"tenant_id,branch_id,barber_id",NO ACTION; controlled disposition only,NO,"Same tenant, branch and canonical resource; nullable only base schedule"
+FK050,commitment_revision,"tenant_id,branch_id,barber_id",barber_branch,"tenant_id,branch_id,barber_id",NO ACTION; controlled disposition only,NO,"Same tenant, branch and canonical resource; nullable only base schedule"
+FK051,rotation_state,"tenant_id,branch_id,last_barber_id",barber_branch,"tenant_id,branch_id,barber_id",NO ACTION; controlled disposition only,NO,Cursor can reference retained inactive anchor
+FK052,offer_revision,"tenant_id,service_id",service_offer,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK053,service_eligibility,"tenant_id,service_id",service_offer,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK054,booking_agreement,"tenant_id,service_id",service_offer,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK055,booking_agreement,"tenant_id,service_id,source_offer_revision_id",offer_revision,"tenant_id,service_id,id",NO ACTION; controlled disposition only,NO,
+FK056,schedule_revision,"tenant_id,policy_id",schedule_policy,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK057,schedule_window,"tenant_id,schedule_revision_id",schedule_revision,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK058,booking_agreement,"tenant_id,appointment_id",appointment,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only where command/job not booking-specific
+FK059,booking_contact,"tenant_id,appointment_id,channel",appointment,"tenant_id,id,channel",NO ACTION; controlled disposition only,NO,
+FK060,commitment_revision,"tenant_id,branch_id,appointment_id",appointment,"tenant_id,branch_id,id",NO ACTION; controlled disposition only,NO,
+FK061,service_fact,"tenant_id,appointment_id",appointment,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only where command/job not booking-specific
+FK062,operation_outcome,"tenant_id,appointment_id",appointment,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only where command/job not booking-specific
+FK063,durable_job,"tenant_id,appointment_id",appointment,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only where command/job not booking-specific
+FK064,verification_challenge,"tenant_id,branch_id,appointment_id",appointment,"tenant_id,branch_id,id",NO ACTION; controlled disposition only,NO,Management only; online channel checked by owner
+FK065,appointment,"tenant_id,id,current_commitment_id,current_barber_id,current_start_at,current_end_at",commitment_revision,"tenant_id,appointment_id,id,barber_id,start_at,end_at",NO ACTION; controlled disposition only,YES,Projection exactly matches same-booking immutable revision; branch checked by revision->appointment
+FK066,appointment,"tenant_id,branch_id,replacement_for_id",appointment,"tenant_id,branch_id,id",NO ACTION; controlled disposition only,NO,Only C08-authorized alternative under C01; same branch candidate
+FK067,appointment,"tenant_id,id",booking_contact,"tenant_id,appointment_id",NO ACTION; controlled disposition only,YES,Mandatory contact at transaction completion
+FK068,commitment_revision,"tenant_id,appointment_id,agreement_id,service_id,agreed_minutes",booking_agreement,"tenant_id,appointment_id,id,service_id,agreed_minutes",NO ACTION; controlled disposition only,NO,Agreement identity and duration bound to allocation
+FK069,commitment_revision,"tenant_id,grace_revision_id",grace_revision,"tenant_id,id",NO ACTION; controlled disposition only,NO,Nullable only while policy applicability held; not default grace
+FK070,service_fact,"tenant_id,appointment_id,commitment_id",commitment_revision,"tenant_id,appointment_id,id",NO ACTION; controlled disposition only,NO,
+FK071,operation_outcome,"tenant_id,appointment_id,commitment_id",commitment_revision,"tenant_id,appointment_id,id",NO ACTION; controlled disposition only,NO,"Commitment nullable, if present requires booking"
+FK072,guest_grant,"tenant_id,challenge_id",verification_challenge,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK073,guest_grant,"tenant_id,consumed_booking_id",appointment,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK074,audit_evidence,tenant_id,tenant,id,NO ACTION; controlled disposition only,NO,
+FK075,audit_evidence,"tenant_id,branch_id",branch,"tenant_id,id",NO ACTION; controlled disposition only,NO,Branch implies tenant; global audit isolated
+FK076,durable_job,"tenant_id,challenge_id",verification_challenge,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK077,durable_job,"tenant_id,case_id",disposition_case,"tenant_id,id",NO ACTION; controlled disposition only,NO,
+FK078,email_delivery_envelope,"tenant_id,job_id",durable_job,"tenant_id,id",NO ACTION; controlled disposition only,NO,

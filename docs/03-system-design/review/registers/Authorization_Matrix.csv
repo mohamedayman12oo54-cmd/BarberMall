@@ -1,0 +1,20 @@
+﻿action,Public visitor,Online guest,In-branch guest,Owner,Branch operator,Commercial operator,Barber resource,Internal job,guard,status
+Public storefront,P,P,P,P,P,P,P,P,TB01 public fields only,CANDIDATE; intersect all policy guards
+Submit online booking intent/OTP,C,C,N,N,N,N,N,N,Guest online channel; no confirmation from challenge,CANDIDATE; intersect all policy guards
+Confirm online C01,C,C,N,N,N,N,N,N,"Valid request-scoped proof, active subscription, terms and availability; visitor acts as verified guest",CANDIDATE; intersect all policy guards
+Confirm assisted C01,N,N,M,C,C,N,N,N,Current own/assigned branch; active; name/mobile required,CANDIDATE; intersect all policy guards
+Guest management fresh OTP,C,C,N,N,N,N,N,N,"Online-origin only, original verified address; neutral response",CANDIDATE; intersect all policy guards
+Read private booking/progress,N,C,M,C,C,N,N,N,Verified own booking or scoped staff; lapsed narrow obligation access; no unrelated details,CANDIDATE; intersect all policy guards
+Cancel C03,N,C,M,C,C,N,N,N,"Strict before start, eligible state, old obligations protected on lapse",CANDIDATE; intersect all policy guards
+Reschedule C02,N,C,M,C,C,N,N,N,"Active only; strict before start, eligible state, consent and atomic replacement",CANDIDATE; intersect all policy guards
+Check in/start/finish C06,N,N,M,C,C,N,N,N,Actual event and current scope; not guest check-in,CANDIDATE; intersect all policy guards
+Evaluate No-Show C07,N,N,N,N,N,N,N,J,Due current confirmed unarrived version; strictly past deadline,CANDIDATE; intersect all policy guards
+Correct false No-Show C08,N,N,M,C,C,N,N,N,"Verified staff reason, same feasible original; active for replacement; post-final-lapse access held",CANDIDATE; intersect all policy guards
+Edit catalog/schedule/grace C04/C05/C10,N,N,N,C,N,N,N,N,Owner only active normal scope; open grace applicability; protected commitments,CANDIDATE; intersect all policy guards
+Manage own branch operator grant C10,N,N,N,C,N,N,N,N,Owner own tenant; active; no platform grant,CANDIDATE; intersect all policy guards
+Read subscription status/renewal,N,N,N,C,N,C,N,N,Owner narrow own status; commercial minimum necessary,CANDIDATE; intersect all policy guards
+Manual verified renewal C09,N,N,N,N,N,C,N,N,Verified evidence and current commercial authority,CANDIDATE; intersect all policy guards
+Effective expiry C09,N,N,N,N,N,N,N,J,Effective timestamp controls even if job delayed,CANDIDATE; intersect all policy guards
+Closure request,N,N,N,C,N,N,N,N,Owner request only; execution procedure/legal authority open,CANDIDATE; intersect all policy guards
+Disposition execution,N,N,N,N,N,N,N,J,"Only separately authorized policy, eligibility and legal exceptions; currently held",CANDIDATE; intersect all policy guards
+Routine marketing/export/history after final lapse,N,N,N,N,N,N,N,N,Marketing not approved; FR-RET-03 conditional; no broad lapsed history,CANDIDATE; intersect all policy guards

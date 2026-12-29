@@ -1,0 +1,14 @@
+# BE-04 proposed backend ADRs
+Each decision below is subject to stage approval; upstream SD-ADR-001–028 and BE-ADR-001–018 unchanged. No business policy or release permission is granted.
+## BE-ADR-019 — Explicit coordinated Read Committed unit
+Context: SD-ADR-024, INV-01/06/08, AD-01/03/05/06. Alternatives: global/branch locks, optimistic Serializable, per-request atomic. Decision: CP-01 one explicit outermost transaction with database root guards, fresh statements, owner writes and independent constraints. Consequence: per-tenant serialization, principal contention, operational discipline; bounded waits. Verification: R01–10/R30/R32/R36, V01/02/09. H10/H14/H17 open.
+## BE-ADR-020 — Principal-before-tenant ordering
+Context: H17, INV-07, AD-02/07. Alternatives: epoch check alone, fan-out tenant revocation, global lock. Decision: canonical actor+target principal locks then tenant roots and owner details; global disable increments epoch, current session and grant checked. Consequence: same-principal requests serialize; no general cross-tenant access. SA01 proposed technical addition. Verify R21–25/R31, V04/V06; H17 open.
+## BE-ADR-021 — Explicit temporal evidence and H14 hold
+Context: FR-SLOT-02, INV-04/05/08, AD-03/06. Alternatives: literal commit deadline, logical serialized decision, guard margin. Decision: fresh primary clock after waits, record decision distinct from commit, no success before commit; recommend explicit founder interpretation of logical decision time, not adopted as business policy. Literal rule not proved; affected live flow held. Verify R09/R11/R27/R33/R34. H14 open.
+## BE-ADR-022 — Atomic scoped outcomes and bounded reconciliation
+Context: SD-ADR-011/018, AD-01/07/12. Alternatives: in-memory cache, key-only dedup, stored raw responses. Decision: scoped durable identity, protected fingerprint, same-transaction effect/evidence/outcome; authorize current projection; no unknown blind retry. Admission and retention H20. Verify R15–20/R25/R35/R38, V05.
+## BE-ADR-023 — Whole-command failure and bounded retry
+Context: atomic reschedule, AD-01/12, SD-ADR-010/013. Alternatives: partial retry, universal retry, compensation. Decision: explicit rollback/unknown distinction, classified SQLSTATE, whole-command fresh retry on confirmed transient rollback, no external I/O inside guard; metrics. No invented numeric budgets. Verify R04/R30/R36 and V01/05/08.
+## BE-ADR-024 — Coordinated lifecycle and durable technical work
+Context: SD-ADR-016/025, AD-04/08/09/12. Alternatives: independent state writer, delayed rotation, worker-only locks. Decision: owner fact/state/cursor updates together, durable intent, fenced job completion and current due recheck; same protocol for web/worker/admin. Consequence: job and guard sequencing must be proved, no exactly-once email. Verify R03/R11–14/R26/R28/R29/R37, V07/V08. BE07 elaboration pending.

@@ -1,0 +1,8 @@
+ACTUAL DOCUMENTARY CHECKS — 2026-12-13
+PASS: 4 upstream archives CRC + 187/187 manifest member SHA256 checks; available working copies matched.
+PASS: 34 unique table names; 291 unique table-column records; 78 FK records, each source/target column exists, equal field count and exact declared type; every target exact nonpartial unique tuple or PK; FK phase order checked with explicit later tenant-grace pointer exception.
+PASS: 48 candidate unique records reference existing columns; D01–D22 all mapped to original module, 22/22, no changed logical owner.
+PASS: 74/74 requirements/invariants, 140/140 acceptance, 22/22 QAS, 13/13 drivers preserved original fields after serialization; routing based on module, not full semantic coverage.
+PASS: 10/10 command and 10/10 runtime records preserved, candidate table names valid; 20/20 holds preserved; eight inherited source registers matched SHA256; exact BE02 archive copied.
+PASS: 27 schema validation cases documented, 6 candidate ADRs.
+LIMITS: No DDL parser, DB catalog, migration DAG implementation, Django model discovery, RLS, query plan, actual concurrency/security/backup tests executed. No SQL or migrations run. Checks are structural only; constraint expressions are declarative candidates, not executable SQL. No new abstract model run; inherited 66/66 from SD, actual BA 0/140, QAS 0/22. Source knowledge and policy holds remain. Final archive verified separately after packaging.

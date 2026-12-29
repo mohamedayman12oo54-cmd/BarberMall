@@ -1,0 +1,7 @@
+# BE-SIGNOFF-001 — BE-01 formal approval
+Date: 2026-12-13. Authority: explicit founder message in this conversation.
+Exact approved artifact: `BarberMall_BE01_Intake_and_Technology_Evaluation_v0.1.zip` SHA-256 `a6417403a0cb0c5e36e9e08422e89bb5c7adc75b9c6b74b23b6bb38567aa174e`. All 22 entries verified. Original candidate remains immutable; this overlay governs its status.
+
+> أعتمد رسميًا BarberMall BE-01 Intake, Readiness & Technology Evaluation v0.1 بالكامل، بما يشمل CPython 3.14.x وDjango 5.2 LTS وDjango REST Framework 3.18.x وPostgreSQL 18.x وPsycopg 3.3.x وDjango ORM مع Targeted SQL وDjango Migrations وSynchronous WSGI Direction وDatabase-Backed Revocable Sessions وDurable DB Worker وEngineering Toolchain وBE-ADR-001–006 وTechnology Verification Plan، مع الحفاظ على شروط توافق البيئة والإصدارات الدقيقة والـ Open Holds وجميع شروط التحقق قبل الإطلاق. أغلق BE-01 رسميًا وابدأ تنفيذ BE-02 Module, Layer & Dependency Architecture بالكامل وفق الخطة المعتمدة، دون بدء تنفيذ الكود أو إنشاء Infrastructure فعلية.
+
+Disposition: BE-01 ACCEPTED WITH CONDITIONS; BE-ADR-001–006 accepted with original conditions; BE-02 design only authorized. No authority for product code, installs, infrastructure, live data or technical spikes. All H01–H20 preserved. No version pins or environment compatibility asserted. BE-ROADMAP-SIGNOFF-001 and SD-SIGNOFF-006 remain governing. BE-02 is not approved by this overlay.

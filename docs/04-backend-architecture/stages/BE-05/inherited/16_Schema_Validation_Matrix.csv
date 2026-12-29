@@ -1,0 +1,28 @@
+﻿id,scenario,mechanism,expected,validation_package,holds,execution
+S01,Fresh schema and catalog inspection,All groups,"Expected tables/types/constraints, no drift; verify extension/roles",V08 V10,H08 H10 H16,NOT_EXECUTED
+S02,Tenant/branch mismatched FK,FK registry,"Reject mismatched parent tuple, preserve original rows",V04,H10 H17,NOT_EXECUTED
+S03,Missing current commitment/contact,appointment FK,"Deferred commit fails, no externally visible partial booking",V01 V08,H10,NOT_EXECUTED
+S04,Wrong current revision/endpoint/resource,appointment FK,"Commit fails if pointer tuple differs, same-booking match required",V01,H10,NOT_EXECUTED
+S05,Duration mismatch with agreement,commitment_revision FK/CHECK,Reject copied minutes or endpoint mismatch; no rounding,V01 V03,H10,NOT_EXECUTED
+S06,Concurrent overlaps / adjacency,EX001,At most one incompatible committed; adjacent accepted if guards; 40min exact,V01,H10 H14,NOT_EXECUTED
+S07,History and rescheduling rollback,C02,Only current projection participates; failed replacement retains old agreement and interval,V01 V02,H19 H10,NOT_EXECUTED
+S08,Cancellation/NoShow and restoration race,C03 C07 C08,"Release only approved transition; restore conflicts refused, original history retained",V01 V03 V07,H03 H14 H15,NOT_EXECUTED
+S09,Actual overrun and progress,C06 D14,Actual facts separate; no automatic move; no fabricated finish,V07,H15 H09,NOT_EXECUTED
+S10,"Branch windows, absent, schedule update vs C01",C04 D08 D09,Full-fit and exact aligned boundary; conflicting edit fails atomically,V02 V03,H02 H14,NOT_EXECUTED
+S11,Catalog update / changed acceptance,C05 D06 D12,No silent repricing; new terms accepted explicitly; history intact,V02,H19,NOT_EXECUTED
+S12,Contact channel and legacy migration,D13 AC93–100,Required name/mobile; online verified; assisted optional email; legacy not canceled/merged,V04 V06 V08,H04 H16,NOT_EXECUTED
+S13,Same names and guessed access,D13 D18,"No merge, no cross-access; current scope required",V04 V06,H04 H05,NOT_EXECUTED
+S14,RLS read/write and context reuse,Tenant/global scopes,"Missing/incorrect scope denied, no cross-tenant leak via projection/job/connection",V04,H10 H17,NOT_EXECUTED
+S15,Privilege separation,Roles + immutable tables,"No owner/bypass runtime, approved restricted roles; no arbitrary immutable UPDATE",V04 V10,H05 H10,NOT_EXECUTED
+S16,OTP grant consumption and expiry,D18,Delivery not proof; one grant; expiry/purpose scoped; no raw secret retention/logs,V06,H04 H05,NOT_EXECUTED
+S17,Global principal revocation,D03 principal epoch,Ordered across independent connections/tenants; stale session cannot widen access,V02 V04,H17,NOT_EXECUTED
+S18,Expiry/cutoff during lock wait and commit,H14,Approve semantics or proof; no unsafe confirmation/late mutation,V02 V03,H14,NOT_EXECUTED
+S19,Duplicate outcome and response loss,D19,Same scoped key/fingerprint returns permitted outcome without re-effect; mismatch refusal,V05,H20,NOT_EXECUTED
+S20,Rotation concurrent auto vs manual,D15,Cursor only advanced by successful automatic commitment; no duplicate effect,V01 V07,H01,NOT_EXECUTED
+S21,Lapse and verified renewal,D16 D17,"Effective expiry blocks new/resched, obligations preserved, only platform verified renewal",V02 V03 V04,H06 H14 H18,NOT_EXECUTED
+S22,Job claim/restart/recovery,durable_job,Stale claim completion cannot mutate; recheck state; email failure not proof,V05 V06 V07,H04 H20,NOT_EXECUTED
+S23,Closure and restore,D21,No lapse purge; approved disposition with obligation checks and reconciliation,V08,H05 H13,NOT_EXECUTED
+S24,Index plan and contention,IX registry,"Measure actual plan, FK maintenance, size/writes and lock occupancy; thresholds TBD",V09,H08,NOT_EXECUTED
+S25,Migration failure/rollback,G00–G09,No silent data loss; reconcile partial steps; preserve prior data,V08,H10 H16,NOT_EXECUTED
+S26,Actual service interruption or late correction,H15,"No invented transition, escalation/affected flow held",V07,H15,NOT_EXECUTED
+S27,Replacement intent duplicate,C08 to C01,"Unique correction intent, no duplicate alternative or lapse bypass; consent required",V01 V05 V07,H15 H19 H20,NOT_EXECUTED

@@ -1,0 +1,186 @@
+# Barber Booking & Management System — PD-00 | Opportunity Brief
+
+**Version:** 0.6 (supersedes v0.5 for current interpretation; preserves earlier evidence provenance)  
+**Date:** 2026-10-29  
+**Phase:** Product Discovery — Active  
+**Status:** DRAFT — NOT APPROVED  
+**Product identity:** Reusable, white-label Barber Booking & Management System; product name TBD.  
+**Potential first customer:** Doshma, not the shared platform identity.
+
+> **Decision discipline:** The product proposer's stated design preference is not proof of shop-owner adoption or a validated market-wide business rule. An example with sample minutes is an illustration, not a service-level commitment. Preserve the distinction between `First-hand account`, `Reported`, `Interpretation`, `Proposal`, `Proposer direction`, `Open/TBD`, and `Approved`.
+
+## 1. Executive Summary
+
+The product is intended to be a reusable, separately branded barbershop website and operational booking/dashboard system that can be delivered to different shops without building customer-specific forks. The proposer prefers selling branded sites and retaining the right to reuse the common codebase, not launching a subscription SaaS initially. Deployment and legal licensing details are not yet approved.
+
+The strongest emerging customer need is **a predictable appointment with a specifically selected barber**, with fair treatment, access to current offers and no public exposure of other customers' booking identities. The product proposer now prefers changing shop operations toward **one authoritative booking record**, rather than recreating the current informal walk-in queue.
+
+A leading solution **hypothesis** is **appointment-first scheduling** in which website, phone/WhatsApp and walk-in interactions ultimately write to the same appointment calendar. Services and some offer bundles have defined time requirements, with reasonable configurable extra time/buffers. The customer sees only valid available appointment starts; the salon's authorized staff can see private booking details. Availability must reflect the chosen barber's actual shift, breaks, service capability, reservations and occupied time. The proposer has now **explicitly selected a channel-neutral 10-minute lateness grace period for every confirmed appointment recorded in the one authoritative schedule** (whether website-originated or staff-entered). The detailed expiry semantics, arrival verification, capacity implications, exceptions and salon-owner adoption remain open. Precise business rules remain BA/owner decisions.
+
+## 2. Evidence & Source Record
+
+| ID | Input | Evidence status | What it cannot establish |
+|---|---|---|---|
+| E-01 | Proposer wanted to inspect Doshma offers and book online | First-hand reported experience | Market-wide demand |
+| E-02 | Proposer searched but did not find Doshma website | First-hand search account | Proof no site exists |
+| E-03 | Proposer personally waited during salon visit | First-hand account | Average wait duration |
+| E-04 | Doshma reacted positively to idea | Proposer-reported conversation | Signed contract or financial commitment |
+| E-05 | Social media publishes ongoing offers | Proposer report | Confirmed promotions workflow |
+| E-06 | More than one barber liked the product idea | Proposer-reported conversations | Willingness to pay |
+| E-07 | Shops can have one barber or owner plus a team | Proposer's market observation | Exact staffing distribution |
+| E-08 | Many customers seek a specific barber and dislike forced substitution | Proposer's qualitative account | Universal customer policy |
+| E-09 | Walk-ins often wait in person | First-hand + general observation | Walk-in share across target market |
+| E-10 | Proposer saw later arrivals served earlier and heard explanations involving prior phone/WhatsApp bookings | First-hand account of events and explanations | Whether those earlier bookings were genuine or whether favoritism occurred |
+| E-11 | Phone/WhatsApp bookings coexist with walk-ins | Proposer's reported context | Staff will register all bookings consistently |
+| E-12 | When favorite barber is absent/busy, customer may wait, leave, return or switch | Proposer's general observation | Frequency or financial impact |
+| E-13 | Customers benefit from clear service commitment rather than unexplained queue changes | Interpretation of E-09–E-12 | Validated market-wide outcome |
+| E-14 | Proposer prefers **one binding shop-wide booking system** to the existing informal process | Product proposer direction (2026-10-28) | Owner/staff acceptance or enforcement |
+| E-15 | Proposer expresses privacy concern about displaying names on a public queue | Proposer-raised risk | That public identities are necessary for queue or appointment systems |
+| E-16 | Proposer says shops can estimate average haircut duration and offer-specific service time | Proposer's operational hypothesis | Actual duration variability and accuracy of estimates |
+| E-17 | Proposer believes a modest delay could still be much better than historic long waits | Proposer's expectation | Guarantee of at-most-15-minute waiting or quantified improvement |
+| E-18 | Proposer states that a website-confirmed booking may be up to 10 minutes late; after that its holder loses the reserved time | Product proposer policy direction (2026-10-29) | Authorized salon approval, how arrival is proven, effect on other reservations, application to phone/walk-in confirmations |
+| E-19 | Proposer suggests an on-site walk-in may wait to use a forfeited slot, or book another available time themselves/with staff | Product proposer solution scenario | Availability of enough remaining time, first-in-line precedence, operational agreement |
+| E-20 | Proposer suggests future safeguards: max one booking per day, temporary four-day restriction for repeat missed bookings, escalation to bans | Future policy ideas, explicitly deferred | Approved thresholds or fair enforcement; anti-abuse feasibility; identity validation |
+| E-21 | Proposer expects that treating bookings as one reliable system will help salon credibility | Product hypothesis | Measured effect on punctuality, retention, fairness or actual compliance |
+| E-22 | Proposer expressly agrees that the same 10-minute grace applies to **any confirmed appointment recorded in the system**, regardless of booking channel | Explicit proposer policy selection (2026-10-29) | Salon-owner operational buy-in, exact expiry/check-in mechanics, and exceptions |
+
+## 3. Need, Opportunity and Desired Outcomes
+
+### Current problem (hypothesis)
+Informal walk-in order and unrecorded telephone/chat appointments can produce uncertain starts, unclear precedence, extended or repeated visits, and reduced confidence in the salon. Customers may want their preferred barber without disclosing their visit/identity to other customers. Published promotions are often harder to browse than a branded, current offers page.
+
+### Future product promise (candidate)
+- A client can find and book an **available start time with a specifically selected barber**, without seeing who occupies other time slots.
+- Reservations entering through any accepted channel update **one authoritative schedule** before being treated as confirmed.
+- Each shop can set realistic service durations and staff schedules; offers that change service workload must change the required booked duration or refer to constituent services.
+- Customers receive clear confirmation and a stated lateness/changes policy; the system does **not** promise absolutely zero delay.
+- Salon staff can view the operational schedule and maintain it without routinely involving the developer.
+- Each client shop has its own brand/domain and data, with a reusable common platform codebase.
+
+### Outcomes to measure later (no target numbers invented)
+- Actual wait between scheduled start and service start.
+- Appointment-start punctuality and accumulated daily delays.
+- Number of double-bookings, overrides and manual corrections.
+- Walk-in share and how often unscheduled visits can be accepted without harming confirmed bookings.
+- No-show/late-arrival rates, and scheduling workload for staff.
+- Customer booking completion and shop satisfaction.
+
+## 4. Candidate Booking Models and Product Direction
+
+| Candidate | Pros | Limitations | Current status |
+|---|---|---|---|
+| Public visible queue with customer names | Shows sequence to everyone | Privacy concerns, variable service length, possible embarrassment | **Not preferred**; public naming unnecessary |
+| Private queue (own position only) | Privacy-compatible queue experience | Wait estimate/sequence still variable; new operational UI | Alternative, not excluded solely by privacy |
+| Appointment-first with named barber and service-specific durations | Directly addresses planned arrival and preferred barber; can reveal free/busy only | Requires disciplined calendar upkeep and realistic service durations | **Leading product-proposer preference**, not externally validated |
+| Hybrid appointment and formal walk-in register | Allows spontaneous arrivals while maintaining commitments | Staff must record walk-ins and handle the gaps | Can be operational policy within appointment-first; not a separate public queue requirement |
+
+**Crucial distinction:** **one authoritative record** need not mean **only the customer-facing website may initiate a booking**. A phone booking recorded immediately by staff in the same system, or a walk-in assigned a bookable slot, preserves one schedule. A verbal booking not recorded cannot be assumed accounted for.
+
+## 5. Service Time, Offers and Appointment Slots — Concepts to Validate
+
+- Candidate base catalog: a service has a *planned duration*, bookability, permitted barbers and optionally price. Durations are configurable shop-wide or, if warranted, per barber; avoid per-client custom-code forks.
+- A price discount alone does not necessarily change duration. A bundle/promotion involving additional steps may have its own planned total duration, or derive from included services. The owner determines actual workload, not the UI designer.
+- Consider a configurable **buffer/padding** (for cleaning, changeover or natural variation). Buffer affects booking capacity. The value should be informed by representative timing samples, not hard-coded from one anecdote.
+- Sample only: 18:00 start + 30 minutes planned haircut + 10 minutes blocked buffer ⇒ next start could be 18:40. If actual service ends at 18:35 the buffer helps. If it ends at 18:50, the next client may still be delayed by 10 minutes. A series of overruns can accumulate.
+- Candidate controls: staff shifts/breaks/absences; prevent overlapping appointments on the same barber; check that the **whole** booked duration fits before shift end or the next event; optional block off unavailable times.
+- Do not equate the displayed start time with a guaranteed exact start, or presume 15-minute maximum lateness. Establish customer-facing wording and an escalation/notification approach if repeated late starts matter.
+- In the first release, complex predictive AI/real-time ETAs and dynamic global optimization are not justified by existing evidence.
+
+### External product benchmark (context, not requirement)
+- Booksy publicly documents service-specific time and buffer/padding settings, plus each staff calendar: https://biz.booksy.com/features/calendar-scheduling
+- Square describes service durations and additional blocked time after appointment: https://squareup.com/help/us/en/article/6487-create-a-service-from-the-square-appointments-app
+- Fresha documents schedule slots and the interaction with booked durations: https://www.fresha.com/help-center/knowledge-base/calendar/496-optimize-online-schedule-availability
+
+These references support **feasibility of the concepts**, not which choices the target shops will accept or what limits to configure.
+
+## 5A. Lateness, Walk-in Reallocation and Capacity — New Discovery Discussion (2026-10-29)
+
+### Proposer-selected operating policy, not yet salon-approved
+
+1. **Any confirmed appointment registered in the authoritative schedule**, whether booked on the website or entered by authorized salon staff after phone, WhatsApp or walk-in contact, is protected for a proposer-selected **10-minute grace period** from its scheduled start. A client who arrives within the grace period should not be marked absent simply because check-in has not yet been recorded. Define an authoritative arrival/check-in event later.
+2. After grace expiry with no verified arrival, the slot may transition to a **released/forfeited** appointment; the original customer would need to seek another available time. **Exact expiry boundary** (at 10:00 or strictly after), status authority, exceptions, and notifications are **TBD**.
+3. A walk-in may wait for an opportunity created by a no-show, ask staff for a bookable slot, or book using the website. No walk-in can be given a time that compromises existing confirmations.
+4. A released reservation is **not automatically a usable slot for every service**. Re-check the remaining contiguous free window, required service duration, buffers, the barber's shift, and all subsequent bookings at the moment of assignment. A last-minute no-show may release less usable time than the original appointment allocation.
+5. Do **not** transfer a freed time solely on the basis of someone waiting while the confirmed customer's grace time is still active; do not assume a queue can reveal other people's identities.
+6. Reserving grace time and booking buffers can affect punctuality of *later* appointments: if a 19:00 booking arrives at 19:09 and needs 30 minutes of service, its expected completion is 19:39 before any buffer. If another confirmed booking starts at 19:40, the buffer and downstream punctuality may be affected. This requires a realistic service promise rather than an impossible guarantee.
+7. **Channel parity is now explicitly selected by the proposer:** website bookings and confirmed staff-entered phone/WhatsApp/walk-in appointments share the same 10-minute grace rule. This does not grant an unrecorded verbal promise confirmed status. Salon-owner adoption and exact operational mechanics still require validation.
+
+### Explicit policy/implementation questions to return to BA
+
+- Does `10 minutes late` mean after 19:10:00 or exactly at that moment? What happens if the customer reaches the shop within the grace period but staff neglect to check them in?
+- Who can confirm/check in an arrival, release the appointment, and manually override a late/no-show status? What evidence/history is needed for disputes?
+- What if the salon/barber is running late, closed unexpectedly, or fails to serve a customer who arrived on time?
+- What is the walk-in acceptance order if several walk-ins are waiting for one newly released slot, without exposing identities?
+- How will staff reliably and promptly register a phone/WhatsApp/walk-in booking before promising a time, and what defines confirmation? (Equal grace across registered confirmations is now proposer-selected.)
+- Should the product ship with 10 minutes as a default policy or permit per-shop configuration? Proposer selected a 10-minute grace for the proposed model, not a validated global mandate for every salon.
+
+### Deferred booking-abuse policy register — **NOT MVP commitments**
+
+| ID | Future idea (proposer) | State / review trigger | Fairness & abuse-control considerations |
+|---|---|---|---|
+| FUT-01 | Limit a customer to one active booking in a day | Deferred hypothesis; revisit in BA policy discovery or post-pilot | Definition of active booking, rescheduling, multiple services, and households; avoid punishing legitimate booking changes |
+| FUT-02 | Repeated no-shows within a rolling week may produce a four-day booking restriction | Deferred hypothesis; revisit after measuring real no-show rates | Threshold count not yet selected; cancellation window, verified customer identity, mistakes and appeals |
+| FUT-03 | Escalating sanctions, possibly a ban, for repeated abuse | Deferred hypothesis; not approved | Proportionality, staff accountability, appeal/unban, customer privacy, salon-caused delays excluded |
+
+*Do not automatically count early cancellations, salon-caused cancellations, delayed service by a barber, or staff data-entry failures as customer no-shows. No ban-related feature, threshold, enforcement or customer profiling is authorized for implementation at this stage.*
+
+## 6. Privacy and Fairness Guardrails (Discovery Hypotheses)
+
+- Public customer interface should show barber profiles and available times, **not other bookers' names, numbers, photos, booking reason or appointment details**.
+- The booking owner may retrieve their own confirmation/changes using an appropriate private mechanism; exact identity verification belongs in later design.
+- Salon users see only data necessary for their assigned roles, with privacy and retention to be addressed in BA/design.
+- A publicly visible queue is **not** required to achieve scheduling transparency. Transparency can mean showing which slots are bookable and honoring confirmed commitments, without exposing identities.
+- Any owner-approved override, rebooking, substitution, lateness, cancellation or priority change should have an explicit policy and avoid surprising/quietly disadvantaging confirmed customers. Whether change history is required and at what level is BA scope.
+- Customer-selected barber substitution should not occur silently; customer opt-in/approval is a strong proposed rule pending shop confirmation.
+
+## 7. Risks, Uncertainties and Research Priorities
+
+| Priority | Uncertainty | Why it matters | Lightweight way to check |
+|---|---|---|---|
+| High | Will owner/staff consistently record phone and walk-in reservations before confirming them? | Offline booking conflicts undermine the one-calendar promise | Walk through a busy-day case with 1–2 shop owners and working barbers |
+| High | Are planned durations stable enough to book fixed start times? | Repeated overruns cause downstream waits | Sample several real service durations by service, bundle and barber; ask about variability |
+| High | Can a proposed 10-minute grace period be enforced fairly without affecting later appointments? | Check-in disputes, released-window fit, late starts | Review real arrival and completion scenarios with owner/staff; simulate peak-day bookings |
+| High | Will shop owners and staff agree to the proposer-selected single calendar and **equal 10-minute grace across confirmed channels**? | A product policy without real operating compliance may recreate unfairness | Validate policy with salon owner and working barbers; review actual busy-day examples |
+| High | What happens when a walk-in arrives and the next reserved slot is close? | Fairness and throughput trade-off | Scenario walkthrough with shop staff |
+| Medium | Will customers accept approximate starts + reasonable delays? | Core promise depends on realistic expectations | Show mock slot/confirmation wording to a few customers |
+| Medium | Do different barbers take materially different time for same service? | Might change configuration level | Compare service timings and scheduling practices |
+| Medium | Do offers mean discounts or packages that alter work duration? | Determines how to represent bookable offers | Obtain actual offer examples |
+| Medium | Who is allowed to see customer contact and bookings? | Privacy, trust and support burden | Confirm owner/staff roles and minimum data collection |
+| Medium | What exactly is sold and who operates updates, hosting, renewals and backups? | Commercial/IP and support sustainability | Buyer conversation and written scope/contract |
+
+## 8. Decision Register — Current Status
+
+| ID | Direction / decision | State | Authority or next action |
+|---|---|---|---|
+| D-01 | Generic, reusable barber system; Doshma as possible first client | **Proposer direction confirmed** | Preserve across phases |
+| D-02 | Preferred-barber selection central to customer journey | Strong hypothesis | Validate shop/customer expectation |
+| D-03 | Branded website delivery with common-code reuse rights rather than subscription SaaS at launch | Proposer commercial direction | Clarify contract/maintenance obligations |
+| D-04 | Independent deployment per salon vs tenant-based deployment | Not selected | Later technical design against shop/data/operational realities |
+| D-05 | Choose lean initial MVP and confirmation policy | Open | Discovery, then BA validation |
+| D-06 | Treat perceived queue unfairness and informal offline bookings as important problems | Discovery framing | Confirm via broader interviews |
+| D-07 | Prefer appointment-start slots rather than a **public name-list queue** | **Proposer preference, leading concept** | Validate owner buy-in and customer tests |
+| D-08 | One authoritative salon schedule regardless of intake channel | **Proposer preferred target operating model** | Owner/staff agreement; BA defines rules |
+| D-09 | Public customers must not see other customers' booking identities | **Strong product/privacy principle proposed** | Confirm minimum data exposure and access roles |
+| D-10 | Time estimates by service/offer + potential buffer | **Leading scheduling hypothesis** | Actual timings and capacity/late-start validation |
+| D-11 | Promised maximum wait of 15 minutes | **NOT APPROVED; no evidence for guarantee** | Measure first; agree customer-facing service expectation |
+| D-12 | 10-minute grace for **all confirmed reservations entered in the authoritative schedule**; after expiry and no verified arrival, the booking may be forfeited | **Proposer-selected policy (2026-10-29); salon-owner validation and boundary details pending** | Reconcile check-in, expiry, exceptions and next-customer fit in BA |
+| D-13 | Walk-ins may take a forfeited slot only if there is sufficient usable time and all other bookings remain protected | **Proposed fairness/capacity principle** | Validate operating practice; BA rules and tests |
+| D-14 | Limits on booking frequency and escalating repeated no-show sanctions (possible four-day suspension and later ban) | **DEFERRED — not approved for MVP** | Revisit after no-show evidence + fairness/privacy/identity policy review |
+| D-15 | Apply grace rules equally to website bookings and staff-entered confirmed bookings | **Explicitly selected by product proposer (2026-10-29), not validated by salon owners** | Test adoption and document precise BA rule |
+
+## 9. Phase Boundaries and Handoff
+
+**Discovery:** Is the operational change desirable, usable and viable for target shops? What is the lean promise, who benefits, and what evidence/assumptions support it?
+
+**Business Analysis:** Owner-approved rules for walk-ins, late arrivals, no-shows, absences, breaks, booking precedence, booking modifications, duration settings, offer bundles, privacy roles and exceptions; verifiable requirements and acceptance criteria.
+
+**System Design:** Logical components, journeys, data flows, interfaces, relevant diagrams, configuration and deployment strategy decisions.
+
+**Backend Architecture:** Booking consistency and concurrency safeguards, data structures, APIs, auth/authz, privacy protections, reliability, backup and technical implementation contracts.
+
+**Frontend/Implementation + QA/DevOps:** UI flow, mobile usability, tests of happy and failure cases, deployment/operations and shop handover. Testing is prepared early and runs throughout implementation, not just at the end.
+
+### Next meaningful discussion / decision
+**Whether the salon can visibly and reliably recognize a customer who arrived on time.** Channel-neutral 10-minute grace is now selected by the proposer, so the next critical operational question is how attendance is acknowledged without erroneously forfeiting someone who is physically present. Discuss a simple staff check-in as a low-friction candidate, then test it with actual shop staff; do not specify identity technology, precise state transitions or enforcement as approved architecture. Later validate salon-owner willingness to register every booking promptly and to honor the shared calendar.
+
+**Approval:** Not requested. Product Discovery remains **DRAFT**. The product proposer has confirmed channel-neutral grace as a desired operating policy; this is not yet approval from any salon owner. Shop operations, exceptions and commercial commitments remain unvalidated.

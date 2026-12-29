@@ -1,0 +1,19 @@
+id,classification,statement,source,confidence,owner_role,closure
+E01,FACT,SD v1.0 approved; 28 ADRs; 20 holds,SD-SIGNOFF-006,High,Founder,Preserve
+E02,FACT,Roadmap approved; eight stages,BE-ROADMAP-SIGNOFF-001,High,Founder,Preserve
+E03,CONSTRAINT,Tenant-coordinated atomic writes; single R05,SD-ADR-001/010/024,High,Backend,BE-04 proof
+E04,CONSTRAINT,No live personal data pending lawful approval,H05,High,Privacy/legal (not designated),Before live processing
+E05,REPORTED,"3–4 potential prospects, not validated customers",Integrated SD §1,Medium,Founder,H07/H11
+E06,UNKNOWN,Team Python/C#/TypeScript skills and allocation,No confirmed BarberMall roster/skills,Unknown,Founder,Confirm before implementation plan
+E07,UNKNOWN,Development OS/CPU/RAM/disk/permissions and CI availability,No environment inventory,Unknown,Engineering,Check platform and wheels before install
+E08,UNKNOWN,"Provider, region, extension privilege, DB limits",H08,Unknown,Ops,Verify quotes and capability matrix
+E09,UNKNOWN,Peak traffic and latency/availability/recovery targets,H08,Unknown,Engineering + Founder,Pilot evidence; no SLA claim
+E10,UNKNOWN,"Budget, staff support and operational coverage",H08,Unknown,Founder + Ops,TCO and named ownership
+E11,FACT,Django 5.2 supports Python 3.14 since 5.2.8 and PG 14+; actual supported PG policy separate,W03/W04/W05,High,Backend,Recheck patch and vendor support
+E12,FACT,PG18 supported until 2030-11-14; PG19 released 2026-11-19; psycopg documented tested range through 18,W02/W08,High,Backend,Compatibility gate
+E13,INTERPRETATION,Django integrated ORM/auth/session/migrations reduces assembly effort for this project,W05/W09/W16 + AD01/02/13,Medium,Backend,Team and environment review
+E14,ASSUMPTION,Standard CPython build and Linux production runtime feasible,"Proposed default, not confirmed host",Medium,Engineering + Ops,Platform compatibility evidence
+E15,DECISION,Candidate stack families; exact pins deferred,BE-ADR-001–006,Pending,Founder,BE-01 approval
+E16,UNKNOWN,H14 commit-time semantics and H17 global revocation evidence,H14/H17,High impact,Backend + QA + Founder,BE-04/05 proof plan
+E17,UNKNOWN,"OTP values, session lifetime, renewal and retention policy",H04/H05/H06/H20,High impact,Security + Ops + Privacy,BE-05/07 review
+E18,UNKNOWN,Exact compatible package wheels and transitive dependency advisories,No resolution/install authorized,Unknown,Backend,Pre-implementation resolution/security check
