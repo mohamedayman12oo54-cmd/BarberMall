@@ -1,0 +1,6 @@
+﻿id,url,verified_topic,design_application
+S01,https://www.postgresql.org/docs/18/sql-select.html,"SKIP LOCKED queue-like access, inconsistent general view","Technical claim only, not authoritative availability"
+S02,https://docs.djangoproject.com/en/5.2/topics/db/transactions/,Post-commit callback timing,Durable intent required; callback not persistence
+S03,https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/,Security/performance/operations deployment checklist,Future environment verification
+S04,https://www.postgresql.org/docs/18/continuous-archiving.html,Base backup/WAL/PITR recovery,"Preferred conditional recovery direction, no provider proof"
+S05,https://www.postgresql.org/docs/18/backup.html,Backup alternatives,Tested recoverability needed
