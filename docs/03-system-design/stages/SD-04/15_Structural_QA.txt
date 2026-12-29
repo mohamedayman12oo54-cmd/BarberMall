@@ -1,0 +1,11 @@
+SD-00: ZIP CRC PASS; 11 manifest entries verified against archive and working copies
+SD-01: ZIP CRC PASS; 13 manifest entries verified against archive and working copies
+SD-02: ZIP CRC PASS; 19 manifest entries verified against archive and working copies
+SD-03: ZIP CRC PASS; 26 manifest entries verified against archive and working copies
+08_Requirement_Architecture_Trace.csv: 74 unique rows; original fields identical; valid candidate ADR links
+09_Acceptance_Architecture_Routing.csv: 140 unique rows; original fields identical; valid candidate ADR links
+10_QAS_Architecture_Routing.csv: 22 unique rows; original fields identical; valid candidate ADR links
+11_Driver_Architecture_Coverage.csv: 13 unique rows; original fields identical; valid candidate ADR links
+5 inherited source registers copied byte-identically
+All 140 BA acceptance and 22 QAS execution statuses remain NOT_EXECUTED. FR-RET-03 original fields preserved.
+No runtime or production tests executed in SD04. All findings limited to structural integrity and candidate design routing.
