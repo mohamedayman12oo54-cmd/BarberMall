@@ -1,0 +1,19 @@
+﻿id,measurement,safe_dimensions,purpose,threshold_dependency,status
+OM01,"HTTP duration p50/p95/p99, count",operation family/result,request saturation,OP18,PLANNED; thresholds TBD
+OM02,Commit/rollback/conflict/unknown counts,command/result,integrity and reconciliation,OP18,PLANNED; thresholds TBD
+OM03,Guard wait / transaction duration,guard level/command,contention,OP06 OP18,PLANNED; thresholds TBD
+OM04,DB connections/CPU/storage/WAL,environment/component,capacity,OP14 OP18,PLANNED; thresholds TBD
+OM05,Job depth and oldest eligible age,job kind/state,backlog/catch-up,OP16 OP18,PLANNED; thresholds TBD
+OM06,Claim expiry/reclaim and stale completion,job kind/result,fencing and stalls,OP03 OP18,PLANNED; thresholds TBD
+OM07,Retry/REVIEW count and elapsed age,job kind/result,persistent failure,OP04 OP18,PLANNED; thresholds TBD
+OM08,No-show due lag and discovery coverage,job kind/result,overdue obligations,OP01 OP18,PLANNED; thresholds TBD
+OM09,Email accepted/failed/unknown and latency,sanitized result,provider health,OP08 OP18,PLANNED; thresholds TBD
+OM10,Verification/abuse allowed/denied aggregate,purpose/result,budget and UX,OP10 OP18,PLANNED; thresholds TBD
+OM11,Authorization denied / scope errors,actor kind/action family,security review,OP18,PLANNED; thresholds TBD
+OM12,Invariant violation / required audit failure,category,critical containment,OP18,PLANNED; thresholds TBD
+OM13,Worker heartbeat and readiness,component/release,availability,OP17,PLANNED; thresholds TBD
+OM14,Backup recoverable point / WAL age,environment,recovery readiness,OP20 OP21,PLANNED; thresholds TBD
+OM15,Asset missing / orphan / cleanup review,result,consistency,OP13 OP18,PLANNED; thresholds TBD
+OM16,Progress age / operator task feedback,journey/result,usability,H09 OP18,PLANNED; thresholds TBD
+OM17,Restore and migration drill duration/result,release/environment,safe reopen,OP21,PLANNED; thresholds TBD
+OM18,Monthly resource use and cost,component/environment,budget,OP24,PLANNED; thresholds TBD

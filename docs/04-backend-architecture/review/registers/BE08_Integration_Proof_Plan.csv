@@ -1,0 +1,13 @@
+﻿id,scenario,acceptance,validation,holds,execution
+IV01,Historical nonbooking receipt after later mutation,"Original typed reference/version returned if currently authorized, never current value",V05,H16 H20,NOT_EXECUTED
+IV02,Offer kind/activity/publication/description,"Closed DTO, single type and current version, historical agreement unchanged",V02 V10,H16 H19,NOT_EXECUTED
+IV03,Resource upsert absence and configuration revision,Coordinated aggregate or exact row version; stale mutation rejected,V02,H16 H17,NOT_EXECUTED
+IV04,Crash between dispatch intent and provider call/result,Unknown goes REVIEW; no automatic duplicate external send,V05 V06,H04 H20,NOT_EXECUTED
+IV05,Retry elapsed budget after claim/recovery,Original admitted_at and contract version maintained,V05,H08 H20,NOT_EXECUTED
+IV06,Abuse budget cross-instance and rotation,Shared budget not reset by new challenge/key/window rollover policy; scopes isolated,V04 V06 V09,H04 H05 H08 H20,NOT_EXECUTED
+IV07,Asset publication and unknown cleanup,Only verified immutable object visible; unknown reference not deleted,V04 V08,H05 H08 H16,NOT_EXECUTED
+IV08,Global outcome scope and privilege,"No sentinel tenant or ambient admin, current authorization",V02 V04,H17 H18 H20,NOT_EXECUTED
+IV09,H14 exact cutoff/commit crossing,Approved interpretation or enforceable proof; no premature success,V03,H14,NOT_EXECUTED
+IV10,Restore gap with stale runtime and expiry evidence,"Old dispatch blocked, no unsafe absence, reconcile revocations/retention",V05 V08,H05 H17 H20,NOT_EXECUTED
+IV11,Exact revised API error mapping and DTO validation,Read != mutation unknown; neutral proof; 62 routes and seven held remain controlled,V04 V05 V10,H04 H16 H20,NOT_EXECUTED
+IV12,Framework state and actual DB catalog parity,"All expected tables/FK/constraints/grants, no framework bypass; populated migration AC100",V08 V10,H10 H16 H17,NOT_EXECUTED

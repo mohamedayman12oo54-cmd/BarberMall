@@ -1,0 +1,9 @@
+410/410 source manifest entries and extracted copies match; nine source ZIP CRC checks passed; skill ZIP CRC passed.
+Physical candidate: 36 tables, 344 columns, 82 FK rows; checked unique names, FK arity/types/target keys, new index column references. Preserved original rows. No DDL or PostgreSQL execution.
+OpenAPI candidate: 62 operations, 59 paths, 119 Draft 2020-12 schema definitions checked, 659 local references resolved, 699 candidate endpoint/error mappings checked for response status. Seven HELD retained; 16 positive and 16 negative shapes checked. No full OpenAPI validator or HTTP tests.
+Reran original SD02/03 synthetic abstract predicates: 30 + 36 passed; not backend tests; same 66 distinct historical checks.
+74/74 Requirements_Final_Trace.csv: all SD source fields equal; exact acceptance text or QAS measure retained; V and implementation candidate routing. No independent per-row correctness proof.
+140/140 Acceptance_Final_Trace.csv: all SD source fields equal; exact acceptance text or QAS measure retained; V and implementation candidate routing. No independent per-row correctness proof.
+22/22 QAS_Final_Trace.csv: all SD source fields equal; exact acceptance text or QAS measure retained; V and implementation candidate routing. No independent per-row correctness proof.
+Preserved 33 BA decisions, 28 SD ADRs, 42 BE ADRs, 22 logical entities, 11 modules, 19 UC, 11 internal contracts, 4 job families, 20 holds. 241 inherited detailed planned records plus 10 V packages; overlaps not deduplicated.
+Implementation package dependency order verified acyclic; 11 packages. 20 amendment dispositions, 18 cross-view findings, 12 new planned proof records. All original holds preserved. No runtime or deployment tests executed.
