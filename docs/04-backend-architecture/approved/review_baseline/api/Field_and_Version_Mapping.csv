@@ -1,0 +1,21 @@
+﻿contract_field,physical_or_owner_source,owner,condition
+OwnerSettings.version/configuration_version,tenant.version / tenant.configuration_version,M03,No fake counters; same coordinated transaction
+OwnerSettings.grace_version,grace_revision.revision via current_grace_id,M03,Null allowed until policy configured; H03
+OwnerBranch.version,branch.version,M03,Scoped record
+OwnerBarber.version,barber.version,M03,New candidate; include association change
+OwnerBarber.branch_id,active barber_branch.branch_id,M03,Single active association candidate; H02; no fabricated branch
+OwnerOffer.version,service_offer.version,M04,New candidate; immutable offer_revision.revision distinct
+OwnerOffer.kind/published/description,service_offer.kind; current offer_revision.published/description,M04,Revised contract; no type conversion assumed
+OwnerEligibility.version,service_eligibility.version,M04,Absent pair uses tenant.configuration_version and expected absence
+OwnerSchedule.version,current schedule_revision.revision,M05,Absent or unconfigured uses aggregate; no fictitious version
+OwnerAbsence.version,absence_window.version,M05,New absence uses aggregate and expected absence
+OwnerGrant.version,staff_grant.revision,M02,Absent pair uses aggregate; H18 held
+OwnerPromotion.version/description,public_promotion.version/body,M04,"Plain text, not marketing"
+OwnerAsset.version/label,tenant_asset.version/label,M03,Verified object only; held publication
+CommercialStatus.version,commercial_state.revision,M09,Effective state derived at current clock; obligations from M06
+Outcome,operation_outcome plus immutable revision refs and typed historical fields,M06,Current authorization; no reconstructed historical version
+PublicBranch/PublicMedia/BrandProjection,"allowlisted branch.public_content, tenant.brand_content, verified asset label/ref",M01 + owners,"No raw JSON, HTML or private URL; bounded projections"
+StaffBooking.actual_facts,service_fact under scoped reads,M07/M06,"Actual latest summary and permitted actions derived, not cached authority"
+Allocation.mode,AUTO -> AUTOMATIC; NAMED/MANUAL -> same,M06,No guest MANUAL; explicit translation at boundary
+Renewal references,"SOP validated proof_ref, eligible_from/until, renewal_evidence.id",M09,Approved_period_ref resolver unresolved H06; no synthetic payment
+Closure expected_version,tenant.version,M03/M10,"Request only, held H05/H15"

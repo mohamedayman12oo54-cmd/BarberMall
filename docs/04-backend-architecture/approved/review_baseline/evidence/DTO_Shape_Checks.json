@@ -1,0 +1,585 @@
+[
+  {
+    "schema": "OnlineIntent",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "branch_id": "00000000-0000-4000-8000-000000000001",
+      "offer_id": "00000000-0000-4000-8000-000000000002",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "AUTO"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      },
+      "contact": {
+        "display_name": "Synthetic Guest",
+        "mobile": "SYNTHETIC_ONLY",
+        "email": "guest@example.invalid"
+      }
+    }
+  },
+  {
+    "schema": "OnlineConfirm",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "intent_ref": "00000000-0000-4000-8000-000000000004",
+      "intent": {
+        "branch_id": "00000000-0000-4000-8000-000000000001",
+        "offer_id": "00000000-0000-4000-8000-000000000002",
+        "slot": {
+          "start_at": "2030-01-01T10:00:00+02:00",
+          "end_at": "2030-01-01T10:40:00+02:00",
+          "local_start": "2030-01-01T10:00:00",
+          "zone_name": "Africa/Cairo",
+          "utc_offset_seconds": 7200
+        },
+        "allocation": {
+          "mode": "AUTO"
+        },
+        "terms": {
+          "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+          "price": "100.00",
+          "currency": "EGP",
+          "duration_minutes": 40,
+          "accepted": true
+        },
+        "contact": {
+          "display_name": "Synthetic Guest",
+          "mobile": "SYNTHETIC_ONLY",
+          "email": "guest@example.invalid"
+        }
+      }
+    }
+  },
+  {
+    "schema": "AssistedConfirm",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "branch_id": "00000000-0000-4000-8000-000000000001",
+      "offer_id": "00000000-0000-4000-8000-000000000002",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "AUTO"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      },
+      "contact": {
+        "display_name": "Synthetic Walk-in",
+        "mobile": "SYNTHETIC_ONLY"
+      }
+    }
+  },
+  {
+    "schema": "GuestReschedule",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "expected_version": "2",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "NAMED",
+        "barber_id": "00000000-0000-4000-8000-000000000001"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      }
+    }
+  },
+  {
+    "schema": "VersionOnly",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "expected_version": "2"
+    }
+  },
+  {
+    "schema": "ChallengeReceipt",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "request_ref": "00000000-0000-4000-8000-000000000001",
+      "message": "REQUEST_RECEIVED"
+    }
+  },
+  {
+    "schema": "ProofReceipt",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "purpose": "CONFIRM_INTENT",
+      "intent_ref": "00000000-0000-4000-8000-000000000004",
+      "expires_at": "2030-01-01T09:59:00+02:00"
+    }
+  },
+  {
+    "schema": "CommandReceipt",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "outcome": {
+        "operation_key": "00000000-0000-4000-8000-000000000001",
+        "result": "COMMITTED",
+        "result_code": "BOOKING_CONFIRMED",
+        "decided_at": "2030-01-01T09:50:00+02:00",
+        "booking_id": "00000000-0000-4000-8000-000000000002",
+        "committed_version": "1",
+        "revision_ref": "00000000-0000-4000-8000-000000000003"
+      },
+      "replayed": false
+    }
+  },
+  {
+    "schema": "ReconcileResult",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "resolution": "UNKNOWN"
+    }
+  },
+  {
+    "schema": "ReconcileResult",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "resolution": "SAFE_TO_RETRY"
+    }
+  },
+  {
+    "schema": "Problem",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "type": "about:blank",
+      "title": "Conflict",
+      "status": 409,
+      "code": "SLOT_CONFLICT",
+      "outcome": "NO_EFFECT",
+      "correlation_id": "00000000-0000-4000-8000-000000000004"
+    }
+  },
+  {
+    "schema": "Problem",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "type": "about:blank",
+      "title": "Outcome unknown",
+      "status": 503,
+      "code": "OUTCOME_UNKNOWN",
+      "outcome": "UNKNOWN",
+      "correlation_id": "00000000-0000-4000-8000-000000000004"
+    }
+  },
+  {
+    "schema": "GuestAdmission",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "operation": "confirmOnline",
+      "intent": {
+        "intent_ref": "00000000-0000-4000-8000-000000000004",
+        "intent": {
+          "branch_id": "00000000-0000-4000-8000-000000000001",
+          "offer_id": "00000000-0000-4000-8000-000000000002",
+          "slot": {
+            "start_at": "2030-01-01T10:00:00+02:00",
+            "end_at": "2030-01-01T10:40:00+02:00",
+            "local_start": "2030-01-01T10:00:00",
+            "zone_name": "Africa/Cairo",
+            "utc_offset_seconds": 7200
+          },
+          "allocation": {
+            "mode": "AUTO"
+          },
+          "terms": {
+            "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+            "price": "100.00",
+            "currency": "EGP",
+            "duration_minutes": 40,
+            "accepted": true
+          },
+          "contact": {
+            "display_name": "Synthetic Guest",
+            "mobile": "SYNTHETIC_ONLY",
+            "email": "guest@example.invalid"
+          }
+        }
+      }
+    }
+  },
+  {
+    "schema": "Renewal",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "expected_version": "3",
+      "verified_evidence_ref": "00000000-0000-4000-8000-000000000002",
+      "approved_period_ref": "00000000-0000-4000-8000-000000000003"
+    }
+  },
+  {
+    "schema": "OfferCreate",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "service_name": "Synthetic offer",
+      "description": "Synthetic description",
+      "price": "100.00",
+      "currency": "EGP",
+      "duration_minutes": 40,
+      "published": true,
+      "kind": "COMPOSITE",
+      "active": true
+    }
+  },
+  {
+    "schema": "OfferChange",
+    "expected_valid": true,
+    "actual_valid": true,
+    "result": "PASS",
+    "sample": {
+      "expected_version": "1",
+      "terms": {
+        "service_name": "Synthetic offer",
+        "description": "Synthetic description",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "published": true
+      },
+      "active": true
+    }
+  },
+  {
+    "schema": "OnlineIntent",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "branch_id": "00000000-0000-4000-8000-000000000001",
+      "offer_id": "00000000-0000-4000-8000-000000000002",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "AUTO"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      },
+      "contact": {
+        "display_name": "Synthetic",
+        "mobile": "SYNTHETIC_ONLY"
+      }
+    }
+  },
+  {
+    "schema": "AssistedConfirm",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "branch_id": "00000000-0000-4000-8000-000000000001",
+      "offer_id": "00000000-0000-4000-8000-000000000002",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "AUTO"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      },
+      "contact": {
+        "mobile": "SYNTHETIC_ONLY"
+      }
+    }
+  },
+  {
+    "schema": "GuestReschedule",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "expected_version": "1",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "MANUAL",
+        "barber_id": "00000000-0000-4000-8000-000000000001"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      }
+    }
+  },
+  {
+    "schema": "VersionOnly",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "expected_version": 1
+    }
+  },
+  {
+    "schema": "ManagementIntent",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "booking_ref": "00000000-0000-4000-8000-000000000001",
+      "email": "other@example.invalid"
+    }
+  },
+  {
+    "schema": "ReconcileResult",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "resolution": "COMMITTED"
+    }
+  },
+  {
+    "schema": "ReconcileResult",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "resolution": "UNKNOWN",
+      "outcome": {
+        "operation_key": "00000000-0000-4000-8000-000000000001",
+        "result": "COMMITTED",
+        "result_code": "BOOKING_CONFIRMED",
+        "decided_at": "2030-01-01T09:50:00+02:00",
+        "booking_id": "00000000-0000-4000-8000-000000000002",
+        "committed_version": "1",
+        "revision_ref": "00000000-0000-4000-8000-000000000003"
+      }
+    }
+  },
+  {
+    "schema": "CommandReceipt",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "outcome": {
+        "operation_key": "00000000-0000-4000-8000-000000000001",
+        "result": "REFUSED",
+        "result_code": "BOOKING_CONFIRMED",
+        "decided_at": "2030-01-01T09:50:00+02:00",
+        "booking_id": "00000000-0000-4000-8000-000000000002",
+        "committed_version": "1",
+        "revision_ref": "00000000-0000-4000-8000-000000000003"
+      },
+      "replayed": true
+    }
+  },
+  {
+    "schema": "GuestAdmission",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "operation": "renewSubscription",
+      "intent": {}
+    }
+  },
+  {
+    "schema": "OnlineIntent",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "branch_id": "00000000-0000-4000-8000-000000000001",
+      "offer_id": "00000000-0000-4000-8000-000000000002",
+      "slot": {
+        "start_at": "2030-01-01T10:00:00+02:00",
+        "end_at": "2030-01-01T10:40:00+02:00",
+        "local_start": "2030-01-01T10:00:00",
+        "zone_name": "Africa/Cairo",
+        "utc_offset_seconds": 7200
+      },
+      "allocation": {
+        "mode": "AUTO",
+        "barber_id": "00000000-0000-4000-8000-000000000001"
+      },
+      "terms": {
+        "offer_revision_id": "00000000-0000-4000-8000-000000000003",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "accepted": true
+      },
+      "contact": {
+        "display_name": "Synthetic Guest",
+        "mobile": "SYNTHETIC_ONLY",
+        "email": "guest@example.invalid"
+      }
+    }
+  },
+  {
+    "schema": "ProofReceipt",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "purpose": "MANAGE_BOOKING",
+      "intent_ref": "00000000-0000-4000-8000-000000000004",
+      "expires_at": "2030-01-01T10:00:00+02:00"
+    }
+  },
+  {
+    "schema": "VersionOnly",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "expected_version": "2",
+      "state": "CANCELLED"
+    }
+  },
+  {
+    "schema": "OfferCreate",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "service_name": "Synthetic offer",
+      "description": "Synthetic description",
+      "price": "100.00",
+      "currency": "EGP",
+      "duration_minutes": 40,
+      "published": true,
+      "active": true
+    }
+  },
+  {
+    "schema": "OfferCreate",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "service_name": "Synthetic offer",
+      "description": "Synthetic description",
+      "price": "100.00",
+      "currency": "EGP",
+      "duration_minutes": 40,
+      "published": true,
+      "kind": "MULTI_CART",
+      "active": true
+    }
+  },
+  {
+    "schema": "OfferChange",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "expected_version": "1",
+      "terms": {
+        "service_name": "Synthetic offer",
+        "description": "Synthetic description",
+        "price": "100.00",
+        "currency": "EGP",
+        "duration_minutes": 40,
+        "published": true,
+        "kind": "ORDINARY"
+      },
+      "active": true
+    }
+  },
+  {
+    "schema": "OfferCreate",
+    "expected_valid": false,
+    "actual_valid": false,
+    "result": "PASS",
+    "sample": {
+      "service_name": "Synthetic offer",
+      "description": "Synthetic description",
+      "price": "100.00",
+      "currency": "EGP",
+      "duration_minutes": 40,
+      "kind": "COMPOSITE",
+      "active": true
+    }
+  }
+]

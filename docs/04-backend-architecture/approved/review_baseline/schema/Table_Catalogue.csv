@@ -1,0 +1,37 @@
+﻿table,owner,logical_source,scope,purpose,migration_group,pk
+tenant,M03,D01,root,Tenant root and coordination anchor,G01,id
+principal,M02,D03 technical,global,Global staff/platform identity and authority anchor,G01,id
+branch,M03,D02,tenant,Branch identity and local-time context,G02,id
+barber,M03,D04,tenant,"Stable canonical resource, not an account",G02,id
+barber_branch,M03,D04 subrecord,tenant,Historical branch association and rotation order,G02,id
+grace_revision,M03,D22,tenant,Versioned tenant grace configuration,G02,id
+tenant_asset,M03,R01/R02 technical,tenant,"Public asset metadata, binary content in durable storage",G02,id
+public_promotion,M04,R01/R03 supporting,tenant,Public informational offers; no marketing contacts or booking discounts engine,G03,id
+staff_grant,M02,D03,tenant,Current tenant owner or assigned branch operator grant,G02,id
+commercial_grant,M02,D03 technical,global,"Explicit platform commercial authority, distinct from staff grant",G02,id
+django_session,M02,BE-ADR-005 technical,global,Framework-managed DB session (staff only; exact settings BE05),G02,session_key
+staff_session_binding,M02,D03 technical,global,Revocable staff session association,G02,id
+service_offer,M04,D05,tenant,Stable single-service catalog identity,G03,id
+offer_revision,M04,D06,tenant,Immutable service terms,G03,id
+service_eligibility,M04,D07,tenant,Service eligibility by branch resource,G03,id
+schedule_policy,M05,D08,tenant,One branch base or optional barber override scope,G04,id
+schedule_revision,M05,D08 subrecord,tenant,Immutable recurring hours version,G04,id
+schedule_window,M05,D08 subrecord,tenant,Recurring local civil-time windows,G04,id
+absence_window,M05,D09,tenant,Explicit absence interval,G04,id
+appointment,M06,D10,tenant,One current authoritative lifecycle row plus constrained current interval projection,G05,id
+booking_agreement,M06,D12,tenant,Immutable accepted terms per booking,G05,id
+commitment_revision,M06,D11,tenant,Immutable planned allocation revision,G05,id
+booking_contact,M06,D13,tenant,"Booking-scoped contact, not customer profile",G05,id
+rotation_state,M06,D15,tenant,Branch-wide automatic allocation cursor,G05,id
+service_fact,M07,D14,tenant,Actual event evidence; no inferred completion,G06,id
+commercial_state,M09,D16,tenant,Effective subscription facts; derived lapse/obligations not stored as independent flags,G06,id
+renewal_evidence,M09,D17,tenant,Verified manual renewal record,G06,id
+verification_challenge,M08,D18 subrecord,tenant,"Purpose-bound challenge and evidence, not a booking",G06,id
+guest_grant,M08,D18 subrecord,tenant,Expiring scoped confirmation or management authority,G06,id
+operation_outcome,M06,D19,tenant,"Durable scoped outcome, no stored unrestricted response payload",G06,id
+audit_evidence,M11,D20,mixed,Attributable minimal evidence; no second lifecycle authority,G06,id
+disposition_case,M10,D21,tenant,Controlled closure/disposition review; no automatic lapse purge,G06,id
+durable_job,PLATFORM,RT02/RT06/RT10 technical,tenant,Same-release durable work; not business authority,G07,id
+email_delivery_envelope,M08,D18 / RT02 technical,tenant,Restricted ephemeral encrypted mail material for deferred delivery,G07,id
+global_operation_outcome,M02,SA01 D19 technical,global,Restricted global identity outcomes; not tenant sentinel,G02,id
+abuse_budget,PLATFORM (M02/M08 purpose authority),SA09 SA16,tenant or restricted global,"Shared fixed-window candidate; not proof, authorization or customer directory",G07,id

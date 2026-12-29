@@ -1,0 +1,210 @@
+﻿id,table,type,columns_or_rule,predicate,reason,verification
+PK001,tenant,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK002,principal,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK003,branch,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK004,barber,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK005,barber_branch,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK006,grace_revision,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK007,tenant_asset,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK008,public_promotion,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK009,staff_grant,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK010,commercial_grant,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK011,django_session,PRIMARY KEY,session_key,,Stable row identity,NOT_EXECUTED
+PK012,staff_session_binding,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK013,service_offer,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK014,offer_revision,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK015,service_eligibility,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK016,schedule_policy,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK017,schedule_revision,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK018,schedule_window,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK019,absence_window,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK020,appointment,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK021,booking_agreement,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK022,commitment_revision,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK023,booking_contact,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK024,rotation_state,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK025,service_fact,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK026,commercial_state,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK027,renewal_evidence,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK028,verification_challenge,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK029,guest_grant,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK030,operation_outcome,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK031,audit_evidence,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK032,disposition_case,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK033,durable_job,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+PK034,email_delivery_envelope,PRIMARY KEY,id,,Stable row identity,NOT_EXECUTED
+UQ001,tenant,UNIQUE,slug,,Global canonical slug; not an access secret,NOT_EXECUTED
+UQ002,principal,UNIQUE,login_identifier,,Canonical value uniqueness; BE05 verify identifier policy,NOT_EXECUTED
+UQ003,barber_branch,UNIQUE,"tenant_id,branch_id,barber_id",,One retained association per pair; history not copied,NOT_EXECUTED
+UQ004,barber_branch,UNIQUE,"tenant_id,branch_id,rotation_order",,Unique stable rotation ordinal,NOT_EXECUTED
+UQ005,barber_branch,UNIQUE,"tenant_id,barber_id",active = true,Conservative H02 hold: at most one active branch,NOT_EXECUTED
+UQ006,grace_revision,UNIQUE,"tenant_id,revision",,Immutable revision number,NOT_EXECUTED
+UQ007,tenant_asset,UNIQUE,"tenant_id,object_ref",,No accidental duplicate object reference,NOT_EXECUTED
+UQ008,staff_grant,UNIQUE,"tenant_id,principal_id",active AND role = OWNER,Single active owner grant for pair,NOT_EXECUTED
+UQ009,staff_grant,UNIQUE,"tenant_id,principal_id,branch_id",active AND role = OPERATOR,Single active operator grant for pair,NOT_EXECUTED
+UQ010,commercial_grant,UNIQUE,principal_id,,One current commercial authority record; no booking access,NOT_EXECUTED
+UQ011,staff_session_binding,UNIQUE,session_key_digest,,One binding per session; reconcile expiry with Django session,NOT_EXECUTED
+UQ012,offer_revision,UNIQUE,"tenant_id,service_id,revision",,Immutable numbered revision,NOT_EXECUTED
+UQ013,service_eligibility,UNIQUE,"tenant_id,branch_id,barber_id,service_id",,One current eligibility per combination,NOT_EXECUTED
+UQ014,schedule_policy,UNIQUE,"tenant_id,branch_id",barber_id IS NULL,One base schedule,NOT_EXECUTED
+UQ015,schedule_policy,UNIQUE,"tenant_id,branch_id,barber_id",barber_id IS NOT NULL,One override,NOT_EXECUTED
+UQ016,schedule_revision,UNIQUE,"tenant_id,policy_id,revision",,Immutable version,NOT_EXECUTED
+UQ017,schedule_window,UNIQUE,"tenant_id,schedule_revision_id,iso_weekday,start_minute,end_minute",,No identical window; normalize/validate overlaps in owner,NOT_EXECUTED
+UQ018,booking_agreement,UNIQUE,"tenant_id,appointment_id,revision",,Immutable numbered agreement,NOT_EXECUTED
+UQ019,commitment_revision,UNIQUE,"tenant_id,appointment_id,revision",,Immutable numbered revision,NOT_EXECUTED
+UQ020,booking_contact,UNIQUE,"tenant_id,appointment_id",,Exactly one at commit via reverse FK,NOT_EXECUTED
+UQ021,rotation_state,UNIQUE,"tenant_id,branch_id",,One cursor per branch,NOT_EXECUTED
+UQ022,service_fact,UNIQUE,"tenant_id,appointment_id,operation_ref,kind",,Duplicate event prevention within operation,NOT_EXECUTED
+UQ023,commercial_state,UNIQUE,tenant_id,,One authoritative state per tenant,NOT_EXECUTED
+UQ024,renewal_evidence,UNIQUE,"tenant_id,commercial_revision",,One renewal per resulting revision,NOT_EXECUTED
+UQ025,renewal_evidence,UNIQUE,"tenant_id,operation_ref",,No duplicate renewal effect,NOT_EXECUTED
+UQ026,guest_grant,UNIQUE,"tenant_id,challenge_id",,Single grant per successful challenge,NOT_EXECUTED
+UQ027,guest_grant,UNIQUE,token_digest,,Unique verifier,NOT_EXECUTED
+UQ028,operation_outcome,UNIQUE,"tenant_id,caller_kind,caller_ref,operation_type,operation_key",,Unique scoped logical effect,NOT_EXECUTED
+UQ029,durable_job,UNIQUE,"tenant_id,kind,job_key",,Durable dedupe; horizon H20,NOT_EXECUTED
+UQ030,email_delivery_envelope,UNIQUE,"tenant_id,job_id",,One ephemeral envelope per delivery job,NOT_EXECUTED
+UQ031,branch,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ032,barber,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ033,grace_revision,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ034,service_offer,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ035,schedule_policy,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ036,schedule_revision,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ037,appointment,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ038,verification_challenge,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ039,disposition_case,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ040,durable_job,UNIQUE,"tenant_id,id",,Scoped alternate key; required where referenced,NOT_EXECUTED
+UQ041,appointment,UNIQUE,"tenant_id,replacement_correction_ref",replacement_correction_ref IS NOT NULL,One alternative per authorized correction intent,NOT_EXECUTED
+UQ042,offer_revision,UNIQUE,"tenant_id,service_id,id",,Required scoped FK target; inspect index cost,NOT_EXECUTED
+UQ043,schedule_revision,UNIQUE,"tenant_id,policy_id,id",,Required scoped FK target; inspect index cost,NOT_EXECUTED
+UQ044,appointment,UNIQUE,"tenant_id,id,channel",,Required scoped FK target; inspect index cost,NOT_EXECUTED
+UQ045,appointment,UNIQUE,"tenant_id,branch_id,id",,Required scoped FK target; inspect index cost,NOT_EXECUTED
+UQ046,commitment_revision,UNIQUE,"tenant_id,appointment_id,id,barber_id,start_at,end_at",,Required scoped FK target; inspect index cost,NOT_EXECUTED
+UQ047,booking_agreement,UNIQUE,"tenant_id,appointment_id,id,service_id,agreed_minutes",,Required scoped FK target; inspect index cost,NOT_EXECUTED
+UQ048,commitment_revision,UNIQUE,"tenant_id,appointment_id,id",,Required scoped FK target; inspect index cost,NOT_EXECUTED
+CK001,tenant,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK002,tenant,CHECK candidate,version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK003,principal,CHECK candidate,last_login finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK004,principal,CHECK candidate,identity_epoch >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK005,principal,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK006,branch,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK007,branch,CHECK candidate,version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK008,barber,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK009,barber_branch,CHECK candidate,rotation_order >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK010,barber_branch,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK011,grace_revision,CHECK candidate,revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK012,grace_revision,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK013,tenant_asset,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK014,public_promotion,CHECK candidate,version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK015,staff_grant,CHECK candidate,revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK016,staff_grant,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK017,commercial_grant,CHECK candidate,revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK018,commercial_grant,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK019,django_session,CHECK candidate,expire_date finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK020,staff_session_binding,CHECK candidate,issued_epoch >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK021,staff_session_binding,CHECK candidate,issued_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK022,staff_session_binding,CHECK candidate,expires_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK023,staff_session_binding,CHECK candidate,revoked_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK024,service_offer,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK025,offer_revision,CHECK candidate,revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK026,offer_revision,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK027,service_eligibility,CHECK candidate,version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK028,schedule_revision,CHECK candidate,revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK029,schedule_revision,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK030,absence_window,CHECK candidate,start_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK031,absence_window,CHECK candidate,end_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK032,absence_window,CHECK candidate,version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK033,appointment,CHECK candidate,version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK034,appointment,CHECK candidate,current_start_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK035,appointment,CHECK candidate,current_end_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK036,appointment,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK037,booking_agreement,CHECK candidate,revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK038,booking_agreement,CHECK candidate,accepted_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK039,commitment_revision,CHECK candidate,revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK040,commitment_revision,CHECK candidate,start_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK041,commitment_revision,CHECK candidate,end_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK042,commitment_revision,CHECK candidate,local_start finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK043,commitment_revision,CHECK candidate,rotation_version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK044,commitment_revision,CHECK candidate,created_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK045,booking_contact,CHECK candidate,email_verified_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK046,rotation_state,CHECK candidate,version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK047,service_fact,CHECK candidate,observed_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK048,service_fact,CHECK candidate,recorded_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK049,commercial_state,CHECK candidate,eligible_from finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK050,commercial_state,CHECK candidate,eligible_until finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK051,commercial_state,CHECK candidate,revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK052,renewal_evidence,CHECK candidate,commercial_revision >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK053,renewal_evidence,CHECK candidate,verified_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK054,renewal_evidence,CHECK candidate,eligible_from finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK055,renewal_evidence,CHECK candidate,eligible_until finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK056,verification_challenge,CHECK candidate,issued_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK057,verification_challenge,CHECK candidate,expires_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK058,verification_challenge,CHECK candidate,verified_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK059,verification_challenge,CHECK candidate,invalidated_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK060,verification_challenge,CHECK candidate,failed_attempts >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK061,guest_grant,CHECK candidate,issued_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK062,guest_grant,CHECK candidate,expires_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK063,guest_grant,CHECK candidate,revoked_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK064,guest_grant,CHECK candidate,consumed_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK065,operation_outcome,CHECK candidate,decided_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK066,operation_outcome,CHECK candidate,retention_review_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK067,audit_evidence,CHECK candidate,recorded_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK068,disposition_case,CHECK candidate,requested_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK069,disposition_case,CHECK candidate,approved_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK070,disposition_case,CHECK candidate,review_due_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK071,disposition_case,CHECK candidate,resolved_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK072,durable_job,CHECK candidate,expected_booking_version >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK073,durable_job,CHECK candidate,run_after finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK074,durable_job,CHECK candidate,attempt_count >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK075,durable_job,CHECK candidate,lease_until finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK076,durable_job,CHECK candidate,claim_epoch >= 0 when present,,Nonnegative counter; monotonicity enforced by owner,NOT_EXECUTED
+CK077,durable_job,CHECK candidate,resolved_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK078,email_delivery_envelope,CHECK candidate,expires_at finite when present,,No infinite timestamps; NULL only where declared,NOT_EXECUTED
+CK079,staff_grant,CHECK / candidate owner guard,"role in OWNER, OPERATOR; OWNER iff branch_id null; OPERATOR iff branch_id present",,Scope shape,NOT_EXECUTED
+CK080,tenant,CHECK candidate,slug and public_name nonblank,,Public identity,NOT_EXECUTED
+CK081,branch,CHECK / candidate owner guard,public_name nonblank; active booking requires configured zone (owner guard),,No implicit server timezone,NOT_EXECUTED
+CK082,grace_revision,CHECK candidate,grace_minutes >= 0; no default,,Range and applicability H03,NOT_EXECUTED
+CK083,service_offer,CHECK candidate,"kind in ORDINARY, COMPOSITE; active implies current_offer_revision_id present",,One catalog item,NOT_EXECUTED
+CK084,offer_revision,CHECK candidate,label nonblank; price finite >=0; currency uppercase 3 letters; standard_minutes >0,,Exact numeric; permitted currency/precision H08/BE06,NOT_EXECUTED
+CK085,booking_agreement,CHECK candidate,service_label nonblank; agreed_price finite >=0; currency uppercase 3 letters; agreed_minutes >0,,Exact historical accepted terms,NOT_EXECUTED
+CK086,schedule_revision,CHECK candidate,"mode in BASE, OVERRIDE, INHERIT",,Owner validates scope and windows,NOT_EXECUTED
+CK087,schedule_window,CHECK candidate,1<=iso_weekday<=7; 0<=start_minute<end_minute<=1440,,Local minute intervals,NOT_EXECUTED
+CK088,absence_window,CHECK candidate,start_at < end_at,,Finite half-open absence,NOT_EXECUTED
+CK089,appointment,CHECK candidate,state in six approved values; channel ONLINE or ASSISTED; current_start_at < current_end_at,,Single current projection,NOT_EXECUTED
+CK090,appointment,CHECK candidate,replacement_for_id and replacement_correction_ref paired; replacement_for_id differs from own id,,Only consented C08 alternative; no duplicate per correction intent,NOT_EXECUTED
+CK091,commitment_revision,CHECK candidate,start_at < end_at; end-start equals agreed_minutes elapsed minutes; agreed_minutes >0,,No rounding,NOT_EXECUTED
+CK092,commitment_revision,CHECK candidate,local_start minute divisible by 15; seconds/subseconds zero; local_start/offset correspond to start_at in UTC,,Grid; zone validity H02 app validation,NOT_EXECUTED
+CK093,commitment_revision,CHECK candidate,mode NAMED/AUTOMATIC/MANUAL; rotation_version present iff AUTOMATIC,,Allocation evidence; no automatic shift,NOT_EXECUTED
+CK094,booking_contact,CHECK / candidate owner guard,mobile nonblank; name_policy CURRENT or LEGACY_IMPORTED; CURRENT requires nonblank display_name; legacy only via controlled migration,,AC100; no fabricated identity,NOT_EXECUTED
+CK095,booking_contact,CHECK candidate,"ONLINE requires email nonblank, verified_at and verification_ref; ASSISTED requires verification fields null",,"Channel protection; legacy online proof ambiguity quarantined, no invented proof",NOT_EXECUTED
+CK096,service_fact,CHECK candidate,"kind in ARRIVAL, START, FINISH, NO_SHOW_CORRECTION; correction requires nonblank reason",,Actual facts only,NOT_EXECUTED
+CK097,commercial_state,CHECK candidate,eligible_from and eligible_until both null or both present and from<until,,No inferred activation,NOT_EXECUTED
+CK098,renewal_evidence,CHECK candidate,eligible_from < eligible_until; proof_ref nonblank,,Verified renewal evidence required by owner,NOT_EXECUTED
+CK099,verification_challenge,CHECK candidate,purpose CONFIRM_INTENT iff intent_ref+intent_binding present and appointment_id null; MANAGE_BOOKING iff appointment_id present and intent fields null,,Purpose isolation,NOT_EXECUTED
+CK100,verification_challenge,CHECK candidate,issued_at < expires_at; verified_at if present in issue/expiry bounds; invalidation may occur after verification,,Current challenge state recheck; no stale proof,NOT_EXECUTED
+CK101,guest_grant,CHECK candidate,issued_at < expires_at; consumed_at and consumed_booking_id both null or both present,,Atomic proof consumption binding,NOT_EXECUTED
+CK102,staff_session_binding,CHECK candidate,issued_at < expires_at,,Session validity,NOT_EXECUTED
+CK103,operation_outcome,CHECK candidate,caller_kind allowed; commitment_id implies appointment_id,,No polymorphic access grant,NOT_EXECUTED
+CK104,audit_evidence,CHECK candidate,branch_id present implies tenant_id present; null tenant only approved global action,,Global evidence isolation,NOT_EXECUTED
+CK105,disposition_case,CHECK candidate,approved_by and approved_at paired; approval requires policy_ref,,Does not authorize execution,NOT_EXECUTED
+CK106,durable_job,CHECK candidate,"kind-specific exactly one target: EMAIL_VERIFY challenge, NO_SHOW appointment+expected version, DISPOSITION case, DIAGNOSTIC none; no extra target",,Typed scope,NOT_EXECUTED
+CK107,durable_job,CHECK candidate,"state in PENDING,CLAIMED,RESOLVED,REVIEW; CLAIMED iff lease_until present; RESOLVED iff resolved_at present",,Technical state not domain state,NOT_EXECUTED
+CK108,email_delivery_envelope,CHECK candidate,ciphertext and key_ref nonempty,,No plaintext delivery secret,NOT_EXECUTED
+EX001,appointment,EXCLUSION,"tenant_id =; current_barber_id =; tstzrange(current_start_at,current_end_at,[)) overlaps","state IN CONFIRMED,CHECKED_IN,IN_SERVICE",Current protected planned allocation only; btree_gist + GiST; no now() predicate,NOT_EXECUTED
+BE08-PK01,global_operation_outcome,PRIMARY KEY,id,,Stable identity,NOT_EXECUTED
+BE08-UQ01,global_operation_outcome,UNIQUE,"actor_principal_id,operation_type,operation_key",,Original SA01 uniqueness,NOT_EXECUTED
+BE08-PK02,abuse_budget,PRIMARY KEY,id,,Stable technical identity,NOT_EXECUTED
+BE08-UQ02,abuse_budget,UNIQUE NULLS NOT DISTINCT,"tenant_id,scope_category,scope_binding,action_family,window_start",,"Shared budget uniqueness across instances, including restricted global scope; no key-version reset",NOT_EXECUTED
+BE08-CK01,global_operation_outcome,CHECK candidate,"result_class in COMMITTED,REFUSED; target_epoch nonnegative if present",,No fabricated result,NOT_EXECUTED
+BE08-CK02,operation_outcome,CHECK candidate,"result_class in COMMITTED,REFUSED; resource_kind/resource_ref paired; resource_version implies resource_ref; committed_version implies appointment_id",,Typed receipt; validate allowed type per command,NOT_EXECUTED
+BE08-CK03,tenant,CHECK candidate,configuration_version >= 0,,Owner coordinated increment,NOT_EXECUTED
+BE08-CK04,barber,CHECK candidate,version >= 0,,Versioned resource,NOT_EXECUTED
+BE08-CK05,service_offer,CHECK candidate,version >= 0,,Versioned activity and terms,NOT_EXECUTED
+BE08-CK06,tenant_asset,CHECK candidate,version >= 0; label nonblank; object_digest and object_version nonempty; verified_at finite,,Only verified immutable assets stored; existing unpublished/published policy unchanged,NOT_EXECUTED
+BE08-CK07,durable_job,CHECK candidate,admitted_at finite; contract_version nonblank; expected_grace_revision_id only for NO_SHOW and required before that handler is enabled,,No policy inference; budget anchored at admission,NOT_EXECUTED
+BE08-CK08,email_delivery_envelope,CHECK candidate,dispatch_epoch and dispatch_started_at paired; dispatch_result implies dispatch_epoch; result in approved provider classifications; finite timestamp,,Durable ambiguity barrier; external call cannot be fenced by DB alone,NOT_EXECUTED
+BE08-CK09,abuse_budget,CHECK candidate,scope_category in approved tenant/global namespace; tenant_id present iff tenant namespace; finite window_start < window_end; consumed_units >= 0,,"No sentinel, no arbitrary scopes",NOT_EXECUTED
+BE08-CK10,staff_session_binding,CHECK candidate,digest_key_version nonblank,,Rotation integrity,NOT_EXECUTED
+BE08-CK11,guest_grant,CHECK candidate,digest_key_version nonblank,,Rotation integrity,NOT_EXECUTED
+BE08-CK12,verification_challenge,CHECK candidate,binding_key_version nonblank,,Binding verification integrity,NOT_EXECUTED
+BE08-CK13,operation_outcome,CHECK candidate,admission expiry and admission key version paired; finite expiry if present; fingerprint key version nonblank; browser-admitted command requires both; internal purpose uses approved durable identity/horizon,,Bounded admission evidence,NOT_EXECUTED
+BE08-CK14,global_operation_outcome,CHECK candidate,admission expiry and admission key version paired; finite expiry if present; fingerprint key version nonblank; designated internal procedure must establish approved identity/horizon,,Bounded global admission evidence,NOT_EXECUTED

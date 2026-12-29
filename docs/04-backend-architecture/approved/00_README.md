@@ -1,0 +1,8 @@
+# BarberMall — Backend Architecture v1.0 APPROVED
+2026-12-13 | BE-SIGNOFF-008 | APPROVED_WITH_EXPLICIT_HOLDS | 8/8 design stages closed.
+
+Start with [final approval overlay](01_BE08_Final_Approval_Overlay.md), [integrated architecture](review_baseline/02_Final_Backend_Architecture.md), [assurance](review_baseline/03_Architecture_Assurance_and_Gates.md), [open holds](review_baseline/registers/Final_Open_Holds.csv), [API overlay](review_baseline/api/Contract_Integration_Overlay.md), [Frontend handoff](review_baseline/handoff/Frontend_Handoff.md), and [implementation plan candidate](review_baseline/handoff/Implementation_Plan_Candidate.md).
+
+The exact review archive is retained under evidence/ (SHA-256 `6a8b96f4cd58c9f67bb6206123a84e0b4643516f4e3d9d59a39a05953af4a764`); all 134 original members are copied unchanged in review_baseline/. Historical candidate/pending labels are superseded ONLY as to approval status and BE08 design refinements. The overlay does not convert candidate schema or interface design into proven implementations, approve unresolved policies, or change the implementation plan from candidate to authorized. Source package precedence and all conditions remain binding.
+
+Design closure only. 20 holds and seven held HTTP contracts preserved. 0/140 actual acceptance and 0/22 actual QAS tests; 66 abstract and 32 synthetic DTO checks are inherited BE08 evidence, not rerun for closure. No application code, SQL, migration, infrastructure, real personal data, procurement, pilot or release authorized. Next: prepare Frontend Architecture roadmap for separate approval, not execute FE stages.
