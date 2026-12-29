@@ -1,0 +1,2 @@
+# SD-SIGNOFF-002 — Founder approval, 2026-12-13
+Founder explicitly approved SD-01 v0.1 in chat: System Context, R01–R10, ownership, trust boundaries, AD-01–13 priorities, QAS-01–22, SD-ADR-001–006, workload approach, traceability and retained release gates. SD-01 closed; SD-02 authorized only. Prior files unchanged. Approved package SHA256 `08f885b1f2be936d1acfa040395f28d092ad3c9b14ad9d382cf1d4a97fc87e0b`. Manifest 13 file hashes verified against accessible files and archive; CRC pass. 2/6 stages formally approved. No external signature or implementation permission.
