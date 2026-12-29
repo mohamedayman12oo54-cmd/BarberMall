@@ -1,0 +1,13 @@
+Business_Decisions.csv: 33/33 unique IDs, byte-identical
+ADR_Index.csv: 28/28 unique IDs, byte-identical
+Driver_Review.csv: 13/13 unique IDs, byte-identical
+Requirement_Semantic_Review.csv: 74/74 unique IDs, byte-identical
+Acceptance_Semantic_Review.csv: 140/140 unique IDs, byte-identical
+Quality_Scenario_Review.csv: 22/22 unique IDs, byte-identical
+Open_Holds.csv: 20/20 unique IDs, byte-identical
+Validation_Plan.csv: 10/10 unique IDs, byte-identical
+Approved manifest: 62/62 verified
+Original review manifest: 58/58 verified
+Skill CRC: PASS; 64 files
+All 20 hold routes retained; no status changes
+No runtime compatibility, DB, security, acceptance, QAS tests executed.
