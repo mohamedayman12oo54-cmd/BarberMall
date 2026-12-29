@@ -1,0 +1,131 @@
+# Barber System — MVP Requirements Baseline Candidate
+
+**Version:** 0.2 — Review Candidate  
+**Prepared:** 2026-12-01  
+**Stage:** Business Analysis / BA-05 requirement verification  
+**Decision:** **NOT YET APPROVED / NOT BASELINED**. Prepared for founder/pilot reviewer signoff.  
+**Primary supporting record:** `Barber_System_Business_Analysis_v2.2.md` (full decisions, detailed requirements, and `AC-BA5-01…52`).  
+**Upstream sources:** `Barber_System_Product_Discovery_Final_Handoff_v1.0.md` and `Barber_System_Product_Discovery_v1.5.md`.  
+**Authority:** founder/product owner approves cross-tenant product policy and release scope; each prospective pilot owner/operator validates local workability. No live pilot/implementation result claimed.
+
+## 1. Decision snapshot and change control
+
+**New explicit decision `BA-D-020` (approved 2026-12-01):** operator check-in recorded **at or before** the exact business-wide grace deadline is timely. Automatic No-Show applies **strictly after** the deadline, after checking the booking's current committed state; a previously committed No-Show is corrected through `BA-D-008` rather than silently overwritten. `BA05-Q03-BOUNDARY` is CLOSED. `BA-D-019` continues to define a single owner-configured grace period for all branches.
+
+The following approved decisions are retained: `BA-D-001` owner-first roles/branch-scoped booking operators; `002` any-barber assignment choices; `003` common owner-defined service duration; `004/005` manually updated progress without cascade or exact ETA; `006/007/008` automatic No-Show after owner grace, operator-only arrival check-in, and false-No-Show recovery; `009/010` online self-service change/cancel before booked start; `011` Fair Rotation only among eligible available barbers; `012…016` guest model, contact/channel OTP and secure online re-access, with `015` postponing in-branch guest self-management; `017` one defined service per appointment, including standalone composite products; `018` default inheritance of branch hours plus owner-defined barber exceptions; `019` business-wide grace period; `020` exact-deadline check-in and conflict-safe auto-expiry.
+
+**Evidence classification:** founder approvals justify business policies; all detailed requirement statements and acceptance examples remain DRAFT; pilot usability, willingness to pay, email deliverability, and execution reliability are unverified.
+
+## 2. Baseline boundary
+
+**IN SCOPE (MVP candidate):** one multi-tenant, owner-managed SaaS; shared branded storefront per business; branches and barbers; service catalog with published prices and one owner-set duration per service; one chosen service per appointment (including predefined composite service); guest online email-verified confirmation, mobile+email, and secure new management session via fresh email OTP; in-branch operator-assisted mobile-only booking without mandatory email; a single authoritative schedule; named barber or Fair Rotation; branch hours with owner barbers' exceptions; owner/authorized operator check-in and service progress; tenant-wide owner grace, automated No-Show, and safe erroneous-No-Show correction; online-originated guest self-rescheduling/cancellation strictly before scheduled start; in-branch booking changes assisted by authorized operator; basic manual platform subscription activation; isolated customer and tenant records.
+
+**DEFERRED (not release criteria):** guest in-branch personal link/QR, independently managing or viewing booking remotely when in-branch originated; dedicated barber login/dashboard; multi-service cart; exact real-time ETA/countdown; automated cascading reschedules on service delay; standalone queueing; customer registration prerequisite; online payment for haircut; integrated recurring billing/payment collection; SMS/WhatsApp provider; advanced CRM/loyalty, payroll, HR, inventory or staffing optimizer; do-it-yourself website builder.
+
+**Data/privacy control:** phone mandatory for each booking; email mandatory and verified online only, optional in branch. Email possession does not verify phone ownership. Do not expose other customers' identities via Live Progress.
+
+## 3. Business requirements — desired outcomes
+
+| ID | Outcome | Evidence and acceptance approach | Status |
+|---|---|---|---|
+| `BQR-01` | Customers can agree to clearly displayed services/prices and appointment times. | `BN-01/02`; observe actual booking and presentation | DECISION-BACKED; pilot unverified |
+| `BQR-02` | Walk-in clients can book at the branch without a customer account or email. | `BN-04`; assisted-booking pilot trial | DECISION-BACKED; pilot unverified |
+| `BQR-03` | Staff can run bookings with limited repetitive rebooking/no-show administration. | `BN-05`; operator feedback and activity measurement | DECISION-BACKED; benefit unmeasured |
+| `BQR-04` | Each business gets its own branded public presence for services, prices, photos and offers. | `BN-03`; storefront review | DECISION-BACKED |
+| `BQR-05` | Tenant/customer records are accessed only under legitimate branch/business authority. | `BA-D-001`; negative permission tests | MANDATORY SAFEGUARD |
+
+## 4. Functional requirement register — MUST candidates, not yet signed off
+
+In the table: **DD** means an approved founder direction backs the capability; **DS** means a necessary derived control. Every row remains a **DRAFT specification** until baseline approval. Cross-referenced acceptance IDs are defined in the full Working Record v2.1; they are specifications, not executed results.
+
+| ID | Requirement statement / acceptance boundary | Source | Test IDs | Maturity |
+|---|---|---|---|---|
+| `FR-WEB-01` | Publish standard tenant-branded storefront showing configured identity, branches, services/prices, gallery and offers. | Discovery M-01/02; `BA-D-001` | 01 | DD |
+| `FR-TNT-01` | Owner manages owned business, branches, barber profiles; solo and multi-branch both supported; no barber login required. | `BA-D-001/018` | 02, 37 | DD |
+| `FR-CAT-01` | Only owner configures service catalog, price and standard duration of service. | `BA-D-001/003/017` | 03, 29–36 | DD |
+| `FR-BKG-01` | Online guest requests a booking without account; mobile/email required; email-code verification and final availability before confirmation. | `BA-D-012…014` | 04, 05, 07 | DD |
+| `FR-BKG-02` | Authorized owner/operator creates an in-branch booking; mobile required, email not required; no account. | `BA-D-001/014/015` | 06 | DD |
+| `FR-BKG-03` | Both channels and changes use one authoritative availability model; no overlapping incompatible confirmed barber reservations. | `PD-D-008`; `BA-D-002/003` | 07, 08, 17 | DD+DS |
+| `FR-BKG-04` | Named choice honored; eligible Any-Barber bookings use Fair Rotation; operator may assign manually in branch. | `BA-D-002/011/018` | 09, 10, 42 | DD |
+| `FR-SCH-01` | Entire service interval fits branch opening hours, barber availability and absence, and already-booked commitments. | `BA-D-003/017/018` | 07, 10, 37–42 | DD+DS |
+| `FR-SVC-01` | Each booking selects precisely one active owner-defined ordinary/composite service with single price and duration. | `BA-D-017` | 29–32 | DD |
+| `FR-SVC-02` | Owner manages composite services as independently listed offerings; no dynamic multiple-service cart. | `BA-D-017` | 33–36 | DD |
+| `FR-AVL-01` | Barber inherits branch hours unless owner assigns alternate constrained windows/absence. | `BA-D-018` | 37–40 | DD |
+| `FR-AVL-02` | Both channels and rescheduling validate full barber effective availability. | `BA-D-018` | 38–42 | DD |
+| `FR-AVL-03` | Operator cannot change branch or barber base availability configuration. | `BA-D-001/018` | 43, 44 | DD; schedule conflict Q05 open |
+| `FR-OPS-01` | Authorized staff records arrival distinct from service start and completion, with event history. | `BA-D-004/007` | 11, 12, 48 | DD+DS |
+| `FR-NS-01` | Owner sets a **single tenant-wide grace period**; same value in all branches, editable by owner only. | **`BA-D-019`** | 45–47 | DD |
+| `FR-OPS-02` | Auto-No-Show applies to eligible unarrived bookings after tenant-wide grace; checked-in, started, completed protected. | `BA-D-006/007/019` | 12, 13, 48–52 | DD; boundary approved by BA-D-020; acceptance unexecuted |
+| `FR-OPS-03` | Authorized staff corrects mistaken No-Show with reason; restore only if feasible, otherwise customer-consented alternative; never displace new booking. | `BA-D-008` | 14, 52 | DD |
+| `FR-OPS-04` | Online guest can see latest-known privacy-safe personal service progress; no exact ETA and no auto-shifting. Staff have scoped views. | `BA-D-004/005/015` | 15 | DD; freshness format TBD |
+| `FR-CUS-01` | Online guest cancel/reschedule own eligible booking after secure OTP, strictly before booked start; failed change leaves old booking intact. | `BA-D-009/010/015/016` | 16, 17, 21–28 | DD |
+| `FR-CUS-03` | Owner/operator can assist in-branch bookings in authorized branch; post-start exceptions are NOT implicitly granted. | `BA-D-001/009/010/015` | 18 | DD; Q04 OPEN |
+| `FR-AUTH-01` | Owner controls business settings and delegated operator; operator restricted to booking operations in assigned branches. | `BA-D-001` | 03, 19, 43, 46 | DD+DS |
+| `FR-SUB-01` | Platform team may manually activate/deactivate basic tenant subscription state; automated recurring billing not required. | Discovery packaging | 20 (partial) | DRAFT; Q05 commercial behavior OPEN |
+| `FR-OTP-01` | Online confirmation needs valid email verification; failure/expiry must not create confirmed appointment. | `BA-D-014` | 04, 05 | DD+DS |
+| `FR-ACCESS-01` | Each new guest online management session requires fresh OTP sent only to originally verified booking email, with booking-scoped limited access. | `BA-D-016` | 16, 19, 21–28 | DD+DS |
+
+**Not an active MVP requirement:** `FR-CUS-02` — in-branch guest self-service link/QR and independent progress/management — **DEFERRED by BA-D-015**, despite earlier historical wording in the Working Record.
+
+## 5. Quality and transition requirements
+
+| ID | Testable behavior / validation approach | Source | Status |
+|---|---|---|---|
+| `QR-SEC-01` | Negative tests prevent cross-tenant, unauthorized cross-branch, and guessed-booking read/write. | `BA-D-001/012/015/016` | MUST candidate; DRAFT |
+| `QR-REL-01` | Expired/failed email verification never silently confirms a booking. | `BA-D-014` | MUST candidate; DRAFT |
+| `QR-CONS-01` | Concurrent booking, changes, check-in, no-show and recovery end in one coherent nonoverlapping state. | `BA-D-006…010/019/020` | MUST candidate; DRAFT; boundary policy approved |
+| `QR-PRIV-01` | Progress avoids revealing other customer identities; history supports authorized correction; retention authority still TBD. | `BA-D-004/008/015` | MUST candidate; DRAFT |
+| `QR-USAB-01` | Assisted booking/check-in/start/finish flows are feasible during busy shop operation; validate with real operator, no invented timing threshold. | Founder operational estimate | MUST candidate; unvalidated in pilot |
+| `TR-PIL-01` | Obtain consenting pilot, staffed workflow, catalog, hours, grace period, and false-no-show correction process before launch. | Discovery/pilot risks | Transition MUST before pilot |
+| `TR-PIL-02` | Demonstrate adequate outgoing email delivery and failure behavior before live online bookings. | `BA-D-014/016` | Transition MUST before online go-live |
+
+## 6. No-Show boundary — APPROVED policy, DRAFT requirements
+
+**`BA-D-019` APPROVED:** one owner-controlled grace period per tenant across branches, based on each appointment's scheduled start and independent of booking channel.
+
+**`BA-D-020` APPROVED — closes `BA05-Q03-BOUNDARY`:** an authorized operator check-in recorded **on or before** the exact deadline, including the deadline itself, is timely. Automatic No-Show is eligible **strictly after** the deadline **only** if the latest committed booking state is still unarrived and unstarted. An already checked-in, in-service or completed appointment cannot expire. No double active disposition is valid: concurrent actions must be reconciled against the authoritative state. After a No-Show is already committed, do not silently overwrite it; use the approved error-recovery path `BA-D-008` with a reason and no customer displacement.
+
+**Rules:** `BR-NS-07/08` continue unchanged; `BR-NS-09` is now **APPROVED**; `BR-NS-10` captures the conflict/no-overwrite safeguard. **Draft requirements:** `FR-NS-01`, `FR-OPS-02`, `QR-CONS-01`. **Decision-backed but unexecuted acceptance:** `AC-BA5-50…52`. Their authoritative revised wording is in Working Record **v2.2 §28**. The design team must select a correct transaction/scheduling mechanism without inventing policy; recorded presence is not equivalent to inferred physical presence.
+
+**Important:** this closes the *policy* ambiguity. It does not prove that the system works, or authorize the complete Requirements Baseline.
+
+## 7. OPEN decisions & explicit baseline blockers
+
+| ID | Missing decision | Why it matters | Owner / recommended resolution | Gate |
+|---|---|---|---|---|
+| `BA05-Q02-START` | Slot start increment, optional buffers, and overnight interval interpretation if relevant | Determines exact offered slot set and validation cases | Founder + prospective shop operator; avoid unwarranted complexity | Decide before final slot test signoff; can propose no added buffer but not approve silently |
+| `BA05-Q04` | Staff exceptional edit/cancel after scheduled start | Could corrupt active service/No-Show history if assumed unrestricted | Founder; define narrow policy or expressly exclude | Decide before admin exception acceptance |
+| `BA05-Q05-SCHEDULE` | Owner reduces hours/blocks barber while future appointments remain | Promised bookings must not silently disappear or shift | Founder; agree reject, warn+resolve or alternate policy without violating existing customers | **MUST resolve for schedule edit acceptance AC-44** |
+| `BA05-Q05-PRICE` | Whether a booking preserves accepted price/service terms after owner edits catalog | Guest's booking agreement may be disputed | Founder + pilot owner; specify price/duration snapshot vs other policy | **MUST resolve before price/edit flow finalization** |
+| `BA05-Q05-DATA` | Minimum client name, retention/deletion ownership, access audit detail | Privacy, safe contact, correction evidence | Founder + appropriate owner; refine with System Design privacy input | Critical before production handling |
+| `BA05-Q05-COMMERCIAL` | Manual subscription activation/expiry and account disable consequences | Prevents surprise disruption to active reservations | Founder/product; pilot packaging decision | Must resolve before production billing/activation |
+| `BA-PILOT-01` | Which of the interested shops will consent to a live pilot? | Validate practical check-in, self-booking and fairness | Founder; recruit shop and nominate operator | Before pilot launch, not necessarily BA baseline |
+
+**CLOSED since v0.1:** `BA05-Q03-BOUNDARY` — resolved by `BA-D-020`. `AC-BA5-50…52` are reviewable, still unexecuted.
+
+**Other configurable but unspecified values:** no invented grace duration or allowed range, OTP attempt/time parameters, performance SLAs or subscription price. For scope and operational review, specify what is needed; for detailed security parameters, System Design can propose values subject to security/test validation.
+
+## 8. Acceptance catalog and traceability integrity
+
+- The authoritative acceptance catalog is in `Barber_System_Business_Analysis_v2.2.md`: `AC-BA5-01…52`. **They are written scenarios only**, never passed tests. `AC-BA5-44` retains unresolved owner schedule-change policy; `AC-BA5-50…52` now reflect approved boundary policy under `BA-D-020` (see v2.2 §28).
+- Traceability chain: `Evidence (E-PD/E-BA)` → `Need (BN/BQR)` → `Approved decision (BA-D)` → `Business rule (BR)` → `Candidate functional/quality/transition requirement (FR/QR/TR)` → `Acceptance scenario (AC)` → (later) `System Design / QA test`.
+- Changes to No-Show policy must consider at minimum `BA-D-019/020`, `BR-NS-07…10`, `FR-NS-01`, `FR-OPS-02`, `QR-CONS-01`, `AC-BA5-45…52`. Changes to in-branch self-service must explicitly reconsider `BA-D-015` rather than silently reviving old wording.
+- Check that each MUST requirement has a decision/need and acceptance approach; negative tests are mandatory for tenant isolation and booking conflicts. Acceptance conditions containing `TBD` or unapproved policy cannot be marked passed.
+
+## 9. Baseline review and signoff gate
+
+| Review gate | Status | Owner / outcome required |
+|---|---|---|
+| Founder accepts core MVP scope and approved policy set | **PARTIALLY READY** | Founder approves complete revised requirement wording and remaining material policy decisions |
+| Requirements consistent, unambiguous, traceable | **REVIEW IN PROGRESS** | BA checks conflicts/duplicates, resolves the open schedule policy affecting AC-44; AC-50…52 are decision-backed draft scenarios requiring later verification |
+| Operational walkthrough with prospective owner/operator | **NOT YET DONE** | Confirm check-in, booking and recovery are usable |
+| Tenant boundary, concurrency and guest security acceptance defined | **DRAFTED; NOT EXECUTED** | System Design/QA later propose implementation and verification |
+| Pilot participation and email feasibility | **OPEN** | Founder verifies before pilot, not represented as completed |
+| Explicit requirements baseline authorization | **ON HOLD** | Founder signs off a versioned baseline after blockers classified/resolved |
+
+**Current gate: HOLD formal baseline approval; CONTINUE targeted BA review.** Preparing a review candidate is complete. No permission for code, architecture choices or production is implied. Once the remaining policy blockers are resolved, the approved baseline becomes an input to `BA-06` and subsequent System Design handoff.
+
+## 10. Change log
+
+- **v0.2 / 2026-12-01:** Accepted `BA-D-020` for exact grace deadline and concurrency-safe disposition; closed `BA05-Q03-BOUNDARY`, updated `BR-NS-09/10`, `FR-OPS-02`, `QR-CONS-01`, `AC-BA5-50…52` references and retained all other blockers. Baseline remains **NOT APPROVED**.
+- **v0.1 / 2026-12-01:** Built a reviewable requirements candidate from v2.0 and founder BA-05.5 decision. Preserved every major approved booking policy and explicit MVP exclusion; formalized business-wide No-Show grace (`BA-D-019`), added test references `AC-BA5-45…52`, isolated exact deadline decision as PROPOSED, and recorded blockers/owners/gates instead of inventing policy or claiming signoff.
