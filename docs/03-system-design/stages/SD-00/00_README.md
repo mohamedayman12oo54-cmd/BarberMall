@@ -1,0 +1,9 @@
+# BarberMall — SD-00 intake and baseline review
+Version 0.1 | 2026-12-13 | STAGE REVIEW CANDIDATE (not approved)
+Roadmap v1.0 approved by founder in current conversation. Upstream source files use “Barber System”; BarberMall is the current project label, not a change to domain or rules.
+Purpose: establish documentary readiness for SD-01 only. No architecture, technology, implementation, procurement, real-data use, pilot or release authorization. BA signoff BA-SIGNOFF-001/E-BA-035 controls the approved scope.
+## Review method and limits
+Original ZIP bytes recovered; ZIP CRC checks and SHA-256 computed for each archive/member; both PACKAGE_INDEX.md members recorded separately. Reviewed approved baseline and handoff and Discovery final report; inspected working-record structure, source decision sections, acceptance rows, revisions and rule inventory; system design skill consulted as method. Historical working records are not represented as independently validated field evidence; historical approval-review hashes are recorded upstream but those separate review files are not in the supplied ZIPs. This is targeted intake and structural extraction, not exhaustive line-by-line semantic audit of every historical draft or independent revalidation of BA.
+## Navigation
+01 Source Index; 02 Charter and source precedence; 03 Requirements and invariants (verbatim table rows); 04 Decisions (intake paraphrases, not new policies); 05 Acceptance catalogue (source rows, all NOT_EXECUTED); 06 Rule source inventory (historical versions preserved); 07 Initial traceability; 08 Risks, constraints and handoff gates; 09 Findings and QA; 10 Roadmap approval and requested SD-00 signoff.
+No upstream artifact modified. The review candidate should be approved as intake only. Open items are routed to existing roadmap stages, not additional approval stages.
