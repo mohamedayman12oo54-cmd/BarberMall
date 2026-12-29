@@ -1,0 +1,16 @@
+BE-06 design artifact verification — executed
+319/319 upstream manifest entries verified; 7 ZIP CRC checks passed
+62 unique method/path and operation IDs; 59 distinct path objects; catalogue/OpenAPI parity
+118 JSON Schema definitions checked with Draft202012Validator; 669 local references resolved
+14/14 synthetic positive shape examples valid; 12/12 negative shape examples rejected
+All unsafe HTTP routes declare CSRF; private staff/guest groups declare respective cookie security; all admitted mutations declare both headers; path parameters match templates
+7 explicitly held HTTP routes; no admin/export route; internal contracts not HTTP routes
+08_Requirement_API_Trace.csv: 74/74 original rows and fields preserved
+09_Acceptance_API_Routing.csv: 140/140 original rows and fields preserved
+10_QAS_API_Routing.csv: 22/22 original rows and fields preserved
+10a_Driver_API_Routing.csv: 13/13 original rows and fields preserved
+11_Command_Interface_Routing.csv: 10/10 original rows and fields preserved
+11a_Runtime_Interface_Routing.csv: 10/10 original rows and fields preserved
+13_Hold_Routing.csv: 20/20 original rows and fields preserved
+80 future contract test records NOT_EXECUTED
+No full OpenAPI document validation library present; custom structural checks only. JSON Schema checks do not prove HTTP behavior, business semantics, security, actual database or application correctness. 0/140 BA, 0/22 QAS. 66 inherited abstract checks not rerun.

@@ -1,0 +1,41 @@
+﻿id,subject,acceptance_criterion,threat_refs,validation_package,environment,status
+SV01,Public projection,Only published tenant fields; no private data,TH01,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV02,Tenant scope,"Cross-tenant private operations denied, no effect",TH04,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV03,Branch scope,Operator cannot access unassigned branch,TH04,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV04,Object scope,"Guest cannot access another booking, even same email",TH02,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV05,Assisted channel,Optional email never gives guest management,TH02,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV06,Current grant,Revoked grant denies later ordered read/mutation,TH05,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV07,Global epoch,G1 orders disable against two-tenant operations; valid earlier effects preserved,TH05,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV08,Session issuance race,Disabled or changed principal cannot receive usable new binding,TH05,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV09,Logout/expiry,Revoked or expired binding denies framework session; no stale resurrection,TH05,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV10,Role boundaries,Owner cannot assign platform grants; operator cannot configure catalog/grace,TH04 TH06,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV11,Commercial privilege,Verified renewal only with current authorized actor and stronger proof; no contacts,TH06,V04 V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV12,Lapse with obligations,Only existing permitted obligations; no new/reschedule/replacement,TH06,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV13,Lapse settled,"Narrow owner status, no operator history; own verified guest view if lawfully retained",TH06 TH02,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV14,RLS context,Missing/malformed context denies scoped records; no retained context after rollback/reuse,TH04,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV15,RLS privileges,Runtime not owner or bypass role; scoped row changes and FKs enforced,TH04,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV16,Root acquisition,Narrow resolver/guards work without general private access; no lock order violation,TH04 TH05,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV17,Private projection,"Counts, lists, fields and errors scoped; no lazy read after guard release",TH01 TH04,V04,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV18,CSRF and browser,Unsafe cookie-authenticated actions require valid request protection; no credential leakage,TH09,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV19,Challenge purpose,Confirmation proof cannot manage booking or vice versa,TH02 TH03,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV20,Challenge single use,One authorized grant per verified challenge under concurrency,TH03,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV21,Resend,Superseded code cannot restore authority; delivery status not proof,TH03 TH07,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV22,Expiry and attempts,Authoritative expiry and committed failure budget; no grant when exhausted,TH03 TH12,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV23,Aggregate limits,Resend/restart/multiple instances cannot evade approved shared limits,TH12,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV24,Management address,Only originally verified email; neutral responses; no mailbox rebind,TH02 TH03,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV25,Atomic proof use,Successful C01 consumes/binds proof and outcome; failed mutation no booking/rotation effect,TH03 TH10,V05 V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV26,Email failure,No proof from delivery status; delayed/duplicate send no revived challenge,TH07,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV27,Secret storage,"No raw verifier secret in logs, business records, queue or error response",TH08,V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV28,Replay authorization,Current authority checked before outcome access; changed payload no new effect,TH10,V05,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV29,Admission expiry,No new effect from expired or unauthenticated admission; old unknown held,TH10,V05,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV30,Restore gap,Absent outcome not evidence of nonexecution after retention/restore gap,TH10 TH11,V05 V08,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV31,Global outcome,"SA01 current designated authority only, no fake tenant or tenant contacts",TH05 TH10,V04 V05,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV32,Job purpose,"Worker sees minimum job data, cannot act outside purpose; stale claim fenced",TH04 TH07,V04 V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV33,Critical audit,Required evidence persists atomically or no mutation success,TH08 TH13,V05,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV34,Privacy closure,No ordinary lapse purge; no disposition before approved policy and obligations,TH11,V08,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV35,Restore isolation,Reconcile newer grants/deletion/outcomes before serving; hold missing facts,TH08 TH11,V08,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV36,Media and input,"Published sanitized asset, allowlisted fields, bounded input; no active untrusted content",TH09,V04 V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV37,Actual service scope,Staff-only current event and reasoned repair; no guest check-in or unauthorized correction,TH13,V07,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV38,Initial provisioning,No public self-grant or automatic authority recovery; only approved procedure,TH05 TH06,V04 V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV39,Deadline authority,Fresh time after guards; H14 crossing held until proof/interpretation,TH06 TH13,V03,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
+SV40,Key lifecycle,Authorized bounded previous key support or fail closed; no unexpected resurrection,TH03 TH08 TH10,V05 V06,Authorized synthetic staging; real PostgreSQL where relevant,NOT_EXECUTED
