@@ -1,0 +1,9 @@
+﻿source,filename,sha256,verification,role
+SD-00,BarberMall_SD00_Intake_v0.1.zip,653af7ced3f377c53f0f7bd158869776112bee35a37b030041863abdc13f5c3b,CRC + 11 manifest entries,historical immutable stage candidate; approval overlay controls status
+SD-01,BarberMall_SD01_Context_and_Drivers_v0.1.zip,08f885b1f2be936d1acfa040395f28d092ad3c9b14ad9d382cf1d4a97fc87e0b,CRC + 13 manifest entries,historical immutable stage candidate; approval overlay controls status
+SD-02,BarberMall_SD02_Domain_and_Booking_Integrity_v0.1.zip,8c034ca31bae6469a6c31de38b6a4a21b70880bb3e7dad3a71dee97bd34f2717,CRC + 19 manifest entries,historical immutable stage candidate; approval overlay controls status
+SD-03,BarberMall_SD03_Security_Lifecycle_Runtime_v0.1.zip,70d50787ed5009f70346a9480498da412d1b221cbe25687e0a2f6a1afe573ee0,CRC + 26 manifest entries,historical immutable stage candidate; approval overlay controls status
+SD-04,BarberMall_SD04_Architecture_Selection_v0.1.zip,278ba118b22b6377525b771dcf3126f123c9384417842a66d207b39110c57c08,CRC + 22 manifest entries,historical immutable stage candidate; approval overlay controls status
+upstream,BarberMall-Business-Analysis-Documentation.zip,051b671a0f50143330623938ab144a6c863fd1bb3a493be47f8814a7dd2098db,CRC + 4 SD00 index member hashes,approved BA/Discovery sources or adaptive method reference
+upstream,BarberMall-Discovery-Documentation.zip,b60cb9651904cf0111ca9fa3c016477f3f59201f10d64fb875d0de54b60f265d,CRC + 3 SD00 index member hashes,approved BA/Discovery sources or adaptive method reference
+upstream,system-design-skill.zip,c0e5f1cde685d61d2b860c0ef677c5f28f0e4ed44a17960f343fbaec94b2b1cc,CRC + 1 SD00 index member hashes,approved BA/Discovery sources or adaptive method reference

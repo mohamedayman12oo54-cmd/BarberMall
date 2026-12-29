@@ -1,0 +1,29 @@
+﻿id,stage,decision,source,approval,status,validation
+SD-ADR-001,SD-01,One logical appointment/commitment authority R05 shared across channels (AD-01),SD-01/06_Workload_Tradeoffs_and_Decisions.md:34,SD-SIGNOFF-002,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-002,SD-01,"Logical authorization scopes tenant, branch, booking and separate commercial privilege (AD-02/06/07)",SD-01/06_Workload_Tradeoffs_and_Decisions.md:35,SD-SIGNOFF-002,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-003,SD-01,Distinguish planned agreement from actual events; one lifecycle authority (AD-03/04/05),SD-01/06_Workload_Tradeoffs_and_Decisions.md:36,SD-SIGNOFF-002,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-004,SD-01,External email delivery only confirmed integration capability; renewal manual (AD-06/07),SD-01/06_Workload_Tradeoffs_and_Decisions.md:37,SD-SIGNOFF-002,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-005,SD-01,"Adopt R01–R10 as logical ownership model, defer physical decomposition (AD-11/12/13)",SD-01/06_Workload_Tradeoffs_and_Decisions.md:38,SD-SIGNOFF-002,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-006,SD-01,No invented numerical quality or retention targets; use scenario measures and evidence gates (AD-08/10/13),SD-01/06_Workload_Tradeoffs_and_Decisions.md:39,SD-SIGNOFF-002,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-007,SD-02,"Exact half-open intervals, local grid, full fit; no rounding",SD-02/06_Architecture_Decisions.md:4,SD-SIGNOFF-003,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-008,SD-02,Stable appointment + immutable agreement/commitment revisions,SD-02/06_Architecture_Decisions.md:5,SD-SIGNOFF-003,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-009,SD-02,"Branch circular rotation, cursor advance on committed auto selection only",SD-02/06_Architecture_Decisions.md:6,SD-SIGNOFF-003,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-010,SD-02,One atomic coordinated commitment boundary with serializable-equivalent guards,SD-02/06_Architecture_Decisions.md:7,SD-SIGNOFF-003,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-011,SD-02,Scoped operation identity and atomic effect/outcome; reconcile unknown,SD-02/06_Architecture_Decisions.md:8,SD-SIGNOFF-003,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-012,SD-02,Versioned authoritative time/policy and separate actual facts,SD-02/06_Architecture_Decisions.md:9,SD-SIGNOFF-003,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-013,SD-02,Protect current obligations in schedule edits and commercial changes,SD-02/06_Architecture_Decisions.md:10,SD-SIGNOFF-003,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-014,SD-03,Scoped fixed-role and resource authorization,SD-03/10_Architecture_Decisions.md:3,SD-SIGNOFF-004,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-015,SD-03,Purpose-bound guest verification and expiring access,SD-03/10_Architecture_Decisions.md:10,SD-SIGNOFF-004,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-016,SD-03,Single lifecycle authority and actual-fact separation,SD-03/10_Architecture_Decisions.md:17,SD-SIGNOFF-004,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-017,SD-03,Effective commercial eligibility and obligation-scoped access,SD-03/10_Architecture_Decisions.md:24,SD-SIGNOFF-004,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-018,SD-03,Bounded runtime collaboration and reconciliation,SD-03/10_Architecture_Decisions.md:31,SD-SIGNOFF-004,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-019,SD-03,Privacy-minimized accountability and gated disposition,SD-03/10_Architecture_Decisions.md:38,SD-SIGNOFF-004,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-020,SD-03,Latest-known progress without queue semantics,SD-03/10_Architecture_Decisions.md:45,SD-SIGNOFF-004,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-021,SD-04,Modular monolith with explicit logical ownership,SD-04/07_Architecture_Decisions.md:3,SD-SIGNOFF-005,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-022,SD-04,Shared relational tenancy and scoped persistence,SD-04/07_Architecture_Decisions.md:11,SD-SIGNOFF-005,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-023,SD-04,Single authoritative relational primary and derived views,SD-04/07_Architecture_Decisions.md:19,SD-SIGNOFF-005,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-024,SD-04,Tenant-coordinated atomic mutations,SD-04/07_Architecture_Decisions.md:27,SD-SIGNOFF-005,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-025,SD-04,Same-release durable background work,SD-04/07_Architecture_Decisions.md:35,SD-SIGNOFF-005,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-026,SD-04,Revocable sessions and bounded external adapters,SD-04/07_Architecture_Decisions.md:43,SD-SIGNOFF-005,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-027,SD-04,Minimal recoverable deployment and operational separation,SD-04/07_Architecture_Decisions.md:51,SD-SIGNOFF-005,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED
+SD-ADR-028,SD-04,Evidence-triggered scaling and evolution,SD-04/07_Architecture_Decisions.md:59,SD-SIGNOFF-005,APPROVED_WITH_RETAINED_CONDITIONS,NOT_IMPLEMENTATION_VALIDATED

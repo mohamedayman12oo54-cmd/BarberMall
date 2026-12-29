@@ -1,0 +1,11 @@
+﻿id,scenario,qas,acceptance,owner_candidate,status
+V01,Actual DB overlapping named/auto/assisted and adjacent bookings; 40min intervals; 2/5/10/20 concurrent,QAS-01 02 04 16,"Zero incompatible confirmed pairs, preserve prior on failure",Backend + QA,NOT_EXECUTED
+V02,"Schedule/catalog/grant/lapse/renewal mutations vs booking, across processes; stale snapshot, global revocation",QAS-03 09 10 11,"Current facts, no unauthorized or ineligible commit",Backend + QA,NOT_EXECUTED
+V03,"Exact clock boundary, wait across expiry/cutoff, commit delay, check-in vs worker, supported timezone",QAS-04 05 06 08 10,Correct agreed boundary; clock semantics verified/approved,Founder + Backend + QA,NOT_EXECUTED
+V04,"Tenant/branch/booking negative access incl. pool reuse, jobs, media, logs, public projection and commercial roles",QAS-03 13 14 18,Zero unauthorized data/mutation,Backend + QA,NOT_EXECUTED
+V05,"Duplicate operation, changed payload, rollback, lost acknowledgment, worker crash and retry",QAS-02 19,At most one effect within retention; authorized reconciliation,Backend + QA,NOT_EXECUTED
+V06,"Mail provider actual delivery/unknown response, challenge expiry/revocation, scoped management and recovery",QAS-12 13,No confirmation without valid proof; limits approved; delivery measured,Security + QA + ops,NOT_EXECUTED
+V07,"Actual facts, late evaluator, progress and busy shop, rotation distribution",QAS-06 07 08 16 17,"No overwritten timely arrival, no cascade; pilot policy and usability",Founder + operator + QA,NOT_EXECUTED
+V08,"Restore isolated DB/assets, verify later grants/outcomes/disposition; migration and rollback rehearsal",QAS-15 21,Coherent authorized restore; actual RPO/RTO against approved targets,Ops + privacy + QA,NOT_EXECUTED
+V09,Synthetic workload and cost tests; multi-tenant vs hot tenant and job saturation,QAS-20,Measure throughput/p95/lock wait/lag/cost; targets pending,Engineering + founder,NOT_EXECUTED
+V10,Module boundary review and change regression; solo/single/multi-branch storefront,QAS-18 22,Ownership respected; regression suite; no cross-tenant custom code,Engineering + QA,NOT_EXECUTED

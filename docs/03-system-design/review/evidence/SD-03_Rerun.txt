@@ -1,0 +1,40 @@
+PASS | exact deadline protected
+PASS | strictly after due
+PASS | unknown deadline held
+PASS | checked in protected
+PASS | in service protected
+PASS | completed protected
+PASS | arrival fact protected
+PASS | start fact protected
+PASS | cancel before start in lapse
+PASS | cancel at start denied
+PASS | reschedule in lapse denied
+PASS | reschedule active before start
+PASS | checked-in pre-start held
+PASS | terminal no-show ordinary change denied
+PASS | owner own tenant
+PASS | owner other tenant denied
+PASS | operator assigned branch
+PASS | operator other branch denied
+PASS | commercial private access denied
+PASS | guest verified scope
+PASS | guest missing booking proof denied
+PASS | assisted origin denies self-service
+PASS | wrong proof purpose denied
+PASS | expired proof denied
+PASS | used code denied
+PASS | wrong binding denied
+PASS | valid abstract proof accepted
+PASS | restore feasible original
+PASS | restore conflict denied
+PASS | restore missing reason denied
+PASS | lapsed new denied
+PASS | lapsed fulfilment permitted
+PASS | settled operator fulfillment denied
+PASS | settled owner status allowed
+PASS | owner self-renew denied
+PASS | commercial role eligible for renewal review
+36/36 passed (abstract policy predicates only)
+
+Exit code: 0
+Scope: isolated synthetic predicates, not production tests.
