@@ -1,0 +1,12 @@
+﻿id,data_group,purpose,access,retention_trigger_candidate,disposition_constraint,hold
+DP01,"Published branding, offers and assets",Public storefront information,Public allowlist; owner publication,Unpublish or authorized closure,No private content; remove derived copies under approved policy,H05
+DP02,"Principal, password verifier, grants",Staff authority,M02 identity purpose,Revocation or approved account termination,Disable authority immediately under CP-01; lawful retention separately,H04 H05 H17 H18
+DP03,Session data and bindings,Temporary staff access,M02 only,"Expiry, logout, reset or revoke",Invalidate authority; safe cleanup per approved horizon,H04 H05 H17
+DP04,Booking contact,Fulfill own committed appointment,M06 scoped staff; M08 original email resolver,Obligations resolved and approved disposition due,No marketing or global matching; protect lawful existing view,H05
+DP05,"Commitments, agreements, actual facts",Booking history and evidence,M06 M07 authorized operational purpose,Approved retention review after obligation/closure as applicable,Preserve protected commitments and necessary evidence; no automatic lapse purge,H05 H15
+DP06,"Verification challenge, grant and envelope",Limited email possession and access,M08 and narrow delivery worker,Verified/invalidated/expired; approved replay horizon for minimal binding,Remove secrets as soon as eligible; no deletion that silently defeats lawful reconciliation,H04 H05 H20
+DP07,Tenant and global operation outcomes,Prevent duplicate committed effect and reconcile,M06 or M02 current authorized scope,Approved retry/replay horizon and retention review,Do not accept expired unknown effect; restore gap hold,H05 H20
+DP08,Commercial state and renewal evidence,Verified subscription decisions,M09 narrow commercial/owner projection,Approved commercial/legal review,No unrelated customer data; retention not inferred from lapse,H05 H06
+DP09,Audit evidence and disposition cases,Accountability and governed deletion,M11 M10 separately designated readers,Approved policy review and exceptions,"Minimize, restricted redaction/deletion; evidence not indefinite",H05
+DP10,Technical jobs and diagnostic logs,Reliable purpose-limited processing,Restricted worker and operations,Resolution and approved diagnostic retention,No raw secret/PII; retain only needed recovery evidence,H05 H08 H20
+DP11,Protected backups and copies,Recover authoritative service,Designated recovery identity,Approved expiry and restore policy,Isolated restore and reapply lawful disposition; hold uncertainty,H05 H08 H10

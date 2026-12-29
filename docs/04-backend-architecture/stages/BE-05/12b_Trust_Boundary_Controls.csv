@@ -1,0 +1,8 @@
+﻿id,boundary,candidate_control,verification_refs,status
+TB01,Public storefront,"Allowlisted published projection, no private identifiers; bounded input/media",SV01 SV17 SV36,NOT_EXECUTED
+TB02,Guest proof,"Purpose/booking binding, fresh original-email OTP, scoped grant, no fallback",SV04 SV05 SV19 SV20 SV21 SV22 SV23 SV24 SV25,NOT_EXECUTED
+TB03,Staff access,"Current principal/binding/grant, CSRF, CP-01 and branch authorization",SV03 SV06 SV07 SV08 SV09 SV10 SV18 SV37,NOT_EXECUTED
+TB04,Tenant separation,"Scoped relationships, RLS, restricted root resolver and context reset",SV02 SV14 SV15 SV16 SV17 SV32,NOT_EXECUTED
+TB05,Commercial authority,"Current designated grant, stronger proof candidate and verified renewal evidence",SV11 SV12 SV13 SV31 SV38 SV39,NOT_EXECUTED
+TB06,Email provider,"Encrypted short-lived envelope, purpose-limited access, bounded delivery and no provider-as-proof",SV23 SV26 SV27 SV32 SV40,NOT_EXECUTED
+TB07,Operations and recovery,"Restricted audit, keys, restore and approved data lifecycle",SV27 SV30 SV33 SV34 SV35 SV40,NOT_EXECUTED
