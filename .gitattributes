@@ -1,0 +1,3 @@
+# Preserve original documentation/evidence bytes for SHA-256 validation.
+* -text
+*.zip binary
