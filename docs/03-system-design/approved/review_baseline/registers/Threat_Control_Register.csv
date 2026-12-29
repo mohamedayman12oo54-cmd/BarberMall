@@ -1,0 +1,14 @@
+﻿id,boundary,risk,control,source_refs,verification
+TH01,TB01,Public projection exposes private data,"Allowlisted public fields, separate private projections",QR-SEC-01 FR-WEB-01 FR-SUB-07,NOT_EXECUTED; defensive review/test required
+TH02,TB02,Unrelated guest access or identity confusion,"Fresh original-email proof, booking scope, no name/phone proof",FR-ACCESS-01 QR-DATA-01,NOT_EXECUTED; defensive review/test required
+TH03,TB02 TB06,Verification abuse or replay,"Purpose binding, single use, expiry, limits, protected verifier and safe resend",FR-OTP-01 QR-REL-01,NOT_EXECUTED; defensive review/test required
+TH04,TB03 TB04,Unauthorized tenant/branch action,Current grants and authoritative scope on every operation; deny by default,FR-AUTH-01 QR-SEC-01 INV-07,NOT_EXECUTED; defensive review/test required
+TH05,TB03,Stale staff authority or session,Current grant at decision; revocable session candidate,FR-AUTH-01 QR-SEC-01,NOT_EXECUTED; defensive review/test required
+TH06,TB05,Unauthorized renewal or stale commercial access,"Verified evidence, narrow role, effective eligibility guards, attributable decision",FR-SUB-01 QR-SUB-03 INV-10,NOT_EXECUTED; defensive review/test required
+TH07,TB06,Provider failure or excess contact disclosure,"Minimal transactional delivery, no verification from provider status",FR-OTP-01 FR-PRIV-01,NOT_EXECUTED; defensive review/test required
+TH08,TB07,Sensitive evidence/secrets in logs or backups,"Redaction, scoped ops access, protected backup and approved disposition",QR-PRIV-01 TR-PRIV-02,NOT_EXECUTED; defensive review/test required
+TH09,TB01 TB03,Unsafe input/content or media processing,"Validate inputs and media, output encoding, safe upload policy; actual tests later",FR-WEB-01 QR-SEC-01,NOT_EXECUTED; defensive review/test required
+TH10,TB02 TB03,Duplicate/uncertain mutation,"Scoped operation outcome and atomic effect, fresh authorization on replay",QR-CONS-01 INV-01,NOT_EXECUTED; defensive review/test required
+TH11,TB07,Premature deletion or restore of disposed data,"Closure/retention approval, reconciliation, restricted exceptions",FR-RET-01 FR-RET-02 INV-09,NOT_EXECUTED; defensive review/test required
+TH12,TB01 TB02 TB06,Resource exhaustion and degraded verification,"Bounded abuse controls and retries, fail closed for proof",QR-REL-01 TR-PIL-02,NOT_EXECUTED; defensive review/test required
+TH13,TB03 TB07,Invalid or misleading actual service history,"Scoped current transition, authoritative time, reasoned repair and audit",FR-OPS-01 FR-OPS-03 QR-CONS-01,NOT_EXECUTED; defensive review/test required

@@ -1,0 +1,28 @@
+SD-00: ZIP CRC and 11/11 manifest hashes verified; exact member set.
+SD-01: ZIP CRC and 13/13 manifest hashes verified; exact member set.
+SD-02: ZIP CRC and 19/19 manifest hashes verified; exact member set.
+SD-03: ZIP CRC and 26/26 manifest hashes verified; exact member set.
+SD-04: ZIP CRC and 22/22 manifest hashes verified; exact member set.
+BarberMall-Business-Analysis-Documentation.zip: CRC + 4 original member hashes and archive hash match SD00 index.
+BarberMall-Discovery-Documentation.zip: CRC + 3 original member hashes and archive hash match SD00 index.
+system-design-skill.zip: CRC + 1 original member hashes and archive hash match SD00 index.
+74 requirement/invariant source rows + 144 historical acceptance source rows compared verbatim with original archives; 140 latest unique AC; SD04 inherited text exactly preserved.
+SD-02: reran verified synthetic reference model, 30/30 passed. No new system-level test.
+SD-03: reran verified synthetic reference model, 36/36 passed. No new system-level test.
+28 unique ADRs located in original stage decision files; 13 driver rows linked to at least one QAS; 74/140/22 unique review rows written. No requirements or BA AC edited.
+
+Review status counts (desk review only): {
+  "requirements_and_invariants": {
+    "DESIGN_DIRECTION_ALIGNED": 17,
+    "CONDITIONAL_DESIGN_REVIEW": 57
+  },
+  "acceptance": {
+    "DESIGN_DIRECTION_ALIGNED": 93,
+    "CONDITIONAL_DESIGN_REVIEW": 47
+  },
+  "qas": {
+    "DESIGN_DIRECTION_ALIGNED": 3,
+    "CONDITIONAL_DESIGN_REVIEW": 19
+  }
+}
+Original BA acceptance executed: 0/140; QAS actual executed: 0/22; no actual database, delivery, security, load or restore test.
